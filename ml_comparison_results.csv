@@ -1,0 +1,7 @@
+Model,Test RMSE (µm),Test MAE (µm),Test R²,Stratified CV R²,Stratified CV RMSE (µm),CV R² std
+Poly Regression (d=3),1.67,1.297,0.947,0.8885,2.34,0.0466
+Gradient Boosting,1.885,1.736,0.9325,0.8438,2.81,0.0708
+Linear Regression,2.279,1.791,0.9013,0.8296,2.941,0.0623
+Random Forest,1.851,1.397,0.9349,0.8224,2.983,0.0783
+SVR (RBF),1.965,1.457,0.9267,0.743,3.618,0.1221
+Gaussian Process,4.182,2.948,0.6677,0.5242,5.133,0.092

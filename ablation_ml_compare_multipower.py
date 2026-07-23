@@ -10,6 +10,18 @@ Fark (v1'e göre):
   • Derinlik ölçümü olarak metadata'daki "Range(micron)" sütunu kullanılıyor.
   • Özellikler: log(tarama hızı), geçiş sayısı, GÜÇ (yeni).
   • Train/test ayrımı ve stratified CV artık güç seviyesine göre yapılıyor.
+
+Fark (v2 — processdiary_2, 23.07.2026):
+  • Veri data/metadata/ altından okunuyor; 4 yeni metadata dosyası eklendi
+    (13072026, 14072026, 16072026, 21072026), 1.45 W Silicon Wafer verisi
+    45 → 171 satıra çıktı.
+  • 21072026_metadata.xlsx yeni bir malzeme getirdi: Stainless Steel.
+    Bu script yalnızca Silicon Wafer'ı modelliyor (Stainless Steel için
+    henüz tek güç/tek pass — ayrı model kurmaya yetecek veri yok); Stainless
+    Steel verisi ayrıca özetleniyor.
+  • En iyi modelin out-of-fold (CV) tahminlerinden derinlik-kategorisi
+    confusion matrix'i üretiliyor (regresyon problemi olduğu için
+    "confusion matrix" derinliği çeyreklik dilimlere bölerek elde ediliyor).
 """
 
 import numpy as np
@@ -26,14 +38,19 @@ from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import Matern, ConstantKernel
 from sklearn.model_selection import train_test_split, StratifiedKFold
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score, confusion_matrix
 import warnings
 warnings.filterwarnings("ignore")
 
+METADATA_DIR = "data/metadata"
 METADATA_FILES = [
     "DatasetMetadata11062025.xlsx",
     "26082025_metadata.xlsx",
     "01072026_metadata.xlsx",
+    "13072026_metadata.xlsx",
+    "14072026_metadata.xlsx",
+    "16072026_metadata.xlsx",
+    "21072026_metadata.xlsx",
 ]
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -42,13 +59,24 @@ METADATA_FILES = [
 # ──────────────────────────────────────────────────────────────────────────────
 frames = []
 for f in METADATA_FILES:
-    df = pd.read_excel(f)
-    df = df[["Power(W)", "Scanning speed(mm/s)", "Pass", "Range(micron)"]].copy()
-    df.columns = ["power", "scan_speed", "pass_count", "depth_um"]
-    frames.append(df)
+    d = pd.read_excel(f"{METADATA_DIR}/{f}")
+    d = d[["Material", "Power(W)", "Scanning speed(mm/s)", "Pass", "Range(micron)"]].copy()
+    d.columns = ["material", "power", "scan_speed", "pass_count", "depth_um"]
+    frames.append(d)
 
-raw = pd.concat(frames, ignore_index=True)
-print(f"Toplam ham satır: {len(raw)}  |  Güç seviyeleri: {sorted(raw['power'].unique())}")
+raw_all = pd.concat(frames, ignore_index=True)
+print(f"Toplam ham satır (tüm malzemeler): {len(raw_all)}  |  Malzemeler: {sorted(raw_all['material'].unique())}")
+
+# Stainless Steel'i ayrı özetle — tek güç/tek pass, henüz ayrı model için yetersiz
+steel = raw_all[raw_all["material"] == "Stainless Steel"]
+if len(steel):
+    print(f"\nStainless Steel (henüz modellenmiyor): {len(steel)} ölçüm, "
+          f"güç={sorted(steel['power'].unique())}, pass={sorted(steel['pass_count'].unique())}, "
+          f"hız={steel['scan_speed'].min()}-{steel['scan_speed'].max()} mm/s, "
+          f"derinlik={steel['depth_um'].min()}-{steel['depth_um'].max()} µm")
+
+raw = raw_all[raw_all["material"] == "Silicon Wafer"].drop(columns="material")
+print(f"\nModellenen (Silicon Wafer) ham satır: {len(raw)}  |  Güç seviyeleri: {sorted(raw['power'].unique())}")
 
 # Tekrarlı (power, scan_speed, pass) kombinasyonlarını ortalayarak birleştir
 df = (raw.groupby(["power", "scan_speed", "pass_count"], as_index=False)
@@ -110,6 +138,7 @@ models = {
 # ──────────────────────────────────────────────────────────────────────────────
 results = []
 predictions = {}
+oof_pred = {name: np.zeros(len(y)) for name in models}
 strat_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
 for name, model in models.items():
@@ -126,6 +155,7 @@ for name, model in models.items():
         y_val = model.predict(X[val_idx])
         cv_r2_scores.append(r2_score(y[val_idx], y_val))
         cv_rmse_scores.append(np.sqrt(mean_squared_error(y[val_idx], y_val)))
+        oof_pred[name][val_idx] = y_val
     model.fit(X_train, y_train)
 
     cv_r2, cv_rmse = np.mean(cv_r2_scores), np.mean(cv_rmse_scores)
@@ -247,5 +277,53 @@ fig3.suptitle(f"Derinlik vs Tarama Hızı — Güç Seviyesine Göre  |  Model: 
 fig3.tight_layout()
 fig3.savefig("fig9_power_depth_curves.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig9_power_depth_curves.png")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# GÖRSEL 4: Confusion Matrix — derinlik kategorisi (regresyon → 4 sınıf)
+#   Bu bir sınıflandırma problemi değil; "confusion matrix" isteği üzerine
+#   ölçülen derinlik çeyreklik dilimlere (Q1..Q4) bölünüp en iyi modelin
+#   out-of-fold (CV) tahmini aynı sınıra göre sınıflandırılıyor.
+# ──────────────────────────────────────────────────────────────────────────────
+y_true_all = y
+y_pred_all = oof_pred[best_name]
+
+bin_labels = ["Sığ (Q1)", "Orta-düşük (Q2)", "Orta-yüksek (Q3)", "Derin (Q4)"]
+_, edges = pd.qcut(y_true_all, q=4, labels=False, retbins=True)
+edges = edges.copy()
+edges[0], edges[-1] = -np.inf, np.inf
+
+true_bins = pd.cut(y_true_all, bins=edges, labels=bin_labels)
+pred_bins = pd.cut(y_pred_all, bins=edges, labels=bin_labels)
+
+cm = confusion_matrix(true_bins, pred_bins, labels=bin_labels)
+acc = np.trace(cm) / cm.sum()
+true_idx = np.array([bin_labels.index(b) for b in true_bins])
+pred_idx = np.array([bin_labels.index(b) for b in pred_bins])
+tol_acc = (np.abs(true_idx - pred_idx) <= 1).mean()
+
+print(f"\nConfusion matrix ({best_name}, OOF tahmin, derinlik çeyreklikleri):")
+print(f"  Sınır değerleri (µm): {[round(e, 2) for e in edges[1:-1]]}")
+print(f"  Tam isabet oranı: {acc:.3f}  |  ±1 dilim tolerans: {tol_acc:.3f}")
+print(pd.DataFrame(cm, index=bin_labels, columns=bin_labels))
+
+pd.DataFrame(cm, index=bin_labels, columns=bin_labels).to_csv("confusion_matrix_multipower.csv")
+print("Kaydedildi: confusion_matrix_multipower.csv")
+
+fig4, ax4 = plt.subplots(figsize=(6.5, 5.5))
+im = ax4.imshow(cm, cmap="Blues")
+ax4.set_xticks(range(4)); ax4.set_xticklabels(bin_labels, rotation=30, ha="right", fontsize=9)
+ax4.set_yticks(range(4)); ax4.set_yticklabels(bin_labels, fontsize=9)
+ax4.set_xlabel("Tahmin edilen kategori"); ax4.set_ylabel("Gerçek kategori")
+ax4.set_title(f"Confusion Matrix — Derinlik Kategorisi\n{best_name}, OOF CV tahmini  |  "
+              f"İsabet={acc:.1%}, ±1 dilim={tol_acc:.1%}", fontsize=10)
+for i in range(4):
+    for j in range(4):
+        v = cm[i, j]
+        ax4.text(j, i, str(v), ha="center", va="center", fontsize=12,
+                 color="white" if v > cm.max() / 2 else "black", fontweight="bold")
+fig4.colorbar(im, ax=ax4, fraction=0.046, pad=0.04, label="Örnek sayısı")
+fig4.tight_layout()
+fig4.savefig("fig10_confusion_matrix_multipower.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: fig10_confusion_matrix_multipower.png")
 
 print("\nTamamlandı.")

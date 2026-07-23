@@ -200,7 +200,7 @@ power_handles = [mpatches.Patch(color=c, label=f"{p} W") for p, c in power_color
 leg1 = ax1.legend(handles=power_handles, title="Güç", loc="upper right", fontsize=8)
 ax1.add_artist(leg1)
 fig1.tight_layout()
-fig1.savefig("fig7_data_overview_multipower.png", dpi=150, bbox_inches="tight")
+fig1.savefig("process_2/figures/fig7_data_overview_multipower.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig7_data_overview_multipower.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -243,7 +243,7 @@ ax_cmp.set_title("Test vs CV Karşılaştırma", fontsize=9)
 ax_cmp.legend(fontsize=6.5, loc="lower right"); ax_cmp.grid(alpha=0.3)
 
 fig2.tight_layout()
-fig2.savefig("fig8_model_metrics_multipower.png", dpi=150, bbox_inches="tight")
+fig2.savefig("process_2/figures/fig8_model_metrics_multipower.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig8_model_metrics_multipower.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -275,7 +275,7 @@ for ax, p in zip(axes3, powers_sorted):
 axes3[0].set_ylabel("Ablasyon Derinliği (µm)", fontsize=9)
 fig3.suptitle(f"Derinlik vs Tarama Hızı — Güç Seviyesine Göre  |  Model: {best_name}", fontsize=12, fontweight="bold")
 fig3.tight_layout()
-fig3.savefig("fig9_power_depth_curves.png", dpi=150, bbox_inches="tight")
+fig3.savefig("process_2/figures/fig9_power_depth_curves.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig9_power_depth_curves.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -323,7 +323,7 @@ for i in range(4):
                  color="white" if v > cm.max() / 2 else "black", fontweight="bold")
 fig4.colorbar(im, ax=ax4, fraction=0.046, pad=0.04, label="Örnek sayısı")
 fig4.tight_layout()
-fig4.savefig("fig10_confusion_matrix_multipower.png", dpi=150, bbox_inches="tight")
+fig4.savefig("process_2/figures/fig10_confusion_matrix_multipower.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig10_confusion_matrix_multipower.png")
 
 print("\nTamamlandı.")

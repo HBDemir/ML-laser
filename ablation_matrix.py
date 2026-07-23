@@ -282,7 +282,7 @@ cb = fig1.colorbar(sm, ax=ax1, fraction=0.012, pad=0.01)
 cb.set_label("Ablasyon Derinliği (µm)", fontsize=8)
 
 fig1.tight_layout()
-fig1.savefig("fig1_data_status.png", dpi=150, bbox_inches="tight")
+fig1.savefig("process_1/figures/fig1_data_status.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig1_data_status.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -340,7 +340,7 @@ cb2 = fig2.colorbar(sm2, ax=axes2.ravel().tolist(),
                      fraction=0.012, pad=0.01)
 cb2.set_label("Ablasyon Derinliği (µm)", fontsize=9)
 
-fig2.savefig("fig2_ablation_depth.png", dpi=150, bbox_inches="tight")
+fig2.savefig("process_1/figures/fig2_ablation_depth.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig2_ablation_depth.png")
 
 # ──────────────────────────────────────────────────────────────────────────────

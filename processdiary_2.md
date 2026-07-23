@@ -39,12 +39,18 @@ Kontrol: yeni Silicon Wafer satırları ile eski `01072026_metadata.xlsx` arası
 
    Gradient Boosting yine birinci; genişleyen 1.45 W verisi sayesinde CV R² hafif iyileşti (0.754 → 0.778).
 
-3. **Confusion matrix üretildi** (`fig10_confusion_matrix_multipower.png`, `confusion_matrix_multipower.csv`) — regresyon problemi olduğu için ölçülen derinlik 4 çeyreklik dilime bölündü (Sığ/Orta-düşük/Orta-yüksek/Derin), en iyi modelin out-of-fold CV tahminiyle karşılaştırıldı:
+3. **Confusion matrix üretildi** (`process_2/figures/fig10_confusion_matrix_multipower.png`, `confusion_matrix_multipower.csv`) — regresyon problemi olduğu için ölçülen derinlik 4 çeyreklik dilime bölündü (Sığ/Orta-düşük/Orta-yüksek/Derin), en iyi modelin out-of-fold CV tahminiyle karşılaştırıldı:
    - Tam isabet: **%62.7**
    - ±1 komşu dilim toleransı: **%97.8** (yani model neredeyse hiçbir zaman iki kategori birden yanılmıyor)
    - En çok karışan çift: Orta-düşük ↔ Orta-yüksek (beklenen — sınır civarındaki değerler).
+
+4. **Görseller süreç bazlı klasörlere ayrıldı** — her process'in kendi çıktısı artık kendi klasöründe:
+   - `process_1/figures/` — fig1–fig6 (tek-güç pipeline) + fig7–fig9'un process-1'deki ilk hali (git geçmişinden çıkarıldı).
+   - `process_2/figures/` — fig7–fig9'un bu turda yeniden eğitilen güncel hali + yeni fig10 (confusion matrix).
+   - `ablation_matrix.py`, `ablation_ml_compare.py`, `ablation_ml_compare_multipower.py` artık görselleri doğrudan ilgili `process_N/figures/` klasörüne yazıyor.
 
 ## Sonraki adımlar
 - Stainless Steel için veri birikince ayrı bir model kurulmalı (malzeme başına ayrı model, ya da malzeme kategorik özellik olarak eklenmeli).
 - Yeni gelen her dosyada `Material` sütunu satır satır kontrol edilmeli — `16072026_metadata.xlsx` örneğinde olduğu gibi tek dosya birden fazla malzeme içerebiliyor.
 - Rapor/sunum bu turun sonuçlarıyla güncellenmedi — istenirse bir sonraki adımda yapılabilir.
+- Bundan sonraki her yeni veri/işlem turu: yeni bir `process_N/figures/` klasörü + `processdiary_N.md` açılarak devam edecek.

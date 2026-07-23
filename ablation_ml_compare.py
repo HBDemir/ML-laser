@@ -238,7 +238,7 @@ for ax, (name, y_hat), c in zip(axes, predictions.items(), colors):
     ax.grid(alpha=0.3)
 
 fig1.tight_layout()
-fig1.savefig("fig3_model_scatter.png", dpi=150, bbox_inches="tight")
+fig1.savefig("process_1/figures/fig3_model_scatter.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig3_model_scatter.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -298,7 +298,7 @@ ax_cmp.legend(fontsize=6.5, loc="lower right")
 ax_cmp.grid(alpha=0.3)
 
 fig2.tight_layout()
-fig2.savefig("fig4_model_metrics.png", dpi=150, bbox_inches="tight")
+fig2.savefig("process_1/figures/fig4_model_metrics.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig4_model_metrics.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -412,7 +412,7 @@ sm.set_array([])
 cb = fig3.colorbar(sm, ax=axes3.ravel().tolist(), fraction=0.012, pad=0.01)
 cb.set_label("Ablasyon Derinliği (µm)", fontsize=9)
 
-fig3.savefig("fig5_best_model_matrix.png", dpi=150, bbox_inches="tight")
+fig3.savefig("process_1/figures/fig5_best_model_matrix.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig5_best_model_matrix.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -446,7 +446,7 @@ ax4.set_ylabel("Ablasyon Derinliği (µm)", fontsize=10)
 ax4.legend(fontsize=8, ncol=3)
 ax4.grid(alpha=0.3)
 fig4.tight_layout()
-fig4.savefig("fig6_depth_curves.png", dpi=150, bbox_inches="tight")
+fig4.savefig("process_1/figures/fig6_depth_curves.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig6_depth_curves.png")
 
 print("\nTamamlandı.")

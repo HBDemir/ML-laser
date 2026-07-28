@@ -69,12 +69,27 @@ METADATA_FILES = [
 frames = []
 for f in METADATA_FILES:
     d = pd.read_excel(f"{METADATA_DIR}/{f}")
-    d = d[["Material", "Power(W)", "Scanning speed(mm/s)", "Pass", "Range(micron)"]].copy()
-    d.columns = ["material", "power", "scan_speed", "pass_count", "depth_um"]
+    d = d[["Material", "Power(W)", "Scanning speed(mm/s)", "Pass", "Range(micron)",
+           "Sample date", "Sample no"]].copy()
+    d.columns = ["material", "power", "scan_speed", "pass_count", "depth_um",
+                 "sample_date", "sample_no"]
     frames.append(d)
 
 raw_all = pd.concat(frames, ignore_index=True)
-print(f"Toplam ham satır (tüm malzemeler): {len(raw_all)}  |  Malzemeler: {sorted(raw_all['material'].unique())}")
+print(f"Toplam ham satır (tüm malzemeler, dedup öncesi): {len(raw_all)}  |  Malzemeler: {sorted(raw_all['material'].unique())}")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# ÇAKIŞAN TEKRAR ÖLÇÜMLER — aynı fiziksel örneğin (aynı material, power, hız,
+# pass, sample_date, sample_no) birden fazla dosyada farklı değerle ölçülmesi.
+# Karar: ESKİ veri (METADATA_FILES'ta önce gelen dosya) korunur, yeni atılır.
+# (processdiary_3'te tespit edilen 36 satırlık uyuşmazlık — bkz. rapor Bölüm 11.)
+# ──────────────────────────────────────────────────────────────────────────────
+dedup_key = ["material", "power", "scan_speed", "pass_count", "sample_date", "sample_no"]
+n_before = len(raw_all)
+raw_all = raw_all.drop_duplicates(subset=dedup_key, keep="first")
+n_dropped = n_before - len(raw_all)
+print(f"Çakışan tekrar ölçüm (yeni dosyadan atılan): {n_dropped} satır")
+print(f"Toplam ham satır (dedup sonrası): {len(raw_all)}")
 
 # Stainless Steel'i ayrı özetle — tek güç/tek pass, henüz ayrı model için yetersiz
 steel = raw_all[raw_all["material"] == "Stainless Steel"]

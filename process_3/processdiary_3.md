@@ -71,4 +71,34 @@ Confusion matrix güncellendi: tam isabet %62.7 → **%61.8**, ±1 dilim toleran
 ## Sonraki adımlar
 - **Öncelik:** 36 replike çiftteki uyuşmazlığın kaynağı araştırılmalı — kalibrasyon mu, yanlış etiketleme mi, gerçek tekrarlanabilirlik sorunu mu? Cevaba göre ya bir düzeltme faktörü ya da veri toplama protokolü değişikliği gerekebilir.
 - 1.60 W için hâlâ 500 mm/s altında veri yok — aynı şekilde doldurulmalı.
-- Rapor/sunum bu turun sonuçlarıyla henüz güncellenmedi.
+
+---
+
+## Güncelleme (aynı gün, 28.07.2026): "Eski veri kazanır" kararı
+
+Kullanıcı talimatı: çakışan noktalarda **eski ölçüm (11.06.2025) kullanılsın, yeni (06.08.2025) atılsın**. `ablation_ml_compare_multipower.py`'ye uygulandı:
+
+- Ham veri artık `sample_date` + `sample_no` da dahil edilerek yükleniyor.
+- `METADATA_FILES` listesindeki sıraya göre (eski dosyalar önce) `drop_duplicates(keep="first")` ile aynı (malzeme, güç, hız, pass, örnek tarihi, örnek no) anahtarına sahip tekrarlar eleniyor.
+- Beklenmedik ek bulgu: aynı çakışma deseni **Stainless Steel** verisinde de var — `16072026_metadata.xlsx` ve `21072026_metadata.xlsx` arasında 12 satır çakışıyor. Aynı kuralla (eski/ilk dosya kazanır) çözüldü.
+- Toplam **49 satır** elendi (37 Silicon Wafer + 12 Stainless Steel — ilk analizdeki "36" sayısı yalnızca Silicon Wafer'ı kapsıyordu, tam ham veri setinde 37'ydi).
+
+**Güncel sonuçlar (dedup sonrası):**
+
+| Metrik | Dedup öncesi (ortalama) | Dedup sonrası (eski kazanır) |
+|---|---|---|
+| Silicon Wafer ham ölçüm | 690 | 697 → 653 (Stainless Steel 44 ayrı) |
+| Tekil kombinasyon | 597 | 597 |
+| Gradient Boosting CV R² | 0.6929 | **0.7020** |
+| Gradient Boosting CV RMSE | 3.68 µm | **3.66 µm** |
+| Confusion matrix tam isabet | %61.8 | **%61.5** |
+| Confusion matrix ±1 dilim | %97.0 | **%97.5** |
+
+Sonuç: dedup, ortalama-alma yaklaşımına göre hafif iyileşme getirdi ama 0.778'e (06082025 eklenmeden önceki değer) geri dönmedi — çünkü 1.85 W'a giren ~86 gerçekten yeni (çakışmayan) düşük-hız noktası hâlâ modelde ve bu bölge zaten gürültülü. Yani kalan düşüş artık veri kalitesi sorunu değil, meşru yeni veri.
+
+Rapor Bölüm 11 bu kararla ve güncel sayılarla güncellendi (`rapor.pdf` yeniden üretildi).
+
+## Sonraki adımlar (güncel)
+- 36+12 çakışmanın kök nedeni hâlâ araştırılmadı — "eski kazanır" kuralı geçici, kanıta dayalı bir düzeltmeyle değişebilir.
+- 1.60 W için hâlâ 500 mm/s altında veri yok.
+- Sunum (pptx) bu turun sonuçlarıyla henüz güncellenmedi.

@@ -130,3 +130,25 @@ Rapor'a Bölüm 12 olarak eklendi (Bölüm 11 ve öncesi değişmedi), `rapor.pd
 - 14 outlier'ın gerçek ölçüm hatası mı gerçek fiziksel varyasyon mu olduğu netleşmeli.
 - 1.60 W için 500 mm/s altında veri yok.
 - Sunum (pptx) hâlâ Process 2 durumunda, Process 3 ile güncellenmedi.
+
+---
+
+## Güncelleme (29.07.2026): 13 modelli genişletilmiş karşılaştırma + LightGBM ayarı
+
+Kullanıcı isteği: "başka model deneyelim, sadece bunlarla kısıtlanmıyoruz." `ablation_ml_compare_extended.py` yazıldı — process_3'ün 6 modeline 7 yeni model eklendi: **XGBoost, LightGBM, CatBoost, Extra Trees, KNN, Huber (robust), MLP**.
+
+**Sonuç: yeni en iyi model — LightGBM** (CV R²=**0.7254**, RMSE=3.52 µm), Gradient Boosting'i (0.7020) geçti. CatBoost (0.7061) ve XGBoost (0.6943) de üstünde. Üç modern boosting kütüphanesi de ilk 4'te.
+
+**Şaşırtıcı bulgu:** Huber (robust) regresyon en kötü modellerden biri (CV R²=0.456) — outlier'lara dayanıklı olması beklenirken. Yorum: 28.07 EDA'sında bulunan 14 outlier muhtemelen gürültü değil, gerçek ama doğrusal olmayan sinyal; Huber bunları bastırıp bilgi kaybediyor, ağaç modelleri ise öğrenebiliyor.
+
+**Ek soru (kullanıcı, mid-turn): "epoch sayısının faydası olur mu?"** MLP ilk denemede `early_stopping=True` ile yalnızca **219 epoch'ta durmuş**, CV R²=0.516 vermişti. Erken durdurma kapatılıp 2000 epoch'a izin verilince R² **0.660**'a çıktı (Random Forest'a yakın; 5000 epoch'ta ek iyileşme yok). Script'teki MLP ayarı buna göre düzeltildi (`early_stopping=False`).
+
+**Ek soru (kullanıcı, mid-turn): "LightGBM'in n_estimators'ını da optimize edelim."** 50–2000 aralığında tarandı (`lightgbm_n_estimators_sweep.csv`, fig15): en iyi n=250 (R²=0.7261), ama mevcut 300'den (0.7254) farkı CV std'sinin (±0.037) çok altında — **pratikte eşdeğer, değişiklik yapılmadı**. 700+'ta hafif aşırı öğrenme belirtisi var.
+
+Rapor'a Bölüm 13 olarak eklendi (fig14: 13 model karşılaştırması, fig15: n_estimators taraması). `rapor.pdf` 24 sayfaya çıktı.
+
+## Sonraki adımlar (29.07.2026 sonu itibarıyla)
+- Üretim modeli LightGBM'e geçirilmeli — confusion matrix ve tam ızgara tahminleri bununla yeniden üretilmeli.
+- 36+12 çakışmanın kök nedeni hâlâ araştırılmadı.
+- 14 outlier'ın kaynağı hâlâ netleşmedi.
+- Sunum (pptx) hâlâ Process 2 durumunda.

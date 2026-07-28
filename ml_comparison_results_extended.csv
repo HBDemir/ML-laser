@@ -1,0 +1,14 @@
+Model,Yeni mi?,Test RMSE (µm),Test R²,Stratified CV R²,Stratified CV RMSE (µm),CV R² std
+LightGBM,Evet,4.007,0.655,0.7254,3.516,0.0381
+CatBoost,Evet,4.155,0.6289,0.7061,3.634,0.0446
+Gradient Boosting,Hayır (process_3),3.851,0.6813,0.702,3.66,0.0362
+XGBoost,Evet,3.686,0.708,0.6943,3.701,0.0501
+Random Forest,Hayır (process_3),4.351,0.5931,0.6649,3.886,0.0423
+MLP (küçük sinir ağı),Evet,4.293,0.6039,0.66,3.915,0.0509
+KNN (k=5),Evet,4.436,0.577,0.6573,3.93,0.0376
+Gaussian Process,Hayır (process_3),4.016,0.6533,0.6303,4.036,0.1226
+SVR (RBF),Hayır (process_3),4.953,0.4727,0.6248,4.109,0.0635
+Poly Regression (d=3),Hayır (process_3),4.615,0.5422,0.6187,4.151,0.0362
+Extra Trees,Evet,5.355,0.3838,0.6026,4.232,0.0615
+Linear Regression,Hayır (process_3),5.25,0.4076,0.4863,4.807,0.0956
+Huber (robust),Evet,5.375,0.379,0.4562,4.936,0.1216

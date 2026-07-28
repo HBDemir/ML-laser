@@ -157,7 +157,7 @@ for name, model in models.items():
     print(f"  {name:<24} {'[YENİ]' if is_new else '        '}  Test R²={r2:.4f}  StratCV R²={cv_r2:.4f} ±{np.std(cv_r2_scores):.4f}")
 
 results_df = pd.DataFrame(results).sort_values("Stratified CV R²", ascending=False)
-results_df.to_csv("ml_comparison_results_extended.csv", index=False)
+results_df.to_csv("results/ml_comparison_results_extended.csv", index=False)
 print("\nKaydedildi: ml_comparison_results_extended.csv\n")
 print(results_df.to_string(index=False))
 

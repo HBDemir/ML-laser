@@ -83,7 +83,7 @@ print(f"\n|z| > {Z_THRESH} olan outlier sayısı: {len(outliers)} / {len(df)} ({
 low_speed_outliers = outliers[outliers["scan_speed"] <= 500]
 print(f"Bunların ≤500 mm/s'de olanı: {len(low_speed_outliers)} / {len(outliers)} "
       f"({100*len(low_speed_outliers)/max(len(outliers),1):.0f}%)")
-outliers.to_csv("outliers_zscore.csv", index=False, float_format="%.3f")
+outliers.to_csv("results/outliers_zscore.csv", index=False, float_format="%.3f")
 print("Kaydedildi: outliers_zscore.csv")
 print(outliers[["power", "scan_speed", "pass_count", "depth_um", "z_score"]].head(15).to_string(index=False))
 
@@ -180,7 +180,7 @@ for name in models:
         "CV RMSE (log-dönüşüm, µm)": round(rmse_log, 3),
     })
 comparison_df = pd.DataFrame(rows).sort_values("CV R² (log-dönüşüm)", ascending=False)
-comparison_df.to_csv("log_target_comparison.csv", index=False)
+comparison_df.to_csv("results/log_target_comparison.csv", index=False)
 print("\n=== Ham vs Log-dönüşümlü hedef karşılaştırması (Stratified 5-fold CV) ===")
 print(comparison_df.to_string(index=False))
 print("\nKaydedildi: log_target_comparison.csv")

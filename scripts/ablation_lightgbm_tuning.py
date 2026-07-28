@@ -130,17 +130,17 @@ results_summary = pd.DataFrame([
      "CV R² std": round(search.cv_results_["std_test_score"][search.best_index_], 4),
      "Test R²": round(test_r2, 4)},
 ])
-results_summary.to_csv("lightgbm_tuning_summary.csv", index=False)
+results_summary.to_csv("results/lightgbm_tuning_summary.csv", index=False)
 
 best_params_df = pd.DataFrame([search.best_params_]).T.reset_index()
 best_params_df.columns = ["Parametre", "En iyi değer"]
-best_params_df.to_csv("lightgbm_best_params.csv", index=False)
+best_params_df.to_csv("results/lightgbm_best_params.csv", index=False)
 
 # top-10 denemeyi de kaydet (parametre hassasiyeti için)
 cv_results_df = pd.DataFrame(search.cv_results_)
 cv_results_df = cv_results_df.sort_values("mean_test_score", ascending=False).head(15)
 cols = ["mean_test_score", "std_test_score"] + [c for c in cv_results_df.columns if c.startswith("param_")]
-cv_results_df[cols].to_csv("lightgbm_top15_trials.csv", index=False)
+cv_results_df[cols].to_csv("results/lightgbm_top15_trials.csv", index=False)
 
 print("\nKaydedildi: lightgbm_tuning_summary.csv, lightgbm_best_params.csv, lightgbm_top15_trials.csv")
 print("\nTamamlandı.")

@@ -193,7 +193,7 @@ for name, model in models.items():
           f"StratCV R²={cv_r2:.4f} ±{np.std(cv_r2_scores):.4f}")
 
 results_df = pd.DataFrame(results).sort_values("Stratified CV R²", ascending=False)
-results_df.to_csv("ml_comparison_results.csv", index=False)
+results_df.to_csv("results/ml_comparison_results.csv", index=False)
 print("\nKaydedildi: ml_comparison_results.csv")
 print("\n", results_df.to_string(index=False))
 
@@ -339,7 +339,7 @@ df_grid["depth_um_measured"] = df_grid.apply(
 df_grid["is_predicted"] = df_grid["depth_um_measured"].isna()
 df_grid["power_W"]      = POWER_W
 
-df_grid.to_csv("ablation_grid_predictions.csv", index=False, float_format="%.4f")
+df_grid.to_csv("results/ablation_grid_predictions.csv", index=False, float_format="%.4f")
 print("Kaydedildi: ablation_grid_predictions.csv")
 
 # ──────────────────────────────────────────────────────────────────────────────

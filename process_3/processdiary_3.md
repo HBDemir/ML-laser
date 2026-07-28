@@ -179,3 +179,26 @@ En iyi parametreler: `learning_rate=0.033` (düşük), `n_estimators=400` (yüks
 - 36+12 çakışmanın kök nedeni hâlâ araştırılmadı.
 - 14 outlier'ın kaynağı hâlâ netleşmedi.
 - Sunum (pptx) hâlâ Process 2 durumunda — Process 3'ün hiçbir bulgusu (dedup, EDA, 13 model, tuning) sunuma yansımadı.
+
+---
+
+## Güncelleme (29.07.2026, aynı gün): Nihai model üretildi + repo yeniden düzenlendi
+
+**1) Nihai üretim modeli** — `scripts/ablation_final_model.py` yazıldı: Bölüm 14'ün tuned LightGBM ayarlarıyla (a) out-of-fold confusion matrix yeniden üretildi (tam isabet %61.5→**%63.8**, ±1 dilim %97.5→%96.8), (b) tüm veriyle eğitilen model, her güç seviyesinin gözlenen aralığında tam ızgara tahmini üretti (1116 satır: 432 gerçek ölçüm + 684 ML tahmini). Rapor'a Bölüm 15 olarak eklendi.
+
+**2) Repo yeniden düzenlendi** — kullanıcı "çok karmaşık oldu, düzenli dursun" dedi. Kök dizinde 6 python script'i, 12 CSV ve 4 rapor/sunum dosyası dağınık haldeydi. Yeni yapı:
+- `scripts/` — tüm 8 Python script'i (2 tanesi bu turda formalize edildi: `ablation_final_model.py`, `ablation_lightgbm_n_estimators_sweep.py` — ikincisi daha önce yalnızca inline komut olarak çalıştırılmıştı, script'e dönüştürüldü)
+- `results/` — tüm CSV çıktılar (script'lerdeki `.to_csv()` yolları `results/` önekiyle güncellendi)
+- `reports/` — `rapor.html`, `rapor.pdf`, `sunum.html`, `sunum.pptx`
+- `data/`, `process_1/2/3/` — değişmedi
+- Kök dizine `README.md` eklendi (klasör haritası + script çalıştırma sırası)
+
+Script'ler `data/metadata/...` ve `process_N/figures/...` gibi göreli yollar kullandığı için (repo kökünden çalıştırıldıkları sürece) taşınmaları çalışma mantığını bozmadı — test edildi (`python3 scripts/ablation_final_model.py` kökten çalıştırılıp doğrulandı).
+
+Rapor Artifact linki değişti (dosya yolu değiştiği için yeni URL): eski linkler artık güncellenmiyor.
+
+## Sonraki adımlar (29.07.2026 sonu, güncel)
+- 36+12 çakışmanın kök nedeni hâlâ araştırılmadı.
+- 14 outlier'ın kaynağı hâlâ netleşmedi.
+- Sunum (pptx) hâlâ Process 2 durumunda, reports/ altına taşındı ama içerik güncellenmedi.
+- `results/final_grid_predictions.csv` üretim parametre seçim aracına dönüştürülebilir.

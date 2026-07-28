@@ -360,7 +360,7 @@ for pi, p in enumerate(PASSES):
             "is_predicted":       nsamp_mat[pi, si] == 0,
         })
 
-pd.DataFrame(rows).to_csv("ablation_predictions.csv", index=False, float_format="%.4f")
+pd.DataFrame(rows).to_csv("results/ablation_predictions.csv", index=False, float_format="%.4f")
 print("Kaydedildi: ablation_predictions.csv")
 
 plt.show()

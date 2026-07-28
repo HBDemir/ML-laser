@@ -197,7 +197,7 @@ for name, model in models.items():
           f"StratCV R²={cv_r2:.4f} ±{np.std(cv_r2_scores):.4f}")
 
 results_df = pd.DataFrame(results).sort_values("Stratified CV R²", ascending=False)
-results_df.to_csv("ml_comparison_results_multipower.csv", index=False)
+results_df.to_csv("results/ml_comparison_results_multipower.csv", index=False)
 print("\nKaydedildi: ml_comparison_results_multipower.csv")
 print("\n", results_df.to_string(index=False))
 
@@ -330,7 +330,7 @@ print(f"  Sınır değerleri (µm): {[round(e, 2) for e in edges[1:-1]]}")
 print(f"  Tam isabet oranı: {acc:.3f}  |  ±1 dilim tolerans: {tol_acc:.3f}")
 print(pd.DataFrame(cm, index=bin_labels, columns=bin_labels))
 
-pd.DataFrame(cm, index=bin_labels, columns=bin_labels).to_csv("confusion_matrix_multipower.csv")
+pd.DataFrame(cm, index=bin_labels, columns=bin_labels).to_csv("results/confusion_matrix_multipower.csv")
 print("Kaydedildi: confusion_matrix_multipower.csv")
 
 fig4, ax4 = plt.subplots(figsize=(6.5, 5.5))

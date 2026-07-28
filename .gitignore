@@ -2,3 +2,5 @@
 .DS_Store
 _$*.xlsx
 catboost_info/
+__pycache__/
+*.pyc

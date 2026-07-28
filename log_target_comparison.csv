@@ -1,0 +1,7 @@
+Model,CV R² (ham),CV R² (log-dönüşüm),Fark,"CV RMSE (ham, µm)","CV RMSE (log-dönüşüm, µm)"
+Gradient Boosting,0.702,0.6833,-0.0186,3.66,3.765
+Random Forest,0.6649,0.6512,-0.0137,3.886,3.962
+Poly Regression (d=3),0.6187,0.5742,-0.0445,4.151,4.384
+SVR (RBF),0.6248,0.5019,-0.1228,4.109,4.741
+Gaussian Process,0.6303,0.4564,-0.1739,4.036,4.933
+Linear Regression,0.4863,-0.1958,-0.6821,4.807,7.219

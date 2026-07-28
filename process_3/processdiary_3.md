@@ -102,3 +102,31 @@ Rapor Bölüm 11 bu kararla ve güncel sayılarla güncellendi (`rapor.pdf` yeni
 - 36+12 çakışmanın kök nedeni hâlâ araştırılmadı — "eski kazanır" kuralı geçici, kanıta dayalı bir düzeltmeyle değişebilir.
 - 1.60 W için hâlâ 500 mm/s altında veri yok.
 - Sunum (pptx) bu turun sonuçlarıyla henüz güncellenmedi.
+
+---
+
+## Güncelleme (aynı gün, 28.07.2026): EDA genişletmesi — outlier analizi + log-dönüşüm testi
+
+Kullanıcı genel bir "gürültülü veri nasıl ele alınır" kontrol listesi paylaştı; projeye uygulanabilir olanlar değerlendirildi. Çoğu zaten pipeline'da vardı (scaling, log(hız) özelliği, Ridge, stratified CV, ağaç tabanlı modeller zaten en iyi çıkıyor). İki eksik analiz `ablation_eda_noise_analysis.py` ile eklendi:
+
+**1) Z-score/boxplot outlier tespiti** (her güç×pass grubunda ayrı ayrı, |z|>2.5 eşiği):
+- 597 noktadan **14'ü (%2.3) outlier**.
+- Bunların **%86'sı (12/14) ≤500 mm/s'de** — "düşük hız bölgesi gürültülü" hipotezini ilk kez sayısal olarak doğruladı.
+- En büyük outlier: 1.85 W, 10 mm/s, pass=5, derinlik=33.6 µm (z=+4.15).
+- Çıktı: `outliers_zscore.csv`, `process_3/figures/fig12_outlier_boxplot.png`.
+- Noktalar **silinmedi**, yalnızca işaretlendi — kaynağı belirsiz.
+
+**2) Log-dönüşümlü hedef testi** (`depth_um` yerine `log(depth_um)`, tahminler µm ölçeğine geri dönüştürülüp karşılaştırıldı):
+- **Sonuç: log-dönüşüm önerilmiyor.** Tüm modellerde ham hedef daha iyi.
+- En iyi modelde (Gradient Boosting) fark küçük ama tutarlı (CV R² 0.702 → 0.683, −0.019).
+- Doğrusal Regresyon'da çarpıcı bozulma: CV R² 0.486 → **−0.196** (log-dönüşümde negatif R²).
+- Çıktı: `log_target_comparison.csv`, `process_3/figures/fig13_log_target_comparison.png`.
+- **Karar: mevcut pipeline (ham `depth_um` hedefi) değiştirilmedi.**
+
+Rapor'a Bölüm 12 olarak eklendi (Bölüm 11 ve öncesi değişmedi), `rapor.pdf` yeniden üretildi.
+
+## Sonraki adımlar (28.07.2026 sonu itibarıyla)
+- 36+12 çakışmanın kök nedeni araştırılmalı.
+- 14 outlier'ın gerçek ölçüm hatası mı gerçek fiziksel varyasyon mu olduğu netleşmeli.
+- 1.60 W için 500 mm/s altında veri yok.
+- Sunum (pptx) hâlâ Process 2 durumunda, Process 3 ile güncellenmedi.

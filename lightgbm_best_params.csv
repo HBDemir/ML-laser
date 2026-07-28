@@ -1,0 +1,11 @@
+Parametre,En iyi değer
+colsample_bytree,0.87218265054373
+learning_rate,0.03270514046846349
+max_depth,-1.0
+min_child_samples,13.0
+n_estimators,400.0
+num_leaves,31.0
+reg_alpha,1.7202447943784092
+reg_lambda,1.5597019777866996
+subsample,0.6158475301393428
+subsample_freq,1.0

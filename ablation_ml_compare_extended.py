@@ -101,10 +101,16 @@ models = {
     ]),
     # --- yeni modeller ---
     "XGBoost": XGBRegressor(n_estimators=300, learning_rate=0.05, max_depth=4, random_state=42, verbosity=0),
-    # n_estimators=300 taranıp doğrulandı (50-2000 aralığı): en iyi n=250 (CV R²=0.7261),
-    # 300'den farkı (0.7254) CV std'sinin (±0.037) çok altında — pratikte eşdeğer, değiştirilmedi.
-    # Detay: lightgbm_n_estimators_sweep.csv, process_3/figures/fig15.
-    "LightGBM": LGBMRegressor(n_estimators=300, learning_rate=0.05, max_depth=4, random_state=42, verbosity=-1, min_child_samples=5),
+    # Geniş hiperparametre araması (ablation_lightgbm_tuning.py, 200 deneme
+    # RandomizedSearchCV) bu ayarları buldu: CV R² 0.7254 -> 0.7410, RMSE 3.52 -> 3.42 µm,
+    # CV std de düştü (±0.038 -> ±0.028, daha kararlı). Detay: lightgbm_best_params.csv,
+    # lightgbm_tuning_summary.csv, process_3/figures/fig16.
+    "LightGBM": LGBMRegressor(
+        n_estimators=400, learning_rate=0.0327, num_leaves=31, max_depth=-1,
+        min_child_samples=13, reg_alpha=1.7202, reg_lambda=1.5597,
+        colsample_bytree=0.8722, subsample=0.6158, subsample_freq=1,
+        random_state=42, verbosity=-1,
+    ),
     "CatBoost": CatBoostRegressor(iterations=300, learning_rate=0.05, depth=4, random_state=42, verbose=False),
     "Extra Trees": ExtraTreesRegressor(n_estimators=300, random_state=42, n_jobs=-1),
     "KNN (k=5)": Pipeline([("sc", StandardScaler()), ("m", KNeighborsRegressor(n_neighbors=5))]),

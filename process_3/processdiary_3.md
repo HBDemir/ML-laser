@@ -152,3 +152,30 @@ Rapor'a Bölüm 13 olarak eklendi (fig14: 13 model karşılaştırması, fig15: 
 - 36+12 çakışmanın kök nedeni hâlâ araştırılmadı.
 - 14 outlier'ın kaynağı hâlâ netleşmedi.
 - Sunum (pptx) hâlâ Process 2 durumunda.
+
+---
+
+## Güncelleme (29.07.2026, aynı gün): LightGBM geniş hiperparametre araması
+
+Kullanıcı, LightGBM hiperparametrelerini 4 gruba ayıran detaylı bir referans paylaştı (yapısal: n_estimators/learning_rate/num_leaves/max_depth; overfitting kontrolü: min_child_samples/reg_alpha/reg_lambda; örnekleme: colsample_bytree/subsample; görev: objective/metric/boosting) ve "bunlara bak" dedi. `ablation_lightgbm_tuning.py` yazıldı: **RandomizedSearchCV, 200 kombinasyon**, %80/20 train/test ayrımı (test hiç aramaya girmedi), train üzerinde güce-göre-stratified 5-fold CV.
+
+**Sonuç — gerçek ama mütevazı bir kazanç:**
+
+| | Baseline | Tuned |
+|---|---|---|
+| CV R² (597 nokta, tam protokol) | 0.7254 | **0.7410** |
+| CV RMSE | 3.52 µm | **3.42 µm** |
+| CV std (kararlılık) | ±0.038 | **±0.028** (daha kararlı) |
+| Test R² (arama görmedi) | 0.655 | **0.667** (+0.012) |
+
+En iyi parametreler: `learning_rate=0.033` (düşük), `n_estimators=400` (yüksek, telafi), `num_leaves=31`, `max_depth=-1`, `min_child_samples=13`, `reg_alpha=1.72`, `reg_lambda=1.56` (güçlü L1/L2), `colsample_bytree=0.87`, `subsample=0.62`. Desen: **daha yavaş öğrenme + daha fazla ağaç + güçlü regularizasyon + agresif satır örnekleme** — küçük/gürültülü veri setinde beklenen yön.
+
+**Parametre hassasiyeti düşük:** en iyi 15 denemenin CV R²'si dar bir bantta (0.719–0.729) kümeleniyor, tek bir "sihirli" kombinasyon yok. `learning_rate` ve `num_leaves` geniş aralıkta değişip benzer sonuç veriyor; asıl ortak payda güçlü subsample + bir miktar L1/L2.
+
+**Karar: tuned ayarlar üretim konfigürasyonu olarak benimsendi.** `ablation_ml_compare_extended.py`'deki LightGBM tanımı güncellendi. Rapor'a Bölüm 14 olarak eklendi (fig16), `rapor.pdf` 27 sayfaya çıktı.
+
+## Sonraki adımlar (güncel, 29.07.2026 sonu)
+- Confusion matrix ve tam ızgara tahminleri tuned LightGBM ile yeniden üretilmeli.
+- 36+12 çakışmanın kök nedeni hâlâ araştırılmadı.
+- 14 outlier'ın kaynağı hâlâ netleşmedi.
+- Sunum (pptx) hâlâ Process 2 durumunda — Process 3'ün hiçbir bulgusu (dedup, EDA, 13 model, tuning) sunuma yansımadı.

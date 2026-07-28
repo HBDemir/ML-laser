@@ -12,7 +12,8 @@ Silikon gofret (+ başlangıç aşamasında Stainless Steel) üzerinde lazer par
 | `results/` | Script çıktısı CSV'ler (model sonuçları, tahminler, tarama sonuçları) |
 | `reports/` | Rapor (`rapor.html` / `rapor.pdf`) ve sunum (`sunum.html` / `sunum.pptx`) |
 | `process_1/`, `process_2/`, `process_3/` | Her veri/analiz turunun günlüğü (`processdiaryN.md`) ve o turda üretilen görseller (`figures/`) |
-| `finn/` | Ayrı bir modelleme hattı: fiziksel korunum yasasını (ısı denklemi) sabit tutup malzeme katsayılarını sinir ağıyla öğrenen FINN prototipi — tablo-tabanlı ML pipeline'ından bağımsız, kendi `README.md`'si var |
+| `finn/` | Fiziksel modelleme hattı #1: sonlu-hacim çözücü + öğrenilebilir malzeme katsayıları (FINN) — kendi `README.md`'si var |
+| `pinn/` | Fiziksel modelleme hattı #2: sıcaklık alanını doğrudan öğrenen, PDE'yi kayıp fonksiyonuna gömen PINN — kendi `README.md`'si var. FINN ile aynı kök soruna (eşik-tabanlı ablasyon kriterinin kötü koşulluluğu) bağımsız olarak ulaştı, bkz. her iki README |
 
 ## Script'ler (çalıştırma sırası, hepsi repo kökünden çalıştırılır)
 

@@ -46,6 +46,11 @@ class MaterialCoeffs(nn.Module):
         self._cpb_raw = nn.Parameter(torch.tensor(0.0))
         self._A_raw = nn.Parameter(torch.tensor(0.0))
         self._mua_raw = nn.Parameter(torch.tensor(self._inv_sigmoid(math.log(1e5 / 1e3) / math.log(1e7 / 1e3))))
+        # §5b enerji-dengesi kriteri için gizli ısılar (J/kg). Silikon literatür
+        # değerleri: L_m (erime) ≈ 1.79 MJ/kg, L_v (buharlaşma) ≈ 12.8 MJ/kg —
+        # başlangıç noktası, öğrenilebilir. Aralıklar: L_m∈[0.5,5] MJ/kg, L_v∈[3,20] MJ/kg.
+        self._Lm_raw = nn.Parameter(torch.tensor(self._inv_sigmoid((1.79e6 - 0.5e6) / (5e6 - 0.5e6))))
+        self._Lv_raw = nn.Parameter(torch.tensor(self._inv_sigmoid((12.8e6 - 3e6) / (20e6 - 3e6))))
 
     @staticmethod
     def _inv_sigmoid(p):
@@ -77,13 +82,32 @@ class MaterialCoeffs(nn.Module):
         log_ratio = torch.sigmoid(self._mua_raw) * math.log(1e7 / 1e3)
         return 1e3 * torch.exp(log_ratio)
 
+    def latent_heats(self):
+        Lm = 0.5e6 + (5e6 - 0.5e6) * torch.sigmoid(self._Lm_raw)
+        Lv = 3e6 + (20e6 - 3e6) * torch.sigmoid(self._Lv_raw)
+        return Lm, Lv
+
+    def sensible_heat(self, T_hi, T_lo=T0):
+        """∫_{T_lo}^{T_hi} c_p(T) dT  [J/kg] — kapalı form (c_p doğrusal T-bağımlı)."""
+        cp0, b = self.cp0_b()
+        u_hi, u_lo = T_hi - 300.0, T_lo - 300.0
+        return cp0 * ((u_hi - u_lo) + b / (2 * 300.0) * (u_hi ** 2 - u_lo ** 2))
+
+    def ablation_energy_threshold(self):
+        """E_thresh [J/m^3] — §5b: ρ·(c_p ile T0->T_vap duyulur ısı + L_m + L_v)."""
+        Lm, Lv = self.latent_heats()
+        return RHO_SI * (self.sensible_heat(T_VAP) + Lm + Lv)
+
     def summary(self):
         k0, n = self.k0_n()
         cp0, b = self.cp0_b()
+        Lm, Lv = self.latent_heats()
         return {
             "k0 (W/mK)": k0.item(), "n": n.item(),
             "cp0 (J/kgK)": cp0.item(), "cp_b": b.item(),
             "A (soğurma)": self.A().item(), "mu_a (1/m)": self.mu_a().item(),
+            "L_m (MJ/kg)": Lm.item() / 1e6, "L_v (MJ/kg)": Lv.item() / 1e6,
+            "E_thresh (MJ/m3)": self.ablation_energy_threshold().item() / 1e6,
         }
 
 
@@ -164,3 +188,33 @@ def soft_ablation_depth_um(T_max_profile, dz_phys, T_vap=T_VAP, sharpness=25.0):
 def hard_ablation_depth_um(T_max_profile, dz_phys, T_vap=T_VAP):
     indicator = (T_max_profile >= T_vap).float()
     return indicator.sum(dim=-1) * dz_phys * 1e6
+
+
+def single_pulse_dose(power, speed, w0=W0):
+    """∫I(t)dt — tek geçişlik yüzey doz yoğunluğu [J/m^2].
+
+    Kapalı form: I(t)=2P/(πw0²)·exp(-2v²t²/w0²) Gaussian integrali
+    ∫I dt = P/(w0·v)·sqrt(2/π)  (sayısal integrasyonla doğrulandı, bkz. commit notu).
+    """
+    return power / (w0 * speed) * math.sqrt(2.0 / math.pi)
+
+
+def energy_balance_depth_um(power, speed, pass_count, coeffs, w0=W0):
+    """§5b — kapalı-form enerji-dengesi ablasyon derinliği [µm].
+
+    Q(z,t)=μ_a·A·I(t)·exp(-μ_a z) hem z hem t'de ayrışabilir olduğu için,
+    biriken hacimsel enerji de ayrışıyor: E(z) = E(0)·exp(-μ_a z).
+    E(z) ≥ E_thresh koşulunu z için çözünce kapalı form derinlik çıkıyor —
+    T(z,t) ağına veya zaman-adımlı bir çözüme gerek kalmadan, doğrudan
+    öğrenilebilir katsayılardan (A, μ_a, L_m, L_v, c_p) hesaplanıyor.
+    Bu formül T_max(z)'nin yumuşak-eşiklenmesinden çok daha iyi koşullu:
+    ne "hiç ablasyon yok" ne "sınırsız ısınma" gibi patolojik uçlara sıkışmıyor.
+    """
+    A = coeffs.A()
+    mu_a = coeffs.mu_a()
+    E_thresh = coeffs.ablation_energy_threshold()
+    dose = single_pulse_dose(power, speed, w0)          # (B,) J/m^2
+    E0 = pass_count * mu_a * A * dose                     # (B,) J/m^3 (yüzeyde)
+    ratio = (E0 / E_thresh).clamp(min=1e-12)
+    z_abl = torch.relu(torch.log(ratio) / mu_a)           # metre
+    return z_abl * 1e6

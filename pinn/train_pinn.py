@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 """
-PINN Eğitimi — Silicon Wafer, 1D Isı İletimi
-================================================
+PINN Eğitimi — Silicon Wafer, 1D Isı İletimi (v2 — §5b enerji-dengesi)
+==========================================================================
     python train_pinn.py [--subset N] [--epochs N]
 
+v1'de (bkz. git geçmişi) veri kaybı, T(z,t) ağının T_max(z) profilinden
+yumuşak-eşikle çıkarılan derinlikle hesaplanıyordu — bu, §5a'nın (gizli ısı yok)
+kötü koşullu kayıp yüzeyi yüzünden modelin "her yerde 0 derinlik" dejenere
+çözümüne çökmesine yol açtı (bkz. pinn/README.md, FINN'de de aynı sorun bulundu).
+
+v2: §5b enerji-dengesi kriterinin KAPALI FORM çözümü (energy_balance_depth_um,
+bkz. pinn_model.py) artık BİRİNCİL veri kaybı kaynağı — T(z,t) ağına veya zaman
+adımlamaya ihtiyaç duymadan, doğrudan öğrenilebilir katsayılardan (A, μ_a, L_m,
+L_v, c_p) hesaplanıyor, ne "hiç ablasyon" ne "sınırsız ısınma" uçlarına sıkışmıyor.
+
 Kayıp fonksiyonu 4 terimden oluşuyor:
-  1. PDE rezidüel  — governing equation, rastgele (z,t) kolokasyon noktalarında
-     otomatik türevle hesaplanıp sıfıra zorlanıyor.
-  2. Başlangıç koşulu (IC) — τ=0'da T=T0.
-  3. Sınır koşulu (BC) — z=0 ve z=Z_max'ta yalıtılmış (∂T/∂z=0).
-  4. Veri kaybı — ağın T_max(z) profilinden çıkarılan (yumuşak eşik) ablasyon
-     derinliği, ölçülen derinlikle karşılaştırılıyor (asıl kalibrasyon sinyali).
+  1. Veri kaybı (birincil) — kapalı-form enerji-dengesi derinliği vs ölçülen derinlik.
+  2. PDE rezidüel (ikincil/düzenleyici) — governing equation, T(z,t) ağı üzerinden
+     rastgele kolokasyon noktalarında otomatik türevle hesaplanıp sıfıra zorlanıyor;
+     ısı iletimi fiziğinin (k(T), c_p(T)) veri kaybıyla tutarlı kalmasını sağlıyor.
+  3. Başlangıç koşulu (IC) — τ=0'da T=T0.
+  4. Sınır koşulu (BC) — z=0 ve z=Z_max'ta yalıtılmış (∂T/∂z=0).
 
 PDE/IC/BC terimleri O(1) ölçeğe normalize ediliyor (aksi halde ham W/m^3
 mertebesindeki rezidüel, µm cinsindeki veri kaybını tamamen bastırır).
@@ -26,7 +36,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from pinn_model import (TemperatureNet, MaterialCoeffs, physical_time, volumetric_source,
-                         soft_ablation_depth_um, hard_ablation_depth_um, T0, T_VAP, Z_MAX, RHO_SI)
+                         energy_balance_depth_um, T0, T_VAP, Z_MAX, RHO_SI)
 
 METADATA_DIR = "../data/metadata"
 METADATA_FILES = [
@@ -54,24 +64,11 @@ def load_data():
                .agg(depth_um=("depth_um", "mean")))
 
 
-def data_loss_and_pred(net, coeffs, power, speed, pass_count, n_z=25, n_tau=10):
-    """Verilen örnek batch'i için T_max(z) profilini çıkarıp yumuşak/sert derinlik döndürür."""
-    B = power.shape[0]
-    z_grid = torch.linspace(0.02, 0.98, n_z)             # (n_z,)  0/1 uçlarından kaçın (BC ile çakışmasın)
-    tau_grid = torch.linspace(0.0, 1.0, n_tau)            # (n_tau,)
-
-    z_flat = z_grid.view(1, n_z, 1).expand(B, n_z, n_tau).reshape(-1)
-    tau_flat = tau_grid.view(1, 1, n_tau).expand(B, n_z, n_tau).reshape(-1)
-    P_flat = (power / P_SCALE).view(B, 1, 1).expand(B, n_z, n_tau).reshape(-1)
-    v_flat = (speed / V_SCALE).view(B, 1, 1).expand(B, n_z, n_tau).reshape(-1)
-    pc_flat = (pass_count / PASS_SCALE).view(B, 1, 1).expand(B, n_z, n_tau).reshape(-1)
-
-    T = net(z_flat, tau_flat, P_flat, v_flat, pc_flat).view(B, n_z, n_tau)
-    T_max = T.max(dim=-1).values                          # (B, n_z)
-    dz_phys = (z_grid[1] - z_grid[0]).item() * Z_MAX
-    pred_soft = soft_ablation_depth_um(T_max, dz_phys)
-    pred_hard = hard_ablation_depth_um(T_max, dz_phys)
-    return pred_soft, pred_hard
+def data_loss_and_pred(coeffs, power, speed, pass_count):
+    """§5b kapalı-form enerji-dengesi derinliği — T(z,t) ağına ihtiyaç yok.
+    Tek bir değer döndürür (yumuşak/sert ayrımı yok — formül zaten türevlenebilir
+    ve pürüzsüz, v1'deki gibi bir eşikleme yaklaşıklaması gerekmiyor)."""
+    return energy_balance_depth_um(power, speed, pass_count, coeffs)
 
 
 def pde_residual_loss(net, coeffs, power, speed, pass_count, n_pde=4):
@@ -179,8 +176,8 @@ def main():
             p_b, v_b, pc_b, y_b = power_all[idx], speed_all[idx], pass_all[idx], depth_all[idx]
 
             optimizer.zero_grad()
-            pred_soft, _ = data_loss_and_pred(net, coeffs, p_b, v_b, pc_b)
-            loss_data = ((pred_soft - y_b) ** 2).mean()
+            pred = data_loss_and_pred(coeffs, p_b, v_b, pc_b)
+            loss_data = ((pred - y_b) ** 2).mean()
             loss_pde = pde_residual_loss(net, coeffs, p_b, v_b, pc_b)
             loss_ic, loss_bc = ic_bc_loss(net, p_b, v_b, pc_b)
 
@@ -209,18 +206,17 @@ def main():
 
     # ── Değerlendirme ──────────────────────────────────────────────────
     with torch.no_grad():
-        pred_soft, pred_hard = data_loss_and_pred(net, coeffs, power_all, speed_all, pass_all)
+        pred = data_loss_and_pred(coeffs, power_all, speed_all, pass_all)
     y = depth_all.numpy()
-    pred_hard_np = pred_hard.numpy()
-    ss_res = np.sum((y - pred_hard_np) ** 2)
+    pred_np = pred.numpy()
+    ss_res = np.sum((y - pred_np) ** 2)
     ss_tot = np.sum((y - y.mean()) ** 2)
     r2 = 1 - ss_res / ss_tot
-    rmse_final = np.sqrt(np.mean((y - pred_hard_np) ** 2))
-    print(f"\nEğitim sonu (hard-threshold, {n} örnek): R²={r2:.4f}  RMSE={rmse_final:.3f} µm")
+    rmse_final = np.sqrt(np.mean((y - pred_np) ** 2))
+    print(f"\nEğitim sonu ({n} örnek): R²={r2:.4f}  RMSE={rmse_final:.3f} µm")
     print(f"Öğrenilen malzeme katsayıları: {coeffs.summary()}")
 
-    df["depth_pred_soft_um"] = pred_soft.numpy()
-    df["depth_pred_hard_um"] = pred_hard_np
+    df["depth_pred_um"] = pred_np
     df.to_csv("results/pinn_predictions.csv", index=False, float_format="%.3f")
     pd.DataFrame(history).to_csv("results/pinn_training_history.csv", index=False)
     pd.DataFrame([coeffs.summary()]).T.reset_index().rename(
@@ -242,11 +238,11 @@ def main():
     fig1.savefig("figures/fig_pinn_loss_curves.png", dpi=150, bbox_inches="tight")
 
     fig2, ax2 = plt.subplots(figsize=(6, 6))
-    sc = ax2.scatter(y, pred_hard_np, s=25, alpha=0.7, c=df["power"], cmap="viridis")
-    lim = [0, max(y.max(), pred_hard_np.max()) * 1.05]
+    sc = ax2.scatter(y, pred_np, s=25, alpha=0.7, c=df["power"], cmap="viridis")
+    lim = [0, max(y.max(), pred_np.max()) * 1.05]
     ax2.plot(lim, lim, "k--", lw=1, alpha=0.5)
     ax2.set_xlim(lim); ax2.set_ylim(lim)
-    ax2.set_xlabel("Ölçülen derinlik (µm)"); ax2.set_ylabel("PINN tahmini (µm, hard-threshold)")
+    ax2.set_xlabel("Ölçülen derinlik (µm)"); ax2.set_ylabel("PINN tahmini (µm, enerji-dengesi)")
     ax2.set_title(f"PINN — Tahmin vs Ölçüm (n={n}, R²={r2:.3f})")
     ax2.grid(alpha=0.3)
     fig2.tight_layout()

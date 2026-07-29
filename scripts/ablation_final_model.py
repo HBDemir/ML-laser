@@ -39,6 +39,13 @@ TUNED_PARAMS = dict(
     random_state=42, verbosity=-1,
 )
 
+# Ölçüm toleransı: profilometre ölçümünde ~0.8 µm'lik bir hata payı olduğu
+# bilgisi geldi (ör. gerçek 2 µm'lik derinliğin 2.4 µm ölçülmesi normal/doğru
+# kabul ediliyor). Bu, çeyreklik-dilim confusion matrix'inden bağımsız, daha
+# fiziksel bir "doğruluk" ölçüsü: |tahmin - ölçüm| ≤ tolerans ise tahmin
+# pratikte doğru sayılır (ölçümün kendisi zaten bu kadar belirsiz).
+MEASUREMENT_TOLERANCE_UM = 0.8
+
 # ──────────────────────────────────────────────────────────────────────────────
 # VERİ — process_3 ile birebir aynı yükleme + dedup
 # ──────────────────────────────────────────────────────────────────────────────
@@ -110,6 +117,55 @@ fig1.colorbar(im, ax=ax1, fraction=0.046, pad=0.04, label="Örnek sayısı")
 fig1.tight_layout()
 fig1.savefig("process_3/figures/fig17_confusion_matrix_final.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: process_3/figures/fig17_confusion_matrix_final.png")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# 1b) ÖLÇÜM TOLERANSI DAHİLİNDE DOĞRULUK — |tahmin - ölçüm| ≤ 0.8 µm
+#     Çeyreklik-dilim confusion matrix'inden bağımsız, ölçümün kendi
+#     belirsizliğini referans alan bir doğruluk metriği.
+# ──────────────────────────────────────────────────────────────────────────────
+abs_err = np.abs(oof_pred - y)
+tol_hit = abs_err <= MEASUREMENT_TOLERANCE_UM
+tol_accuracy = tol_hit.mean()
+print(f"\nÖlçüm toleransı (±{MEASUREMENT_TOLERANCE_UM} µm) dahilinde doğruluk: "
+      f"{tol_accuracy:.3f} ({tol_hit.sum()}/{len(y)})")
+print(f"Ortalama mutlak hata: {abs_err.mean():.3f} µm  |  Medyan mutlak hata: {np.median(abs_err):.3f} µm")
+
+tol_summary = pd.DataFrame([{
+    "Tolerans (µm)": MEASUREMENT_TOLERANCE_UM,
+    "Tolerans içinde isabet oranı": round(tol_accuracy, 4),
+    "İsabet sayısı": int(tol_hit.sum()),
+    "Toplam nokta": len(y),
+    "Ortalama mutlak hata (µm)": round(abs_err.mean(), 3),
+    "Medyan mutlak hata (µm)": round(float(np.median(abs_err)), 3),
+    "CV RMSE (µm)": round(np.mean(cv_rmse), 3),
+}])
+tol_summary.to_csv("results/tolerance_accuracy_final.csv", index=False)
+print("Kaydedildi: results/tolerance_accuracy_final.csv")
+
+fig1b, (ax1b, ax2b) = plt.subplots(1, 2, figsize=(12, 4.8))
+
+ax1b.hist(abs_err, bins=30, color="#3b7dd8", alpha=0.85, edgecolor="white")
+ax1b.axvline(MEASUREMENT_TOLERANCE_UM, color="#c53b3b", ls="--", lw=1.5,
+             label=f"ölçüm toleransı = {MEASUREMENT_TOLERANCE_UM} µm")
+ax1b.set_xlabel("|Tahmin − Ölçüm| (µm)"); ax1b.set_ylabel("Nokta sayısı")
+ax1b.set_title(f"Mutlak Hata Dağılımı\nTolerans içinde: {tol_accuracy:.1%} ({tol_hit.sum()}/{len(y)})")
+ax1b.legend(fontsize=8); ax1b.grid(alpha=0.3)
+
+order = np.argsort(y)
+colors = np.where(tol_hit[order], "#1f8f7f", "#c53b3b")
+ax2b.scatter(y[order], oof_pred[order], c=colors, s=22, alpha=0.8, edgecolors="white", lw=0.3)
+lim = [0, max(y.max(), oof_pred.max()) * 1.05]
+ax2b.plot(lim, lim, "k--", lw=1, alpha=0.5)
+ax2b.fill_between(lim, [l - MEASUREMENT_TOLERANCE_UM for l in lim], [l + MEASUREMENT_TOLERANCE_UM for l in lim],
+                   color="#1f8f7f", alpha=0.12, label=f"±{MEASUREMENT_TOLERANCE_UM} µm tolerans bandı")
+ax2b.set_xlim(lim); ax2b.set_ylim(lim)
+ax2b.set_xlabel("Ölçülen derinlik (µm)"); ax2b.set_ylabel("OOF tahmini (µm)")
+ax2b.set_title("Tahmin vs Ölçüm — Tolerans Bandı\nyeşil=tolerans içinde, kırmızı=dışında")
+ax2b.legend(fontsize=8, loc="upper left"); ax2b.grid(alpha=0.3)
+
+fig1b.tight_layout()
+fig1b.savefig("process_3/figures/fig19_tolerance_accuracy.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: process_3/figures/fig19_tolerance_accuracy.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
 # 2) NİHAİ MODEL — tüm veriyle eğit, tam ızgara tahmini üret

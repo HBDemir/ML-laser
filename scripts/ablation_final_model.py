@@ -130,6 +130,17 @@ print(f"\nÖlçüm toleransı (±{MEASUREMENT_TOLERANCE_UM} µm) dahilinde doğr
       f"{tol_accuracy:.3f} ({tol_hit.sum()}/{len(y)})")
 print(f"Ortalama mutlak hata: {abs_err.mean():.3f} µm  |  Medyan mutlak hata: {np.median(abs_err):.3f} µm")
 
+# Tolerans-düzeltilmiş RMSE/R²: toleransın içindeki fark 0 hata sayılır
+# (ölçümün kendi belirsizliği kadar bir sapma "aynı sonuç" kabul edilir),
+# yalnızca toleransı AŞAN kısım gerçek hata olarak RMSE/R²'ye girer.
+adj_err = np.maximum(0.0, abs_err - MEASUREMENT_TOLERANCE_UM)
+adj_rmse = np.sqrt(np.mean(adj_err ** 2))
+ss_res_adj = np.sum(adj_err ** 2)
+ss_tot = np.sum((y - y.mean()) ** 2)
+adj_r2 = 1 - ss_res_adj / ss_tot
+print(f"Tolerans-düzeltilmiş RMSE: {adj_rmse:.3f} µm  (ham RMSE: {np.sqrt(np.mean(abs_err**2)):.3f} µm)")
+print(f"Tolerans-düzeltilmiş R²:   {adj_r2:.4f}  (ham CV R²: {np.mean(cv_r2):.4f})")
+
 tol_summary = pd.DataFrame([{
     "Tolerans (µm)": MEASUREMENT_TOLERANCE_UM,
     "Tolerans içinde isabet oranı": round(tol_accuracy, 4),
@@ -138,6 +149,9 @@ tol_summary = pd.DataFrame([{
     "Ortalama mutlak hata (µm)": round(abs_err.mean(), 3),
     "Medyan mutlak hata (µm)": round(float(np.median(abs_err)), 3),
     "CV RMSE (µm)": round(np.mean(cv_rmse), 3),
+    "CV R² (ham)": round(np.mean(cv_r2), 4),
+    "Tolerans-düzeltilmiş RMSE (µm)": round(adj_rmse, 3),
+    "Tolerans-düzeltilmiş R²": round(adj_r2, 4),
 }])
 tol_summary.to_csv("results/tolerance_accuracy_final.csv", index=False)
 print("Kaydedildi: results/tolerance_accuracy_final.csv")

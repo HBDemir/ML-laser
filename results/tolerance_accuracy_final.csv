@@ -1,2 +1,2 @@
-Tolerans (µm),Tolerans içinde isabet oranı,İsabet sayısı,Toplam nokta,Ortalama mutlak hata (µm),Medyan mutlak hata (µm),CV RMSE (µm)
-0.8,0.2596,155,597,2.475,1.825,3.416
+Tolerans (µm),Tolerans içinde isabet oranı,İsabet sayısı,Toplam nokta,Ortalama mutlak hata (µm),Medyan mutlak hata (µm),CV RMSE (µm),CV R² (ham),Tolerans-düzeltilmiş RMSE (µm),Tolerans-düzeltilmiş R²
+0.8,0.2596,155,597,2.475,1.825,3.416,0.7413,2.891,0.8164

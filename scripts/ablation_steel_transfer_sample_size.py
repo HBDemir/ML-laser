@@ -101,7 +101,16 @@ def build_df(material):
 df_si, df_st = build_df("Silicon Wafer"), build_df("Stainless Steel")
 X_si, y_si = make_features(df_si["scan_speed"].values, df_si["pass_count"].values, df_si["power"].values), df_si["depth_um"].values
 X_st, y_st = make_features(df_st["scan_speed"].values, df_st["pass_count"].values, df_st["power"].values), df_st["depth_um"].values
-pass_labels_st = df_st["pass_count"].astype(str).values
+# Salt pass_count'a göre stratify etmek yetersiz: pass=10 grubu içinde
+# 600-950 mm/s'lik "garip" yüksek-hız alt-bölgesi var (8 nokta, tutarsız
+# yüksek derinlikler) ve bu ayrıca stratify edilmezse, n büyüdükçe (test seti
+# küçüldükçe) bu birkaç noktanın train'e mi test'e mi düştüğü şansa kalıp R²'yi
+# gereksiz yere zıplatıyor. pass=10'u hız bölgesine göre ikiye bölerek 4 katmanlı
+# stratify kullanılıyor: "1", "5", "10" (10-550 mm/s), "10_hi" (600-950 mm/s).
+pass_labels_st = np.where(
+    (df_st["pass_count"].values == 10) & (df_st["scan_speed"].values >= 600),
+    "10_hi", df_st["pass_count"].astype(str).values,
+)
 n_st = len(y_st)
 print(f"Silicon: {len(df_si)} nokta  |  Steel: {n_st} nokta")
 

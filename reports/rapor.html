@@ -771,15 +771,23 @@
     <figcaption>Şekil 23 — Sol: n'e göre R² (bilgilendirici sıra: dolu çizgi; rastgele ortalama ± std: kesikli/gölgeli). Sağ: rastgele 50 tekrarda transfer'in daha düşük RMSE verdiği oran (koyu = p&lt;0.05, istatistiksel olarak anlamlı).</figcaption>
   </figure>
 
+  <p>Rastgele-seçim taramasındaki (50 tekrar) <strong>her n</strong> için steel-only ve transfer'in tam karşılaştırması:</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>n</th><th>Steel-only R² (rastgele ort.)</th><th>Transfer R² (rastgele ort.)</th><th>p-değeri</th><th>Transfer kazanma oranı</th></tr></thead>
+    <thead><tr><th>n</th><th>R² steel-only</th><th>R² transfer</th><th>RMSE steel-only (µm)</th><th>RMSE transfer (µm)</th><th>p-değeri</th><th>Transfer kazanma oranı</th><th>Anlamlı mı?</th></tr></thead>
     <tbody>
-      <tr><td>≥14</td><td>0.53–0.72</td><td>≈aynı</td><td>&gt;0.05 (anlamsız)</td><td>%24–48</td></tr>
-      <tr><td>12</td><td>0.528</td><td>0.557</td><td>0.055 (sınırda)</td><td>%48</td></tr>
-      <tr><td><strong>10</strong></td><td>0.432</td><td><strong>0.459</strong></td><td><strong>0.00016</strong></td><td><strong>%72</strong></td></tr>
-      <tr><td>8</td><td>0.362</td><td>0.413</td><td>0.001</td><td>%82</td></tr>
-      <tr><td>6</td><td>0.219</td><td>0.315</td><td>&lt;0.001</td><td>%96</td></tr>
-      <tr><td>4</td><td>-0.223</td><td>-0.211</td><td>0.654 (anlamsız — ikisi de çöküyor)</td><td>%24</td></tr>
+      <tr><td>40</td><td>0.037</td><td>0.209</td><td>12.76</td><td>12.53</td><td>0.3443</td><td>%56</td><td>anlamsız</td></tr>
+      <tr><td>36</td><td>0.592</td><td>0.616</td><td>14.30</td><td>14.35</td><td>0.7993</td><td>%36</td><td>anlamsız</td></tr>
+      <tr><td>32</td><td>0.661</td><td>0.680</td><td>14.14</td><td>14.07</td><td>0.6269</td><td>%48</td><td>anlamsız</td></tr>
+      <tr><td>28</td><td>0.678</td><td>0.694</td><td>13.87</td><td>13.69</td><td>0.1984</td><td>%48</td><td>anlamsız</td></tr>
+      <tr><td>24</td><td>0.715</td><td>0.718</td><td>14.42</td><td>14.45</td><td>0.8362</td><td>%44</td><td>anlamsız</td></tr>
+      <tr><td>20</td><td>0.683</td><td>0.678</td><td>15.43</td><td>15.59</td><td>0.2319</td><td>%24</td><td>anlamsız</td></tr>
+      <tr><td>16</td><td>0.605</td><td>0.615</td><td>17.87</td><td>17.72</td><td>0.3556</td><td>%44</td><td>anlamsız</td></tr>
+      <tr><td>14</td><td>0.527</td><td>0.527</td><td>19.38</td><td>19.48</td><td>0.5015</td><td>%30</td><td>anlamsız</td></tr>
+      <tr><td>12</td><td>0.528</td><td>0.557</td><td>18.56</td><td>18.19</td><td>0.0548</td><td>%48</td><td>sınırda</td></tr>
+      <tr><td><strong>10</strong></td><td>0.432</td><td><strong>0.459</strong></td><td>21.67</td><td><strong>21.20</strong></td><td><strong>0.00016</strong></td><td><strong>%72</strong></td><td><strong>anlamlı</strong></td></tr>
+      <tr><td>8</td><td>0.362</td><td>0.413</td><td>22.41</td><td>21.42</td><td>0.00100</td><td>%82</td><td>anlamlı</td></tr>
+      <tr><td>6</td><td>0.219</td><td>0.315</td><td>25.07</td><td>23.55</td><td>2.2e-13</td><td>%96</td><td>anlamlı</td></tr>
+      <tr><td>4</td><td>-0.223</td><td>-0.211</td><td>31.10</td><td>31.34</td><td>0.654</td><td>%24</td><td>anlamsız — ikisi de çöküyor</td></tr>
     </tbody>
   </table></div>
 

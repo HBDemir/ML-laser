@@ -20,8 +20,9 @@ geçmeye başlıyor?
      rastgele train/test bölünmesi; eşleştirilmiş t-testiyle anlamlılık.
 
 Her n için steel-only(n) ve transfer(n) BİREBİR aynı hiperparametre/tur
-sayısıyla eğitiliyor (n'e göre kademeli 3 seviyeli bir şema — bkz. aşağı),
-tek fark transfer'de init_model=Silicon-booster.
+sayısıyla eğitiliyor (Steel verisine hiç bakılmadan seçilmiş TEK SABİT
+konfigürasyon — bkz. aşağı, sızıntısız), tek fark transfer'de
+init_model=Silicon-booster.
 """
 
 import numpy as np
@@ -55,22 +56,25 @@ N_LIST = [40, 36, 32, 28, 24, 20, 16, 14, 12, 10, 8, 6, 4]
 N_RANDOM_REPEATS = 50
 
 
+# SIZINTISIZ hiperparametreler: önceki sürümde n'e göre 3 kademeli bir şema
+# kullanılıyordu, ama bu şemanın sabitleri (learning_rate/num_leaves/tur sayısı)
+# daha önce AYRI bir script'te (ablation_steel_transfer.py) 44 Steel noktasının
+# TAMAMI üzerinden yapılan küçük taramalarla seçilmişti — yani bu taramanın
+# "test" noktalarının bir kısmına, hiperparametre seçilirken dolaylı olarak
+# bakılmıştı (klasik hiperparametre sızıntısı). Burada bunun yerine, Steel
+# verisine hiç bakılmadan (genel küçük-veri gradient-boosting sağduyusuyla)
+# seçilmiş TEK SABİT bir konfigürasyon, tüm n değerlerinde aynen kullanılıyor.
+FIXED_PARAMS = dict(
+    objective="regression", max_depth=-1, learning_rate=0.05, num_leaves=7,
+    min_data_in_leaf=2, lambda_l1=1.0, lambda_l2=1.0,
+    feature_fraction=0.9, bagging_fraction=0.9, bagging_freq=1,
+    seed=42, verbosity=-1,
+)
+FIXED_ROUNDS = 100
+
+
 def params_for_n(n):
-    """3 kademeli hiperparametre şeması — n=10 ve n≈35-44'te ayrı ayrı
-    doğrulanmış ayarların arasını kabaca ölçekliyor (per-n tam tuning
-    yapılmadı, bkz. rapor)."""
-    if n <= 10:
-        p = dict(learning_rate=0.1, num_leaves=3, min_data_in_leaf=2, lambda_l1=1.0, lambda_l2=1.0)
-        rounds = 30
-    elif n <= 20:
-        p = dict(learning_rate=0.08, num_leaves=5, min_data_in_leaf=2, lambda_l1=0.7, lambda_l2=0.7)
-        rounds = 40
-    else:
-        p = dict(learning_rate=0.05, num_leaves=7, min_data_in_leaf=3, lambda_l1=0.5, lambda_l2=0.5)
-        rounds = 50
-    params = dict(objective="regression", max_depth=-1, feature_fraction=0.9,
-                  bagging_fraction=0.9, bagging_freq=1, seed=42, verbosity=-1, **p)
-    return params, rounds
+    return FIXED_PARAMS, FIXED_ROUNDS
 
 
 def make_features(scan_speed_arr, pass_count_arr, power_arr):

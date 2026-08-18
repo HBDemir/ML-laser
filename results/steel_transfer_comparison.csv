@@ -1,0 +1,4 @@
+Yaklaşım,R²,RMSE (µm),Tolerans-düzeltilmiş R²,Tolerans-düzeltilmiş RMSE (µm),Tolerans içi isabet,Ort. mutlak hata (µm)
+A) Zero-shot (yalnız Silicon),-0.2173,31.781,-0.1809,31.301,0.023,19.297
+"B) Steel-only (sıfırdan, küçük veri)",0.807,12.655,0.8217,12.162,0.091,8.025
+"C) Transfer (Silicon→Steel, continued boosting)",0.802,12.818,0.8168,12.328,0.068,8.1

@@ -1,0 +1,4 @@
+Strateji,R² steel-only,R² transfer,RMSE steel-only (µm),RMSE transfer (µm)
+Rastgele (200 tekrar ortalaması),0.4282,0.4504,21.649,21.263
+Kapsama-maksimize (farthest-point),0.4642,0.4895,20.637,20.146
+En-büyük-hata (zero-shot residual),-21.9927,0.067,45.617,9.189

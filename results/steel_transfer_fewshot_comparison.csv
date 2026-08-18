@@ -1,0 +1,3 @@
+Yaklaşım,R² (ort.),R² (std),"RMSE (ort., µm)","RMSE (std, µm)",Eşleştirilmiş t-testi p (RMSE),Transfer kazanma oranı (RMSE)
+Steel-only (10 nokta),0.4282,0.2178,21.649,4.589,,
+Transfer (10 nokta),0.4504,0.2047,21.263,4.454,0.0,0.675

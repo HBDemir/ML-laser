@@ -12,8 +12,6 @@ Silikon gofret (+ başlangıç aşamasında Stainless Steel) üzerinde lazer par
 | `results/` | Script çıktısı CSV'ler (model sonuçları, tahminler, tarama sonuçları) |
 | `reports/` | Rapor (`rapor.html` / `rapor.pdf`) ve sunum (`sunum.html` / `sunum.pptx`) |
 | `process_1/`, `process_2/`, `process_3/` | Her veri/analiz turunun günlüğü (`processdiaryN.md`) ve o turda üretilen görseller (`figures/`) |
-| `finn/` | Fiziksel modelleme hattı #1: sonlu-hacim çözücü + öğrenilebilir malzeme katsayıları (FINN) — kendi `README.md`'si var |
-| `pinn/` | Fiziksel modelleme hattı #2: sıcaklık alanını doğrudan öğrenen, PDE'yi kayıp fonksiyonuna gömen PINN — kendi `README.md`'si var. FINN ile aynı kök soruna (eşik-tabanlı ablasyon kriterinin kötü koşulluluğu) bağımsız olarak ulaştı, bkz. her iki README |
 
 ## Script'ler (çalıştırma sırası, hepsi repo kökünden çalıştırılır)
 
@@ -24,7 +22,8 @@ Silikon gofret (+ başlangıç aşamasında Stainless Steel) üzerinde lazer par
 5. `scripts/ablation_ml_compare_extended.py` — 13 model karşılaştırması (XGBoost, LightGBM, CatBoost, vb.) → `process_3/figures/`
 6. `scripts/ablation_lightgbm_n_estimators_sweep.py` — LightGBM n_estimators taraması → `process_3/figures/`
 7. `scripts/ablation_lightgbm_tuning.py` — LightGBM geniş hiperparametre araması (RandomizedSearchCV) → `results/`
-8. `scripts/ablation_final_model.py` — Nihai tuned LightGBM: confusion matrix + tam ızgara tahmini → `results/` + `process_3/figures/`
+8. `scripts/ablation_final_model.py` — Nihai tuned LightGBM: confusion matrix + tam ızgara tahmini + ölçüm-toleransı doğruluğu → `results/` + `process_3/figures/`
+9. `scripts/ablation_steel_transfer.py` — Silicon → Stainless Steel LightGBM transfer learning denemesi (zero-shot/steel-only/transfer, tam veri ve az-örnek rejimleri) → `results/` + `process_3/figures/`
 
 Her script çalıştırma komutu kendi dosyasının üst yorumunda yazıyor (`python scripts/<dosya>.py`).
 

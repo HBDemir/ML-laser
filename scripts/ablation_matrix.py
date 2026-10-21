@@ -286,6 +286,64 @@ fig1.savefig("process_1/figures/fig1_data_status.png", dpi=150, bbox_inches="tig
 print("Kaydedildi: fig1_data_status.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
+# GÖRSEL 1 (EN) — İngilizce versiyon, aynı veri/renk kodlaması
+# ──────────────────────────────────────────────────────────────────────────────
+fig1_en, ax1_en = plt.subplots(figsize=(22, 3.5))
+fig1_en.suptitle(
+    f"Data Status Matrix  |  Power = {POWER_W} W  |  Cell = Ablation Depth (µm)",
+    fontsize=12, fontweight="bold")
+
+for pi in range(n_pass):
+    for si in range(n_speed):
+        n = nsamp_mat[pi, si]
+        d = depth_mat[pi, si]
+        if n == 0:
+            color  = "#e74c3c"
+            label  = "MISSING"
+            tc     = "white"
+        elif n >= 2:
+            c      = depth_color(d)
+            color  = c
+            label  = f"{d:.1f}\nn={n}"
+            tc     = text_color(c)
+        else:
+            c      = depth_color(d)
+            color  = c
+            label  = f"{d:.1f}"
+            tc     = text_color(c)
+
+        rect = plt.Rectangle([si - 0.5, pi - 0.5], 1, 1,
+                              color=color, ec="white", lw=0.8)
+        ax1_en.add_patch(rect)
+        ax1_en.text(si, pi, label, ha="center", va="center",
+                     fontsize=5.5, color=tc, fontweight="bold")
+
+ax1_en.set_xlim(-0.5, n_speed - 0.5)
+ax1_en.set_ylim(-0.5, n_pass - 0.5)
+ax1_en.set_xticks(range(n_speed))
+ax1_en.set_xticklabels(speed_labels, rotation=90, fontsize=7)
+ax1_en.set_yticks(range(n_pass))
+ax1_en.set_yticklabels(pass_labels, fontsize=9)
+ax1_en.set_xlabel("Scan Speed (mm/s)", fontsize=9)
+
+legend_handles_en = [
+    mpatches.Patch(color="#e74c3c", label="MISSING — experiment needed"),
+    mpatches.Patch(color="#6a0dad", label="AVAILABLE (1 measurement)"),
+    mpatches.Patch(color="#2e004f", label="AVAILABLE (≥2 replicates)"),
+]
+ax1_en.legend(handles=legend_handles_en, loc="upper center",
+              bbox_to_anchor=(0.5, -0.42), ncol=3, fontsize=9, framealpha=0.9)
+
+sm_en = plt.cm.ScalarMappable(cmap=DEPTH_CMAP, norm=norm_d)
+sm_en.set_array([])
+cb_en = fig1_en.colorbar(sm_en, ax=ax1_en, fraction=0.012, pad=0.01)
+cb_en.set_label("Ablation Depth (µm)", fontsize=8)
+
+fig1_en.tight_layout()
+fig1_en.savefig("process_1/figures/fig1_data_status_en.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: fig1_data_status_en.png")
+
+# ──────────────────────────────────────────────────────────────────────────────
 # GÖRSEL 2: Ölçülen  vs  ML ile Tamamlanmış Ablasyon Derinliği
 # ──────────────────────────────────────────────────────────────────────────────
 fig2, axes2 = plt.subplots(2, 1, figsize=(22, 7),
@@ -342,6 +400,64 @@ cb2.set_label("Ablasyon Derinliği (µm)", fontsize=9)
 
 fig2.savefig("process_1/figures/fig2_ablation_depth.png", dpi=150, bbox_inches="tight")
 print("Kaydedildi: fig2_ablation_depth.png")
+
+# ──────────────────────────────────────────────────────────────────────────────
+# GÖRSEL 2 (EN) — İngilizce versiyon, aynı veri/renk kodlaması
+# ──────────────────────────────────────────────────────────────────────────────
+fig2_en, axes2_en = plt.subplots(2, 1, figsize=(22, 7),
+                                  gridspec_kw={"hspace": 0.55})
+fig2_en.suptitle(
+    f"Ablation Depth Matrix  |  Power = {POWER_W} W  |  (µm)",
+    fontsize=13, fontweight="bold", y=0.98)
+
+panels_en = [
+    ("Measured Values  (?=Missing)",              depth_mat,    False),
+    ("Completed with ML Prediction  (★=Prediction)",   depth_filled, True),
+]
+
+for ax, (title, mat, show_pred_mark) in zip(axes2_en, panels_en):
+    ax.set_title(title, fontsize=10)
+
+    for pi in range(n_pass):
+        for si in range(n_speed):
+            d = mat[pi, si]
+            is_pred = (nsamp_mat[pi, si] == 0)
+
+            if np.isnan(d):
+                color = "#f5f5f5"
+                label = "?"
+                tc    = "#999999"
+            else:
+                c     = depth_color(d)
+                color = c
+                tc    = text_color(c)
+                if show_pred_mark and is_pred:
+                    label = f"★{d:.1f}\n±{std_mat[pi,si]:.1f}"
+                else:
+                    label = f"{d:.1f}"
+
+            rect = plt.Rectangle([si - 0.5, pi - 0.5], 1, 1,
+                                  color=color, ec="white", lw=0.5)
+            ax.add_patch(rect)
+            ax.text(si, pi, label, ha="center", va="center",
+                    fontsize=5.2, color=tc, fontweight="bold")
+
+    ax.set_xlim(-0.5, n_speed - 0.5)
+    ax.set_ylim(-0.5, n_pass - 0.5)
+    ax.set_xticks(range(n_speed))
+    ax.set_xticklabels(speed_labels, rotation=90, fontsize=7)
+    ax.set_yticks(range(n_pass))
+    ax.set_yticklabels(pass_labels, fontsize=9)
+    ax.set_xlabel("Scan Speed (mm/s)", fontsize=9)
+
+sm2_en = plt.cm.ScalarMappable(cmap=DEPTH_CMAP, norm=norm_d)
+sm2_en.set_array([])
+cb2_en = fig2_en.colorbar(sm2_en, ax=axes2_en.ravel().tolist(),
+                           fraction=0.012, pad=0.01)
+cb2_en.set_label("Ablation Depth (µm)", fontsize=9)
+
+fig2_en.savefig("process_1/figures/fig2_ablation_depth_en.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: fig2_ablation_depth_en.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
 # TAHMİN TABLOSU — CSV kaydet

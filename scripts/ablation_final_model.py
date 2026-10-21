@@ -182,6 +182,33 @@ fig1b.savefig("process_3/figures/fig19_tolerance_accuracy.png", dpi=150, bbox_in
 print("Kaydedildi: process_3/figures/fig19_tolerance_accuracy.png")
 
 # ──────────────────────────────────────────────────────────────────────────────
+# 1c) fig19 — İngilizce, iki ayrı görsel olarak
+# ──────────────────────────────────────────────────────────────────────────────
+fig_a, ax_a = plt.subplots(figsize=(6.5, 5.2))
+ax_a.hist(abs_err, bins=30, color="#3b7dd8", alpha=0.85, edgecolor="white")
+ax_a.axvline(MEASUREMENT_TOLERANCE_UM, color="#c53b3b", ls="--", lw=1.5,
+             label=f"measurement tolerance = {MEASUREMENT_TOLERANCE_UM} µm")
+ax_a.set_xlabel("|Prediction − Measurement| (µm)"); ax_a.set_ylabel("Number of points")
+ax_a.set_title(f"Absolute Error Distribution\nWithin tolerance: {tol_accuracy:.1%} ({tol_hit.sum()}/{len(y)})")
+ax_a.legend(fontsize=8); ax_a.grid(alpha=0.3)
+fig_a.tight_layout()
+fig_a.savefig("process_3/figures/fig19a_error_distribution_en.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: process_3/figures/fig19a_error_distribution_en.png")
+
+fig_b, ax_b = plt.subplots(figsize=(6.5, 5.2))
+ax_b.scatter(y[order], oof_pred[order], c=colors, s=22, alpha=0.8, edgecolors="white", lw=0.3)
+ax_b.plot(lim, lim, "k--", lw=1, alpha=0.5)
+ax_b.fill_between(lim, [l - MEASUREMENT_TOLERANCE_UM for l in lim], [l + MEASUREMENT_TOLERANCE_UM for l in lim],
+                   color="#1f8f7f", alpha=0.12, label=f"±{MEASUREMENT_TOLERANCE_UM} µm tolerance band")
+ax_b.set_xlim(lim); ax_b.set_ylim(lim)
+ax_b.set_xlabel("Measured depth (µm)"); ax_b.set_ylabel("OOF prediction (µm)")
+ax_b.set_title("Prediction vs Measurement — Tolerance Band\ngreen=within tolerance, red=outside")
+ax_b.legend(fontsize=8, loc="upper left"); ax_b.grid(alpha=0.3)
+fig_b.tight_layout()
+fig_b.savefig("process_3/figures/fig19b_prediction_vs_measurement_en.png", dpi=150, bbox_inches="tight")
+print("Kaydedildi: process_3/figures/fig19b_prediction_vs_measurement_en.png")
+
+# ──────────────────────────────────────────────────────────────────────────────
 # 2) NİHAİ MODEL — tüm veriyle eğit, tam ızgara tahmini üret
 # ──────────────────────────────────────────────────────────────────────────────
 final_model = LGBMRegressor(**TUNED_PARAMS)

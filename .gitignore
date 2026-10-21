@@ -4,3 +4,5 @@ _$*.xlsx
 catboost_info/
 __pycache__/
 *.pyc
+.venv-tabpfn/
+.tabpfn_token

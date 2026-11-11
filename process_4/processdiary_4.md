@@ -425,13 +425,186 @@ fold'undan yapılıyor, test noktaları hiçbir eğitime girmiyor.
 Aşama B.2 (az-örnek taraması) Google Colab'da GPU üzerinde, vektörize
 implementasyonla çalıştırılacak (`scripts/transfer_mtnn_vectorized.py`,
 `notebooks/mtnn_fewshot_colab.ipynb`). CPU'da ~17 saat sürecek iş GPU'da
-~15–25 dk olarak tahmin ediliyor (tahmin; gerçekleşen süre sonuçlarla
-birlikte kaydedilecek). Sonuçlar gelince ayrı bir bölüm olarak eklenecek.
+~15–25 dk olarak tahmin ediliyor (tahmin). Sonuçlar eklendi: bkz. aşağıdaki
+"Aşama B.2 sonuçları" bölümü.
+
+## Aşama B.2 sonuçları (multi-task NN, az-örnek taraması) — TAMAMLANDI
+
+Bu bölüm bir SONUÇ kaydıdır (ön-kayıt DEĞİL). K1–K4 eşiklerine ve "Sabit config
+ön-kaydı"na dokunulmadı. İlgili figürler `process_4/figures/` altında
+(her biri TR + `_en`): fig25 öğrenme eğrisi, fig26 tam-veri karşılaştırması,
+fig27 tahmin vs ölçüm, fig28 istatistiksel karşılaştırma, fig29 NN'lerin
+fiziksel kusurları.
+
+### Yöntem notu
+
+Tarama Google Colab'da T4 GPU üzerinde, vektörize implementasyonla
+(`scripts/transfer_mtnn_vectorized.py`) çalıştırıldı. Gerekçe: CPU'da 13.000
+model eğitimi (13 n × 50 rep × 2 varyant × 10 bağımsız init) ~17 saat
+sürecekti; GPU'da vektörize eğitimle (K=500 model paralel) dakikalar
+mertebesine indi.
+
+Vektörize implementasyonun sıralı CPU koduyla denkliği eşdeğerlik testi,
+yönlendirme testi ve iki duyarlılık kontrolüyle doğrulandı (CPU'da max fark
+1.3e-05 µm, eşik 1e-4).
+
+**Terim notu:** "10 seed" yerine "10 bağımsız init" demek doğrudur. Üretim
+modunda sıralı koşunun seed 0–9'una eşlenebilen tanımlı bir model yok.
+
+### Sonuç tablosu
+
+Kaynak: `results/mtnn_fewshot_raw.csv` ve `results/lightgbm_fewshot_raw.csv`.
+MTNN-joint vs LightGBM-transfer, ham RMSE üzerinde eşleştirilmiş t-testi;
+yön medyan farkla belirlendi. Kalın n değerleri pre-kayıtlı K3 kontrol
+noktalarıdır.
+
+| n | MTNN-joint R² | LGB-transfer R² | p | sonuç |
+|---|---|---|---|---|
+| 40 | 0.574 | 0.735 | 2.5e-06 | LightGBM üstün |
+| 36 | 0.698 | 0.777 | 3.8e-04 | LightGBM üstün |
+| 32 | 0.720 | 0.751 | 0.048 | LightGBM üstün |
+| 28 | 0.715 | 0.749 | 0.072 | fark yok |
+| 24 | 0.707 | 0.747 | 0.059 | fark yok |
+| 20 | 0.703 | 0.707 | 0.874 | fark yok |
+| **16** | 0.649 | 0.647 | 0.754 | geçmedi (K3 noktası) |
+| 14 | 0.549 | 0.634 | 0.038 | LightGBM üstün |
+| **12** | 0.509 | 0.629 | 0.011 | LightGBM üstün (K3 noktası) |
+| **10** | 0.547 | 0.437 | 0.009 | **MTNN üstün** |
+| **8** | 0.575 | 0.530 | 0.577 | geçmedi (K3 noktası) |
+| **6** | 0.195 | 0.359 | 0.850 | geçmedi (K3 noktası) |
+| **4** | 0.270 | −0.209 | 1e-11 | **MTNN üstün** |
+
+**Tolerans-düzeltilmiş (±0.8 µm) kontrol.** Aynı karşılaştırma
+tolerans-düzeltilmiş RMSE üzerinde de yapıldı; **karar hiçbir n'de değişmedi.**
+K3 noktaları yine anlamsız (n=16 p=0.76, n=12 p=0.010 LightGBM lehine, n=8
+p=0.59, n=6 p=0.81). n=10 (p=0.011) ve n=4 (p=8e-12) yine MTNN lehine anlamlı.
+
+### K3 kararı
+
+**K3 (az-örnek kolu): KARŞILANMADI.** Pre-kayıtlı kontrol noktalarının
+(n∈{6,8,12,16}) hiçbirinde MTNN-joint, LightGBM-transfer'i anlamlı şekilde
+geçmiyor. Tam-veri kolu zaten Aşama B.1'de karşılanmamıştı. **K3 kesin olarak
+geçmedi.**
+
+### Yan bulgu: ultra-az-örnek bölgesinde (n≤10) NN üstünlüğü
+
+n=10 ve n=4'te MTNN-joint, LightGBM-transfer'i anlamlı ve büyük farkla
+geçiyor. Aşama A'da TabPFN-joint n=10, 6 ve 4'te LightGBM-transfer'i p<0.05
+ile geçmişti. Yani **n=10 ve n=4'te iki tamamen bağımsız NN yaklaşımı**
+(önceden eğitilmiş bir foundation model ve sıfırdan eğitilen bir multi-task
+ağ) birbirinden bağımsız olarak anlamlı üstün.
+
+**İstisna: n=6.** Burada yalnızca TabPFN üstün; MTNN geçmiyor (R² 0.195 vs
+LightGBM 0.359, p=0.850). Sebep ıraksak koşular: ortalamayı bozuyorlar
+(std=1.45). Dolayısıyla "iki yöntem n≤10'un tamamında aynı sonucu veriyor"
+denemez.
+
+**Büyük n'de tablo tersine dönüyor.** MTNN için n=40, 36, 32, 14 ve 12'de
+LightGBM-transfer anlamlı üstün; n=28, 24, 20 ve 16'da fark yok. NN avantajı
+yalnızca n=10 ve n=4'e özgü.
+
+**Ön-kayıt maliyeti.** Pre-kayıtlı kontrol noktaları (6, 8, 12, 16) bu geçiş
+bölgesini ıskaladı: üstünlük n=10 ve n=4'te görülüyor, kontrol noktalarında
+değil. Bu, ön-kayıt disiplininin bir maliyetidir ve öyle kaydediliyor. Öte
+yandan n=10 ve n=4'te bulgunun iki bağımsız yöntemde tekrarlanması onu
+güçlendiriyor.
+
+### NN'lerin fiziksel/sayısal kusurları
+
+Üretim güvenilirliği açısından önemli iki bulgu:
+
+- **Iraksama.** MTNN-joint'in 650 koşusunun 6'sında eğitim ıraksıyor
+  (R² < −1; n=4: 2, n=6: 2, n=40: 2). En kötüsü n=6/rep=3:
+  R²=−9.59, RMSE 94 µm; model 412 µm derinlik tahmin ediyor (ölçülen maksimum
+  118 µm). Aynı rep'te steel-only kolu makul (R²=0.65). Sorun joint modele
+  özgü: veri veya indeksleme hatası değil, eğitim kararsızlığı / ekstrapolasyon
+  patlaması.
+- **Negatif derinlik.** MTNN-joint tahminlerinin %0.63'ü negatif derinlik
+  veriyor (min −61 µm), fiziksel olarak imkansız.
+
+**Sorun her iki model ailesinde görülüyor; fark nicel.** NN'de 2–3 kat daha
+sık ve şiddet olarak çok daha büyük (−61 µm vs −5 µm):
+
+| Model | Iraksak koşu (R² < −1) | Negatif tahmin oranı | En kötü negatif |
+|---|---|---|---|
+| MTNN joint | 6/650 | %0.63 | −61 µm |
+| MTNN steel-only | 2/650 | %0.50 | — |
+| LightGBM transfer | 1/650 | %0.24 | −5 µm |
+| LightGBM steel-only | 2/650 | %0.04 | — |
+
+Bu fark, R² rakamlarının ötesinde bir güvenilirlik farkına işaret ediyor.
+
+### Doğrulama kaydı
+
+Bağımsız tester 8/8 PASS verdi. Kritik kontroller:
+
+- 650/650 (n, rep) için GPU koşusunun dondurulmuş split'leri birebir
+  kullandığı doğrulandı.
+- `measured_um` değerleri `build_df("Stainless Steel")` ile tam 0.0 farkla
+  eşleşti.
+- Agregat metrikler 16.100 nokta-bazlı tahminden yeniden hesaplandı (max fark
+  1.65e-6; CSV'nin 6-ondalık float32 yuvarlamasından kaynaklı, sistematik
+  sapma yok).
+
+### Çıktı dosyaları
+
+- `results/mtnn_fewshot_raw.csv`
+- `results/mtnn_fewshot_predictions.csv`
+- `scripts/transfer_mtnn_vectorized.py`
+- `notebooks/mtnn_fewshot_colab.ipynb`
+- `colab_payload/`
+
+## Nihai karar (K4) ve genel değerlendirme
+
+**K4 sonucu: üretim modeli LightGBM olarak kalıyor.** Gerekçe: K2 ve K3
+karşılanmadı. Hiçbir NN yaklaşımı tam-veri rejiminde LightGBM'i geçemedi; K4
+önce az-örnek performansına bakılmasını söylese de pre-kayıtlı kontrol
+noktalarında da üstünlük sağlanamadı.
+
+### Dört NN yaklaşımının özeti
+
+Bu projede şimdiye kadar denenen tüm NN yaklaşımları:
+
+| Yaklaşım | En iyi Steel R² | Not |
+|---|---|---|
+| Basit MLP (process_3) | — | Silicon'da 0.660, LightGBM'in 0.7413'ünün altında |
+| PINN/FINN (process_3, kaldırıldı) | — | Silicon'da en iyi 0.409 |
+| TabPFN v3.5 (Aşama A) | 0.789 | Silicon'da LightGBM'i GEÇTİ (0.781 vs 0.741) |
+| Multi-task NN (Aşama B) | 0.765 | Hiçbir kolda geçemedi |
+| **LightGBM (referans)** | **0.807** | Üretim modeli |
+
+### Bilimsel değeri olan negatif sonuç
+
+Küçük tablosal veride (597 Silicon + 44 Steel nokta) ağaç tabanlı modellerin
+sinir ağlarını geçtiği yönündeki literatür beklentisi, bu domende dört bağımsız
+NN yaklaşımıyla deneysel olarak doğrulandı. Tek istisna ultra-az-örnek rejimi:
+n=10 ve n=4'te iki farklı NN yöntemi birbirinden bağımsız olarak öne çıkıyor
+(n=6'da yalnızca TabPFN; MTNN ıraksamalar yüzünden geride).
+
+### Açık kalan sorular
+
+- n≤10'daki NN üstünlüğü pratik olarak kullanılabilir mi? Örneğin yeni bir
+  malzeme tanıtılırken ilk 4–10 ölçümde NN, sonrasında LightGBM kullanan
+  hibrit bir strateji.
+- NN'lerdeki ıraksama ve negatif tahmin sorunları (çıkış kısıtı, gradient
+  clipping) giderilirse tablo değişir mi?
+- Steel verisi tek güç seviyesinde (1.45 W). Daha fazla güç seviyesi gelirse
+  transfer'in değeri yeniden ölçülmeli.
+- Aşama B.1'de keşfedilen λ hatası, mini-batch'e geçişin gözden kaçan yan
+  etkisiydi. Benzer dönüşümlerde epoch bazında etkin ağırlık kontrol edilmeli.
 
 ## Sonraki adımlar
 
 - ~~Aşama A~~ — TAMAMLANDI (yukarıda). K1 GEÇTİ, K2 GEÇMEDİ (ama n≤10'da
   anlamlı transfer faydası gözlendi — bkz. "Ek gözlem").
-- Aşama B: Multi-task NN, yukarıdaki sabit config ile (ana Python 3.14 ortamında,
-  `torch` zaten kurulu).
-- ~~Aşama B.1~~ — TAMAMLANDI (yukarıda). K3 tam-veri kolu karşılanmadı; az-örnek kolu B.2'de.
+- ~~Aşama B~~ — TAMAMLANDI (multi-task NN, ana Python 3.14 ortamı).
+- ~~Aşama B.1~~ — TAMAMLANDI (yukarıda). K3 tam-veri kolu karşılanmadı.
+- ~~Aşama B.2~~ — TAMAMLANDI (yukarıda). K3 az-örnek kolu karşılanmadı.
+- ~~K4~~ — TAMAMLANDI: üretim modeli LightGBM kalıyor (bkz. "Nihai karar (K4)").
+- ~~Aşama C~~ — TAMAMLANDI: fig25–fig29 (TR + `_en`), birleşik karşılaştırma
+  tablosu `results/transfer_nn_comparison.csv` (18 satır), `reports/rapor.html`
+  Bölüm 19 (+ `rapor.pdf`, 49 sayfa) ve İngilizce sunuma eklenen özet slayt.
+- **Açık araştırma soruları:** n≤10'daki NN üstünlüğünün hibrit stratejiyle
+  kullanılabilirliği, ıraksama/negatif tahmin düzeltmelerinin etkisi, Steel'in
+  tek güç seviyesi ve epoch bazında etkin ağırlık kontrolü. Ayrıntı için bkz.
+  "Açık kalan sorular" (Nihai karar bölümü).

@@ -1,0 +1,19 @@
+yaklasim,malzeme,varyant,r2,rmse_um,adj_r2,adj_rmse_um,r2_tanimi,silicon_r2_gecerli,kaynak_dosya,notlar
+LightGBM,Silicon,Tuned CV,0.7413,3.416,0.8164,2.891,fold-ortalama,,tolerance_accuracy_final.csv,r2 ve rmse fold-ortalama; adj_r2/adj_rmse pooled OOF (kaynakta öyle üretilmiş)
+LightGBM,Steel,Zero-shot,-0.2173,31.781,-0.1809,31.301,pooled,,steel_transfer_comparison.csv,
+LightGBM,Steel,Steel-only,0.807,12.655,0.8217,12.162,pooled,,steel_transfer_comparison.csv,
+LightGBM,Steel,Transfer (continued boosting),0.802,12.818,0.8168,12.328,pooled,,steel_transfer_comparison.csv,
+TabPFN,Silicon,CV (5 fold),0.7805541553436581,3.1317752068319433,0.8444554641456223,2.627738703320764,fold-ortalama,,tabpfn_silicon_cv.csv,
+TabPFN,Steel,Zero-shot,-0.2061358395609509,31.63462762125781,-0.1697637588093636,31.15399145619235,pooled,,tabpfn_steel_transfer.csv,
+TabPFN,Steel,Steel-only,0.7890882400877914,13.228634375608262,0.8028177131128507,12.790825233129048,pooled,,tabpfn_steel_transfer.csv,
+TabPFN,Steel,Joint (Silicon+Steel context),0.7678960425738439,13.87732911321337,0.7832701959532009,13.40985045211943,pooled,,tabpfn_steel_transfer.csv,
+Multi-task NN,Silicon,V1 Steel-only,-392.546184192897,130.89710318737696,-389.5309918563561,130.37504770982247,fold-ortalama,False,mtnn_steel_transfer.csv,"silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez; Silicon R² tanım gereği GEÇERSİZ, kıyaslarda kullanılmamalı"
+Multi-task NN,Steel,V1 Steel-only,0.7223067154220254,15.179144807623093,0.7414513418778359,14.646564196767864,pooled,False,mtnn_steel_transfer.csv,"silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez; Silicon R² tanım gereği GEÇERSİZ, kıyaslarda kullanılmamalı"
+Multi-task NN,Silicon,V2 Pretrain->FT,-118.6735734707962,71.36877484796297,-117.38027753352485,70.95077203065861,fold-ortalama,False,mtnn_steel_transfer.csv,"silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez; Silicon R² tanım gereği GEÇERSİZ, kıyaslarda kullanılmamalı"
+Multi-task NN,Steel,V2 Pretrain->FT,0.7644661053262195,13.979489818857132,0.7808393367691614,13.484843744722989,pooled,False,mtnn_steel_transfer.csv,"silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez; Silicon R² tanım gereği GEÇERSİZ, kıyaslarda kullanılmamalı"
+Multi-task NN,Silicon,V3 Joint,0.6734391045097128,3.838111159593368,0.7593635248290965,3.2922007293267894,fold-ortalama,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez
+Multi-task NN,Steel,V3 Joint,0.7486958898196777,14.439907502145472,0.7646603058745751,13.973725501104544,pooled,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez
+Multi-task NN,Silicon,V4a Joint+zayif FT,0.6741897139051138,3.8335949260000746,0.7599494479711644,3.288049495309747,fold-ortalama,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez
+Multi-task NN,Steel,V4a Joint+zayif FT,0.7477709031556754,14.46645791103223,0.7637481766138177,14.00077898596824,pooled,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez
+Multi-task NN,Silicon,V4b Joint+guclu FT,0.660152315270816,3.911331752940301,0.7489297432116283,3.357658804545994,fold-ortalama,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez
+Multi-task NN,Steel,V4b Joint+guclu FT,0.7452896881507832,14.537438122681166,0.7612993084511598,14.07315445147123,pooled,True,mtnn_steel_transfer.csv,silicon_r2_gecerli yalnız Silicon R²'si için geçerlilik bayrağıdır; Steel R²'yi etkilemez

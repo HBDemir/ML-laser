@@ -34,6 +34,12 @@ aşamaları) λ UYGULANMAZ: λ sadece Si+Steel'i AYNI döngüde birleştirirken
 göreceli ağırlık anlamına sahiptir; tek malzeme varken göreceli ağırlıklandırma
 tanımsızdır, çağıran taraf bu durumlarda lam=1.0 geçer (bkz. transfer_mtnn_eval.py).
 
+NOT (process_5): yukarıdaki sabit config ön-kayıt içindir; `scripts/mtnn_hpo_*.py`
+bunları override eder (`MaterialMTNN(depth=, activation=, ...)`, `build_model(seed, **cfg)`
+ve `train_loop(epochs=, lr=, weight_decay=, batch_size=)` üzerinden); process_4
+sonuçları varsayılanlarla üretilmiştir. Tüm varsayılanlar ön-kayıtlı değerlerde
+kalır (G0 regresyon kapısı: scripts/mtnn_g0_check.py).
+
 Cihaz notu: bu veri/model boyutunda (yüzlerce satır, 64-64 gizli katman) CPU,
 MPS'ten (Apple GPU) HIZLI çıktı (ölçüldü: 1500 epoch/513 satır için CPU 1.58s,
 MPS 4.98s — küçük tensörlerde MPS kernel-launch overhead'i baskın). Bu modül
@@ -58,6 +64,9 @@ HUBER_DELTA = 1.0
 # R², 256 hafif düşük); Steel sonuçlarına bakılmadı. Bkz. train_loop docstring'i.
 BATCH_SIZE = 64
 N_MATERIALS = 2
+DEPTH = 2
+ACTIVATION = "silu"
+ACTIVATIONS = {"silu": nn.SiLU, "tanh": nn.Tanh}
 SILICON_ID = 0
 STEEL_ID = 1
 
@@ -67,16 +76,24 @@ DEVICE = torch.device("cpu")
 
 
 class MaterialMTNN(nn.Module):
-    """Malzeme embedding + ortak gövde (64-64, SiLU, dropout 0.3) + ortak
-    lineer kafa (tek çıkış, ölçekli depth_um)."""
+    """Malzeme embedding + ortak gövde (`depth` x [Linear(hidden) -> act ->
+    Dropout]; varsayılan 64-64, SiLU, dropout 0.3) + ortak lineer kafa (tek
+    çıkış, ölçekli depth_um)."""
 
-    def __init__(self, n_features=N_FEATURES, embed_dim=EMBED_DIM, hidden=HIDDEN, dropout=DROPOUT):
+    def __init__(self, n_features=N_FEATURES, embed_dim=EMBED_DIM, hidden=HIDDEN, dropout=DROPOUT,
+                 depth=DEPTH, activation=ACTIVATION):
         super().__init__()
+        if depth < 1:
+            raise ValueError(f"depth >= 1 olmalı: {depth}")
+        if activation not in ACTIVATIONS:
+            raise ValueError(f"activation bilinmiyor: {activation!r} (seçenekler: {sorted(ACTIVATIONS)})")
+        act = ACTIVATIONS[activation]
         self.embedding = nn.Embedding(N_MATERIALS, embed_dim)
-        self.body = nn.Sequential(
-            nn.Linear(n_features + embed_dim, hidden), nn.SiLU(), nn.Dropout(dropout),
-            nn.Linear(hidden, hidden), nn.SiLU(), nn.Dropout(dropout),
-        )
+        layers, in_dim = [], n_features + embed_dim
+        for _ in range(depth):
+            layers += [nn.Linear(in_dim, hidden), act(), nn.Dropout(dropout)]
+            in_dim = hidden
+        self.body = nn.Sequential(*layers)
         self.head = nn.Linear(hidden, 1)
 
     def forward(self, x, material_id):
@@ -90,10 +107,12 @@ def set_seed(seed):
     np.random.seed(seed)
 
 
-def build_model(seed):
-    """`torch.manual_seed(seed)` ile tekrarlanabilir ağırlık init + dropout maskesi."""
+def build_model(seed, **cfg):
+    """`torch.manual_seed(seed)` ile tekrarlanabilir ağırlık init + dropout maskesi.
+    `cfg` (hidden, depth, dropout, embed_dim, activation) doğrudan MaterialMTNN'e
+    geçer; boşsa ön-kayıtlı varsayılanlar kullanılır."""
     set_seed(seed)
-    return MaterialMTNN().to(DEVICE)
+    return MaterialMTNN(**cfg).to(DEVICE)
 
 
 def combined_huber_loss(pred, y, is_steel, lam=LAMBDA_STEEL, delta=HUBER_DELTA):

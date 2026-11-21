@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 .venv-tabpfn/
 .tabpfn_token
+results/mtnn_hpo_silicon_ckpt/

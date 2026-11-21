@@ -2,7 +2,7 @@
 
 Silikon gofret ve Stainless Steel üzerinde lazer parametreleri (güç, tarama hızı, geçiş sayısı) ile ablasyon derinliği arasındaki ilişkinin veri işleme ve makine öğrenmesiyle modellenmesi. Üçüncü malzeme (Alüminyum AlMg3) için ölçüm planlanıyor.
 
-**Üretim modeli: tuned LightGBM.** process_4'te dört sinir ağı yaklaşımı (MLP, PINN/FINN, TabPFN, multi-task NN) test edildi, hiçbiri Steel'de LightGBM'i geçemedi — ayrıntı için `process_4/processdiary_4.md` ve rapor Bölüm 19.
+**Üretim modeli: tuned LightGBM.** process_4'te dört sinir ağı yaklaşımı (MLP, PINN/FINN, TabPFN, multi-task NN) test edildi, hiçbiri Steel'de LightGBM'i geçemedi — ayrıntı için `process_4/processdiary_4.md` ve rapor Bölüm 19. process_5'te "belki yalnızca ayar sorunuydu" itirazı 64 konfigürasyonluk sızıntısız bir aramayla ölçüldü ve kapatıldı: ön-kayıtlı eşik geçilmedi (rapor Bölüm 21).
 
 ## Klasörler
 
@@ -15,7 +15,7 @@ Silikon gofret ve Stainless Steel üzerinde lazer parametreleri (güç, tarama h
 | `reports/` | Rapor (`rapor.html` / `rapor.pdf`) ve sunumlar (`sunum.pptx`, `ML_Sunum_*_EN.pptx`, poster) |
 | `notebooks/` | Google Colab notebook'u (GPU'da vektörize NN taraması) |
 | `colab_payload/` | Colab'a yüklenen veri paketi (+ `colab_payload.zip`) |
-| `process_1/` … `process_4/` | Her turun günlüğü (`processdiary_N.md`) ve o turda üretilen görseller (`figures/`) |
+| `process_1/` … `process_5/` | Her turun günlüğü (`processdiary_N.md`) ve o turda üretilen görseller (`figures/`) |
 
 Kök dizindeki `Optical-Thermal Properties of Processed Materials.xlsx`: üç malzemenin 1030 nm'deki optik ve termal özellikleri (soğurma, yansıtıcılık, iletkenlik, difüzivite…). Alüminyum ölçüm planının ve ileride fiziksel-özellik tabanlı modelin kaynak verisi.
 
@@ -72,6 +72,24 @@ Colab taraması neden GPU'da: 13 n × 50 tekrar × 2 varyant × 10 init = 13.000
 | 9 | `fig_process4_transfer_nn.py` | C1+C2 — Birleşik tablo + fig25–29 (TR + `_en`) | sistem | ~1 dk |
 | 10 | `plan_aluminium_measurements.py` | Alüminyum ölçüm noktası planı | sistem | saniyeler |
 
+### process_5 — MTNN hiperparametre optimizasyonu
+
+Ön-kayıt + sonuçlar: `process_5/processdiary_5.md`. Arama **yalnız Silicon'da** yapılır; Steel'in 44 noktası hiç okunmaz.
+
+| Sıra | Script | Aşama | Ortam | Süre |
+|---|---|---|---|---|
+| 1 | `mtnn_hpo_space.py` | 2 — 64 config'i çek ve DONDUR → `results/mtnn_hpo_configs.csv` | sistem | saniyeler |
+| 2 | `mtnn_g0_check.py` | 3 — G0 regresyon kapısı (`--quick` ile bit-bit karşılaştırma) | sistem | ~1 dk |
+| 3 | `mtnn_hpo_silicon.py --mode timing` | 4 — bütçe projeksiyonu | sistem | ~3 dk |
+| 4 | `mtnn_hpo_silicon.py --mode noise` | 4 — σ_init (3 init bloğu; **arama sonuçları görülmeden**) | sistem | ~9 dk |
+| 5 | `mtnn_hpo_silicon.py --mode search --configs A-B` | 4 — 64 config; 4 paralel süreç × `--threads 2` | sistem | ~3 saat |
+| 6 | `mtnn_hpo_silicon.py --mode search --configs ... --seed-block 1` | 5 — ilk 3 config'in taze-init yeniden skoru | sistem | ~20 dk |
+| 7 | `mtnn_hpo_silicon.py --mode predictions` | 5 — config #0 + en iyi 3'ün nokta bazlı tahminleri | sistem | saniyeler |
+
+Arama yeniden başlatılabilir: her config bittiğinde `results/mtnn_hpo_silicon_ckpt/block{B}/` altına atomik yazılır, yeniden çalıştırınca bitenler atlanır. `results/mtnn_hpo_configs.csv` parmak izi değişirse süreç durur. Uzun koşular `caffeinate -i` ile sarılmalı.
+
+**Aşama 6 (Steel transferi) koşulmadı** — ön-kayıtlı G1 kriteri geçmediği için dallanma kuralı "DUR" dedi. Steel hold-out hakkı harcanmadan duruyor.
+
 `transfer_mtnn_vectorized.py` yerelde yalnız doğrulama için çalıştırılır; asıl tarama Colab'dadır:
 
 ```bash
@@ -89,6 +107,13 @@ python3 scripts/transfer_mtnn_vectorized.py routing     --payload colab_payload 
 
 Her tur bir `process_N/processdiary_N.md` dosyasıyla belgeleniyor — ne geldi, ne değişti, hangi karar alındı. Rapor (`reports/rapor.html`) aynı mantıkla ilerliyor: her tur yeni bir bölüm, önceki bölümler değiştirilmiyor.
 
-**process_4'te ön-kayıt (pre-registration) disiplini uygulandı:** karar kuralları (K1–K4) ve model config'i, hiçbir sonuç üretilmeden önce `processdiary_4.md`'nin başına yazıldı ve sonradan değiştirilmedi. Bu, process_3'te iki kez yaşanan hiperparametre sızıntısına karşı alınan önlem. Ön-kaydın değişmediği `git log -p process_4/processdiary_4.md` ile doğrulanabilir (ilk kayıt: commit `9fea4a1`).
+**process_4 ve process_5'te ön-kayıt (pre-registration) disiplini uygulandı:** karar kuralları ve model config'i, hiçbir sonuç üretilmeden önce günlüğün başına yazıldı ve sonradan değiştirilmedi. Bu, process_3'te iki kez yaşanan hiperparametre sızıntısına karşı alınan önlem.
 
-En güncel durum: `process_4/processdiary_4.md` ve `reports/rapor.html`'in son bölümü (Bölüm 20 — Alüminyum ölçüm planı).
+| Tur | Ön-kayıt içeriği | İlk kayıt | Doğrulama |
+|---|---|---|---|
+| process_4 | K1–K4 karar kuralları + MTNN config'i | `9fea4a1` | `git log -p process_4/processdiary_4.md` |
+| process_5 | G0–G3 kriterleri + arama uzayı + 64 config'in listesi | `7c61ab5` | `git log -p process_5/processdiary_5.md` ve `git log -p results/mtnn_hpo_configs.csv` |
+
+process_5'te config listesi **arama koşulmadan önce** commit edildi; "sonuçları görüp uzayı değiştirdik" iddiasına karşı yapısal kanıt budur. Sonuç bölümü yalnızca ekleme yaptı (156 satır eklendi, 0 satır silindi).
+
+En güncel durum: `process_5/processdiary_5.md` ve `reports/rapor.html`'in son bölümü (Bölüm 21 — MTNN hiperparametre optimizasyonu).

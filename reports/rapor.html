@@ -1066,5 +1066,74 @@
     <p><strong>Çıktılar:</strong> <code>scripts/plan_aluminium_measurements.py</code>, <code>results/aluminium_measurement_plan.csv</code>, kaynak veri <code>Optical-Thermal Properties of Processed Materials.xlsx</code>.</p>
   </div>
 
-  <footer>Kaynak dosyalar (29.07.2026'dan itibaren yeniden düzenlendi — bkz. README.md): scripts/ (tüm analiz script'leri), results/ (CSV çıktılar), reports/ (bu rapor ve sunum), data/metadata/*.xlsx, process_1/, process_2/, process_3/, process_4/, Optical-Thermal Properties of Processed Materials.xlsx — /Users/berk/Desktop/labels_20260624_2018</footer>
+  <h2><span class="num">21</span> MTNN Hiperparametre Optimizasyonu — "Ayar Sorunu muydu?" Sorusunun Kapatılması (14.11.2026)</h2>
+  <p><em>Önceki bölümlere dokunulmadı. Bu tur <strong>ön-kayıtlı</strong> yürütüldü: karar kuralları, arama uzayı ve 64 config'in listesi hiçbir sonuç üretilmeden önce <code>process_5/processdiary_5.md</code> ve <code>results/mtnn_hpo_configs.csv</code> olarak yazılıp commit edildi (<code>7c61ab5</code>).</em></p>
+
+  <h3>Soru ve neden ayrı bir tur</h3>
+  <p>Bölüm 19'da dört NN yaklaşımı Steel'de LightGBM'i geçemedi (K3 geçmedi). Multi-task NN'in (MTNN) config'i o turda ön-kayda alınıp <strong>sabit tutulmuştu</strong> — process_3'te iki kez hiperparametre sızıntısı yaşandığı için. Yani MTNN hiç optimize edilmedi. Buna karşı en doğal itiraz: <em>"belki yalnızca ayar sorunuydu."</em> Bu tur o itirazı ölçmek için yapıldı.</p>
+  <p><strong>Kapsam dışı:</strong> K3 ve K4 kararları yeniden açılmadı. Soru "optimize edilmiş bir MTNN ne kadar iyi olabilir?" sorusudur, "üretim modelini değiştirelim mi?" değil.</p>
+
+  <h3>Tasarım: sızıntısız arama</h3>
+  <p>Arama <strong>yalnızca Silicon'da</strong> yapıldı; Steel'in 44 noktası arama boyunca hiç okunmadı. 64 config (ön-kayıtlı taban + 63 rastgele, sabit RNG tohumu 20261113), her biri 5 fold × 10 bağımsız init = 3200 model eğitimi. Optuna/TPE bilinçli kullanılmadı: adaptif arama config listesini önceden sabitlemeyi imkânsız kılar ve ön-kaydı zayıflatır. Early stopping yok (Bölüm 11'de zararlı çıkmıştı); epoch sabit bir hiperparametre olarak arandı.</p>
+
+  <h3>Kabul kriteri (sonuçlar görülmeden çizildi)</h3>
+  <p>Kazancın "anlamlı" sayılması için taban config'in Silicon CV R²'sini <strong>Δ = max(0.03, 4·σ<sub>init</sub>)</strong> kadar geçmesi gerekiyordu. σ<sub>init</sub>, taban config'in üç bağımsız init bloğuyla ölçülen koşular-arası std'sidir ve <strong>arama sonuçlarına bakılmadan önce</strong> ölçüldü: 3.68e-04. Dolayısıyla 0.03 tabanı bağlayıcı oldu ve eşik <strong>0.6697 + 0.0300 = 0.6997</strong> olarak sabitlendi.</p>
+
+  <h3>Sonuç: eşik geçilemedi</h3>
+  <div class="table-wrap"><table>
+    <caption>En iyi 3 config, aramanın hiç kullanmadığı init bloğuyla (seed 10–19) yeniden skorlandı. Kaynak: results/mtnn_hpo_silicon.csv</caption>
+    <thead><tr><th>config</th><th>mimari</th><th>arama skoru</th><th>taze-init skor</th><th>seçim yanlılığı</th><th>tabana kazanç</th><th>karar</th></tr></thead>
+    <tbody>
+      <tr><td class="num">#18</td><td>hidden 256, depth 2, dropout 0.20, wd 1e-2</td><td class="num">0.6870</td><td class="num"><strong>0.6868</strong></td><td class="num">0.0002</td><td class="num">+0.0170</td><td>eşik altı</td></tr>
+      <tr><td class="num">#37</td><td>hidden 64, depth 2, dropout 0.00, wd 0.1</td><td class="num">0.6863</td><td class="num">0.6858</td><td class="num">0.0006</td><td class="num">+0.0160</td><td>eşik altı</td></tr>
+      <tr><td class="num">#23</td><td>hidden 128, depth 2, dropout 0.30, wd 1e-4</td><td class="num">0.6848</td><td class="num">0.6828</td><td class="num">0.0020</td><td class="num">+0.0131</td><td>eşik altı</td></tr>
+      <tr><td class="num">#0</td><td><strong>ön-kayıtlı taban</strong>: hidden 64, depth 2, dropout 0.30, wd 0.05</td><td class="num">0.6697</td><td class="num">0.6696</td><td class="num">—</td><td class="num">—</td><td>sıralama 21/64</td></tr>
+    </tbody>
+  </table></div>
+  <p>64 config'in dağılımı: en iyi 0.6870, medyan 0.6623, en kötü 0.4989. Tabanı geçen 20 config, tabanın altında kalan 43 config. Hiçbir config ıraksamadı (hiçbir fold'da R² &lt; 0). Kazanç <strong>gerçek ve tutarlı</strong> — config #18 beş fold'un beşinde tabanı geçiyor ve seçim yanlılığından arınmış — ama ön-kayıtta çizilen çizginin yarısından az: <strong>+0.0170 &lt; +0.0300</strong>.</p>
+
+  <h3>Ön-kayıtlı hipotez çürütüldü</h3>
+  <p>Arama uzayı açık bir hipotezle açılmıştı: <em>"MTNN underfit (aşırı düzenlileştirilmiş) olabilir, overfit değil"</em> — bu yüzden uzay düşük dropout / düşük weight_decay / daha fazla kapasite ve epoch yönüne genişletildi. 64 config bunu desteklemiyor:</p>
+  <div class="table-wrap"><table>
+    <caption>Hiperparametre ile Silicon CV R² arasındaki Spearman korelasyonu (n=64)</caption>
+    <thead><tr><th>parametre</th><th>ρ</th><th>p</th><th>yorum</th></tr></thead>
+    <tbody>
+      <tr><td><strong>depth</strong></td><td class="num"><strong>−0.332</strong></td><td class="num"><strong>0.007</strong></td><td>tek anlamlı etki: depth=3 zarar veriyor (ort. 0.640 vs 0.663)</td></tr>
+      <tr><td>lr</td><td class="num">−0.208</td><td class="num">0.099</td><td>3e-3 çok yüksek</td></tr>
+      <tr><td>dropout</td><td class="num">+0.192</td><td class="num">0.128</td><td><em>daha fazla</em> düzenlileştirme hafifçe daha iyi</td></tr>
+      <tr><td>weight_decay</td><td class="num">+0.113</td><td class="num">0.376</td><td>aynı yönde, pozitif</td></tr>
+      <tr><td>epochs</td><td class="num">−0.092</td><td class="num">0.471</td><td>3000 epoch 1000'den kötü</td></tr>
+      <tr><td>hidden</td><td class="num">+0.041</td><td class="num">0.748</td><td>kapasitenin etkisi yok (32→256 ort. fark 0.016)</td></tr>
+      <tr><td>batch_size</td><td class="num">−0.000</td><td class="num">1.000</td><td>etkisiz</td></tr>
+    </tbody>
+  </table></div>
+  <p>Düzenlileştirme katsayıları <strong>pozitif</strong>, kapasite ve epoch nötr/negatif: ağ underfit değildi. Tek gerçek kazanç ekseni depth=2'de kalmak ve lr=3e-3'ten kaçınmak — ön-kayıtlı config ikisini de zaten yapıyordu. Manzara zirvede düz, aşağı yönde derin; arama ağırlıklı olarak <em>kötüleştirme</em> buldu.</p>
+
+  <div class="callout">
+    <p><strong>Metodolojik yan bulgu: winner's curse tahminimiz fazla kötümsermiş.</strong> Ön-kayıt 64 adaydan maksimum almanın yanlılığını +0.02–0.05 tahmin ediyordu; ölçülen <strong>0.0002–0.0020</strong>, iki mertebe küçük. Sebebi (a) her config'in zaten 10 bağımsız init üzerinden ortalanması — bu seçim sinyalindeki gürültüyü büyük ölçüde siliyor — ve (b) manzaranın zirvede düz olması, dolayısıyla maksimumun gürültü değil gerçek sıralama yakalaması. Bu, G1 hükmünü değiştirmiyor: yanlılık sıfır olsa bile kazanç 0.0170'te kalıyor.</p>
+  </div>
+
+  <h3>Karar: dallanma kuralı uygulandı, durduruldu</h3>
+  <p>Ön-kayıt eşik geçilmezse ne yapılacağını da önceden yazmıştı. Kriter geçmediği için <strong>Aşama 6 (Steel transferi) koşulmadı</strong>; Steel'in 44 noktası bu turda hiç okunmadı ve tek seferlik hold-out hakkı <strong>harcanmadan</strong> duruyor. Ön-kayıtta yazılı sonuç ifadesi aynen geçerli:</p>
+  <div class="callout ok">
+    <p>64 konfigürasyonluk sızıntısız bir arama, ön-kayıtlı config'in Silicon'da anlamlı şekilde iyileştirilebilir olmadığını gösteriyor; dolayısıyla <strong>K3'ün negatif sonucu bir ayar artefaktı değildir</strong>.</p>
+  </div>
+  <p>Bu savunucu bir bulgudur ve Bölüm 19'un sonucunu güçlendirir. MTNN'in Silicon'daki ~0.67 tavanı ayar kaynaklı değil, mimari/veri kaynaklı: aynı veride LightGBM 0.7413, TabPFN 0.7806 — optimize edilmiş MTNN'in en iyi hâli (0.6868) bile LightGBM'in 0.055 gerisinde. <strong>Üretim modeli tuned LightGBM olarak kalır</strong>; K3 "geçmedi", K4 değişmedi.</p>
+
+  <div class="callout warn">
+    <p><strong>Raporlama kısıtı:</strong> Bu bölümdeki optimize-config Silicon R² değerleri 64 adaydan maksimum alınarak üretildi (<code>selection_biased=True</code>) ve bu nedenle Bölüm 13/19'daki LightGBM–TabPFN Silicon kıyas tablosuna <strong>konmamıştır</strong>. Taze-init yeniden skoru yanlılığı ölçtü ve küçük buldu (≤0.002), ama bu ölçüm config seçiminden <em>sonra</em> yapıldığı için etiket kaldırılmıyor. Kıyas tablosuna girmeye uygun tek MTNN sayısı, hiçbir seçim sürecinden geçmemiş ön-kayıtlı config'in değeridir: <strong>0.6697</strong>.</p>
+  </div>
+
+  <h3>Açık kalanlar</h3>
+  <ul>
+    <li><strong>Steel hold-out hakkı harcanmadı.</strong> İleride mimari olarak farklı (ayar değil) bir NN denenirse, Steel değerlendirmesi ayrı bir ön-kayıtla hâlâ kullanılabilir.</li>
+    <li><strong>Fiziksel-özellik tabanlı mimari</strong> (Bölüm 20) denenmedi. Bu turun bulgusu — tavan ayar kaynaklı değil, mimari kaynaklı — bu yönü güçlendiriyor.</li>
+    <li><strong>TabPFN'in Silicon üretim modeli olarak</strong> değerlendirilmesi (K1 geçmişti: 0.7806 &gt; 0.7413) Bölüm 19'dan devreden açık kalem.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Çıktılar:</strong> <code>process_5/processdiary_5.md</code> (ön-kayıt + sonuçlar), <code>scripts/mtnn_hpo_space.py</code>, <code>scripts/mtnn_hpo_silicon.py</code>, <code>scripts/mtnn_g0_check.py</code>, <code>results/mtnn_hpo_configs.csv</code>, <code>results/mtnn_hpo_silicon.csv</code>, <code>results/mtnn_hpo_silicon_noise.csv</code>, <code>results/mtnn_hpo_silicon_predictions.csv</code>.</p>
+  </div>
+
+  <footer>Kaynak dosyalar (29.07.2026'dan itibaren yeniden düzenlendi — bkz. README.md): scripts/ (tüm analiz script'leri), results/ (CSV çıktılar), reports/ (bu rapor ve sunum), data/metadata/*.xlsx, process_1/, process_2/, process_3/, process_4/, process_5/, Optical-Thermal Properties of Processed Materials.xlsx — /Users/berk/Desktop/labels_20260624_2018</footer>
 </div>

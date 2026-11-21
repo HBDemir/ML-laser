@@ -70,7 +70,22 @@ Colab taraması neden GPU'da: 13 n × 50 tekrar × 2 varyant × 10 init = 13.000
 | 7 | `transfer_mtnn_eval.py` | B.1 — Multi-task NN, 5 varyant, tam veri | sistem (torch, CPU) | ~12 dk |
 | 8 | `transfer_mtnn_vectorized.py` | B.2 — Vektörize eğitim; asıl tarama Colab'da | sistem / **Colab** | aşağıya bak |
 | 9 | `fig_process4_transfer_nn.py` | C1+C2 — Birleşik tablo + fig25–29 (TR + `_en`) | sistem | ~1 dk |
-| 10 | `plan_aluminium_measurements.py` | Alüminyum ölçüm noktası planı | sistem | saniyeler |
+| 10 | `plan_aluminium_measurements.py` | Alüminyum ölçüm planı v1 — **GEÇERSİZ**, bkz. process_6 | sistem | saniyeler |
+
+### process_6 — Titanyum: malzemeler arası zero-shot genelleme
+
+Ön-kayıt: `process_6/processdiary_6.md`. **Titanyum TEST malzemesidir**; eğitim Silicon + Steel (+ ölçüldüğünde Alüminyum). Titanyum'un ölçülen derinliği model eğitiminde hiç kullanılmaz.
+
+| Sıra | Script | Aşama | Ortam | Süre |
+|---|---|---|---|---|
+| 1 | `verify_titanium_data.py` | 0 — veri doğrulama + Silicon/Steel regresyon testi | sistem | ~15 sn |
+| 2 | `material_properties.py` | 2 — özellikler, fiziksel skalerler, öz-denetim, kapsama kaydı | sistem | ~20 sn |
+| 3 | `titanium_zeroshot.py` | 3 — 9 kolun DONDURMA koşusu (**metrik hesaplamaz**) | sistem | ~10 sn |
+| 4 | `plan_aluminium_measurements_v2.py` | Alüminyum ölçüm planı (ζ-eşleşmeli) | sistem | ~15 sn |
+
+`titanium_zeroshot.py` dondurulmuş çıktının üzerine `--force` olmadan yazmaz. Metrikler ayrı bir script'te, tahminler commit edildikten SONRA hesaplanır (ön-kayıt §7).
+
+`plan_aluminium_measurements_v2.py`, v1'i (Bölüm 20) geçersiz kılar: v1 Alüminyum'u test malzemesi varsayıp (log hız, pass) uzayında planlıyordu; Alüminyum artık üçüncü **eğitim** malzemesi ve model **log ζ** uzayında çalışıyor.
 
 ### process_5 — MTNN hiperparametre optimizasyonu
 

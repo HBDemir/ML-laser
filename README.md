@@ -82,6 +82,7 @@ Colab taraması neden GPU'da: 13 n × 50 tekrar × 2 varyant × 10 init = 13.000
 | 2 | `material_properties.py` | 2 — özellikler, fiziksel skalerler, öz-denetim, kapsama kaydı | sistem | ~20 sn |
 | 3 | `titanium_zeroshot.py` | 3 — 9 kolun DONDURMA koşusu (**metrik hesaplamaz**) | sistem | ~10 sn |
 | 4 | `plan_aluminium_measurements_v2.py` | Alüminyum ölçüm planı (ζ-eşleşmeli) | sistem | ~15 sn |
+| 5 | `plan_steel_additional_measurements.py` | Steel ek ölçüm planı (anomali + ζ tavanı + güç ekseni) | sistem | ~15 sn |
 
 `titanium_zeroshot.py` dondurulmuş çıktının üzerine `--force` olmadan yazmaz. Metrikler ayrı bir script'te, tahminler commit edildikten SONRA hesaplanır (ön-kayıt §7).
 

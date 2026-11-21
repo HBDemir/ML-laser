@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""
+Titanyum zero-shot tahminleri — DONDURMA KOŞUSU (process_6 Aşama 3)
+================================================================================
+    python3 scripts/titanium_zeroshot.py
+
+Ön-kayıt: process_6/processdiary_6.md §4 (kollar), §7 (dondurma protokolü).
+
+BU SCRIPT KASITLI OLARAK HİÇBİR METRİK HESAPLAMAZ.
+Ne R², ne RMSE, ne hata, ne artık. Titanyum'un ÖLÇÜLEN derinlikleri bu script'te
+hiç okunmaz ve çıktı dosyasına hiç yazılmaz — çıktı saf tahmindir. Metrikler ayrı
+bir script'te (`titanium_zeroshot_eval.py`), bu dosyanın çıktısı commit EDİLDİKTEN
+sonra hesaplanır. Böylece "tahminleri ölçümü gördükten sonra ayarladık" iddiası
+git geçmişiyle çürütülebilir olur.
+
+Eğitim: Silicon (597 nokta, 4 güç seviyesi) + Steel (44 nokta) TAM VERİ.
+Titanyum eğitimde hiç kullanılmaz; yalnız (güç, hız, pass) tasarımı okunur.
+Hiperparametreler: transfer_common.FIXED_PARAMS / FIXED_ROUNDS — Steel verisine
+bakılmadan seçilmişti, Titanyum'a da bakılmadan kullanılıyor. Hiçbir ayar yapılmaz.
+
+KOLLAR (ön-kayıt §4):
+  Z0a sabit: havuzlanmış (Silicon+Steel) eğitim derinliklerinin ortalaması
+  Z0b sabit: Steel eğitim derinliklerinin ortalaması
+  Z1  malzeme-kör, Silicon+Steel eğitimi, [log(hız), pass, güç]
+  Z2  malzeme-kör, yalnız Silicon, [log(hız), pass, güç]
+  Z3  malzeme-kör, yalnız Steel, [log(hız), pass, güç]
+  Z4  BİRİNCİL — fizik, Silicon+Steel, [log(ζ), pass]
+  Z5  fizik + Fo, Silicon+Steel, [log(ζ), log(Fo), pass]
+  Z6  negatif kontrol — ham özellik kolonları
+  Z7  ablasyon kontrolü — [log(ζ_ham), pass] (ısı kaybı terimi yok)
+
+Çıktı: results/titanium_zeroshot_predictions.csv  (arm, point_index, power_W,
+scan_speed_mms, pass_count, pred_um)  — ÖLÇÜM KOLONU YOK.
+"""
+
+import argparse
+import os
+import subprocess
+import sys
+
+import lightgbm as lgb
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+os.chdir(ROOT)                      # transfer_common göreli yol kullanıyor
+import material_properties as mp  # noqa: E402
+import transfer_common as tc  # noqa: E402
+
+OUT = os.path.join(ROOT, "results/titanium_zeroshot_predictions.csv")
+COV = os.path.join(ROOT, "results/titanium_zeroshot_coverage.csv")
+META = os.path.join(ROOT, "results/titanium_zeroshot_meta.csv")
+SI, ST, TI = "Silicon Wafer", "Stainless Steel", "Titanium"
+
+
+def fit(X, y):
+    return lgb.train(tc.FIXED_PARAMS, lgb.Dataset(X, label=y, free_raw_data=False),
+                     num_boost_round=tc.FIXED_ROUNDS)
+
+
+def titanium_design(raw):
+    """Titanyum'un YALNIZ tasarımını döndürür (güç, hız, pass) — derinlik YOK.
+
+    Ölçülen derinlik bu fonksiyonun yerel kapsamında kalır ve dışarı HİÇ çıkmaz.
+    Bariyer bir `assert` değil bir kapsam sınırıdır: `python3 -O` altında da,
+    ileride kod değişse de derinlik çağırana ulaşamaz.
+    """
+    ti = tc.build_df(raw, TI)                 # derinlik burada var
+    design = ti.drop(columns="depth_um")      # ve burada bırakılıyor
+    if "depth_um" in design.columns:
+        raise AssertionError("depth_um düşürülemedi — dondurma iptal")
+    return design
+
+
+def main():
+    raw = tc.load_raw_all()
+    si, st = tc.build_df(raw, SI), tc.build_df(raw, ST)
+    ti_design = titanium_design(raw)
+    print(f"Eğitim: Silicon {len(si)} + Steel {len(st)} = {len(si)+len(st)} nokta")
+    print(f"Hedef : Titanyum {len(ti_design)} nokta (yalnız tasarım; ölçüm OKUNMUYOR)")
+    print(f"Hiperparametre: FIXED_PARAMS, {tc.FIXED_ROUNDS} round\n")
+
+    y_si, y_st = si["depth_um"].values, st["depth_um"].values
+    y_pool = np.concatenate([y_si, y_st])
+
+    def mk(df):
+        """Malzeme-kör özellikler: [log(hız), pass, güç]. Malzeme BİLEREK yok sayılır
+        (Z1/Z2/Z3'ün tanımı bu — modele hangi malzeme olduğu söylenmez)."""
+        return tc.make_features(df["scan_speed"].values, df["pass_count"].values, df["power"].values)
+
+    Xsi, Xst = mk(si), mk(st)
+    Xpool = np.vstack([Xsi, Xst])
+    Xti = mk(ti_design)
+
+    # fizik tabanlı özellikler (malzeme ζ/Fo içinde taşınıyor)
+    def phys(df, mat, kind):
+        s, p, w = df["scan_speed"].values, df["pass_count"].values, df["power"].values
+        if kind == "zeta":
+            return mp.features_zeta(mat, s, p, w)
+        if kind == "zeta_fo":
+            return mp.features_zeta_fo(mat, s, p, w)
+        if kind == "zeta_raw":
+            return mp.features_zeta(mat, s, p, w, heat_loss=False)
+        if kind == "props":
+            return mp.features_raw_props(mat, s, p, w)
+        raise ValueError(kind)
+
+    def pool_phys(kind):
+        return np.vstack([phys(si, SI, kind), phys(st, ST, kind)])
+
+    n = len(ti_design)
+    preds = {
+        "Z0a": np.full(n, y_pool.mean()),
+        "Z0b": np.full(n, y_st.mean()),
+        "Z1": fit(Xpool, y_pool).predict(Xti),
+        "Z2": fit(Xsi, y_si).predict(Xti),
+        "Z3": fit(Xst, y_st).predict(Xti),
+        "Z4": fit(pool_phys("zeta"), y_pool).predict(phys(ti_design, TI, "zeta")),
+        "Z5": fit(pool_phys("zeta_fo"), y_pool).predict(phys(ti_design, TI, "zeta_fo")),
+        "Z6": fit(pool_phys("props"), y_pool).predict(phys(ti_design, TI, "props")),
+        "Z7": fit(pool_phys("zeta_raw"), y_pool).predict(phys(ti_design, TI, "zeta_raw")),
+    }
+
+    rows = []
+    train_lbl = f"{SI}+{ST}"
+    for arm, pr in preds.items():
+        d = ti_design.reset_index(drop=True)
+        rows.append(pd.DataFrame(dict(
+            arm=arm, train_materials=train_lbl, point_index=np.arange(n),
+            power_W=d["power"].values, scan_speed_mms=d["scan_speed"].values,
+            pass_count=d["pass_count"].values, pred_um=np.asarray(pr, dtype=float))))
+    pd.concat(rows, ignore_index=True).to_csv(OUT, index=False)
+
+    # ── KAPSAMA KAYDI (ön-kayıt §5; T1-T4'ten ÖNCE donar) ────────────────────
+    # Ağaç modeli eğitim aralığının dışında sınır yaprağına kilitlenir, o yüzden
+    # modele GİREN kolonların kapsaması sonucun yorumu için zorunlu.
+    cov = []
+    for key, fn, used_by in [
+            ("log_zeta", lambda m, d: np.log(mp.zeta(m, d["scan_speed"].values, d["power"].values)), "Z4"),
+            ("log_zeta_ham", lambda m, d: np.log(mp.zeta(m, d["scan_speed"].values, d["power"].values,
+                                                         heat_loss=False)), "Z7"),
+            ("log_Fo", lambda m, d: np.log(mp.fourier(m, d["scan_speed"].values)), "Z5")]:
+        tr = np.concatenate([fn(SI, si), fn(ST, st)])
+        ho = fn(TI, ti_design)
+        inside = int(((ho >= tr.min()) & (ho <= tr.max())).sum())
+        cov.append(dict(feature=key, used_by=used_by, train_min=tr.min(), train_max=tr.max(),
+                        titanium_min=ho.min(), titanium_max=ho.max(),
+                        n_inside=inside, n_total=len(ho),
+                        frac_inside=round(inside / len(ho), 4)))
+    pd.DataFrame(cov).to_csv(COV, index=False)
+
+    # ── PROVENANCE ───────────────────────────────────────────────────────────
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout.strip()
+    except Exception:                                               # noqa: BLE001
+        sha = "bilinmiyor"
+    meta = [("git_commit_at_run", sha), ("lightgbm", lgb.__version__),
+            ("numpy", np.__version__), ("pandas", pd.__version__),
+            ("python", sys.version.split()[0]),
+            ("train_materials", train_lbl), ("n_train", len(si) + len(st)),
+            ("n_titanium", n), ("fixed_rounds", tc.FIXED_ROUNDS),
+            ("fixed_params", str(tc.FIXED_PARAMS)), ("spot_m", mp.SPOT_M), ("T0_K", mp.T0_K),
+            ("metrics_computed", "HAYIR — ön-kayıt §7, metrikler ayrı script'te")]
+    pd.DataFrame(meta, columns=["key", "value"]).to_csv(META, index=False)
+
+    print("Üretilen tahminler (yalnız tahmin dağılımı — ölçümle KARŞILAŞTIRILMADI):")
+    print(f"  {'kol':<5}{'min':>9}{'medyan':>9}{'maks':>9}{'negatif':>9}")
+    for arm, pr in preds.items():
+        pr = np.asarray(pr, dtype=float)
+        print(f"  {arm:<5}{pr.min():>9.2f}{np.median(pr):>9.2f}{pr.max():>9.2f}"
+              f"{(pr < 0).sum():>6}/{n}")
+
+    print("\nKapsama (modele giren kolonlar; aralık dışı = sınır yaprağı sabiti):")
+    for c in cov:
+        print(f"  {c['feature']:<14}({c['used_by']}) {c['n_inside']:>3}/{c['n_total']} içeride"
+              f"  (%{c['frac_inside']*100:.0f})")
+
+    print(f"\nYazıldı:\n  {OUT}\n  {COV}\n  {META}")
+    print("\nMETRİK HESAPLANMADI. Sıradaki adım: bu üç dosyayı COMMIT et, sonra")
+    print("T1-T4'ü ayrı bir script'te değerlendir.")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Titanyum zero-shot DONDURMA koşusu")
+    ap.add_argument("--force", action="store_true",
+                    help="dondurulmuş çıktının üzerine yazmaya izin ver")
+    a = ap.parse_args()
+    if os.path.exists(OUT) and not a.force:
+        sys.exit(f"DURDU: {OUT} zaten var (dondurulmuş kanıt dosyası).\n"
+                 "Metrikler hesaplandıktan sonra üzerine yazmak kanıt değerini yok eder.\n"
+                 "Bilerek yeniden üretmek için --force ver.")
+    main()

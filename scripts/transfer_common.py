@@ -41,7 +41,17 @@ METADATA_FILES = [
     "DatasetMetadata11062025.xlsx", "26082025_metadata.xlsx", "01072026_metadata.xlsx",
     "13072026_metadata.xlsx", "14072026_metadata.xlsx", "16072026_metadata.xlsx",
     "21072026_metadata.xlsx", "06082025_metadata.xlsx",
+    # 21.11.2026 — Titanyum (63 nokta, 1.45 W). Bu dosya process_1-3'teki 8
+    # ablation_*.py script'inin kendi listelerine BİLEREK eklenmedi: onlar geçmiş
+    # bölümleri yeniden üretiyor ve dosya listeleri dondurulmuş durumda.
+    # Burada eklenmesi Silicon/Steel çıktılarını DEĞİŞTİRMEZ (Titanyum satırları
+    # build_df(material) ile filtrelenir, dedup anahtarı çakışmaz) — bu iddia
+    # scripts/verify_titanium_data.py ile her koşuda yeniden kanıtlanır.
+    "16112026_metadata.xlsx",
 ]
+
+# load_raw_all()'ın Titanyum ÖNCESİ hâli — yalnızca regresyon testi için.
+METADATA_FILES_PRE_TITANIUM = [f for f in METADATA_FILES if f != "16112026_metadata.xlsx"]
 
 # Ölçüm toleransı (ablation_final_model.py / ablation_steel_transfer.py ile aynı):
 # profilometre ölçümünde ~0.8 µm'lik bir hata payı var; |tahmin - ölçüm| <= tolerans

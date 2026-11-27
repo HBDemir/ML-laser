@@ -247,7 +247,8 @@ kanıt budur.
 | 1 | Ön-kayıt (bu belge) | **tamamlandı** |
 | 2 | Ti optik/termal özellikleri + `material_properties.py` | **kullanıcı bekleniyor** |
 | 3 | Z0–Z7 tahminlerini üret ve METRİKSİZ commit et | bekliyor |
-| 3b | Steel veri düzeltmesi (v2) + duyarlılık tahminleri, METRİKSİZ commit (§9) | **tamamlandı** (commit bekliyor) |
+| 3b | Steel veri düzeltmesi (v2) + duyarlılık tahminleri, METRİKSİZ commit (§9) | **tamamlandı** (de62f64, c52d6e1) |
+| 3c | 3-malzemeli (Alüminyum'lu) tahminler, METRİKSİZ commit (§10) | bekliyor |
 | 4 | Metrikler + T1–T4 değerlendirmesi + sonuç bölümü | bekliyor |
 | 5 | Keşifsel EDA, görseller, rapor bölümü | bekliyor |
 | 6 | (koşullu) Titanyum az-örnek taraması — ayrı ön-kayıt | bekliyor |
@@ -335,3 +336,129 @@ Sıra `git log` ile doğrulanabilir.
   Steel için v2 verisini kullanır.
 - `transfer_common.pass_labels_steel_fewshot`'taki **"10_hi" katmanı** v2 verisinde
   fiziksel anlamını yitiriyor; v2 few-shot'ta kullanılırsa yeniden düşünülmeli.
+
+## 10. Ek ön-kayıt (27.11.2026): 3-malzemeli (Alüminyum'lu) zero-shot
+
+**NOT:** Bu bölüm §1–§9'u DEĞİŞTİRMEZ; yalnız §8 tablosuna bir satır eklendi ve
+3b satırının durum sütunu güncellendi. İçerik olarak iki istisna:
+- §9.6'daki "3-malzemeli tahminler Steel için v2 verisini kullanır" cümlesi bu
+  bölümle **yerini §10.2/§10.3'e bırakır** (Steel için BİRİNCİL v1; v2 duyarlılık).
+- §5 T4'teki "dördüncü malzeme Alüminyum ile doğrulama" turu **artık uygulanamaz:**
+  Alüminyum EĞİTİM malzemesi oldu (plan v2, 843739e). T4'ün "doğrulandı" dalı için
+  bağımsız bir doğrulama malzemesi gerekirse ayrıca ön-kayıtla seçilir.
+
+### 10.1 Bağlam
+
+c1ebfe9'da 2-malzemeli (Silicon + Steel) tahminler **TABAN** olarak donduruldu ve
+**açılmadı.** Karar: Alüminyum ölçülünce 3-malzemeli tahminler de dondurulacak ve
+**METRİKLER HEPSİ İÇİN BİRDEN açılacak.**
+
+Alüminyum verisi geldi: `data/metadata/24112026_metadata.xlsx` (commit aa499e3),
+**64 nokta**, 1.45 / 1.65 / 1.85 W, hız 10–1500 mm/s, pass 1/5/10/20, ölçüm tarihi
+23.11.2026. Bu bölüm yazılırken Titanyum'a dair hiçbir model çıktısı/metrik
+görülmedi; v1 ve v2 tahmin dosyaları commit'li ama **açılmadı.**
+
+### 10.2 Kullanıcı kararları (tahminlerden ÖNCE, 27.11.2026)
+
+- **Alüminyum'un 64 noktasının HEPSİ kullanılır** (planlı 43 + 21 ek: pass 20, 500
+  ve 1500 mm/s).
+- **Alüminyum'daki iki örüntü GERÇEK ETKİ kabul edilir; veri temizlenmez:**
+  - (a) Bazı noktalarda pass arttıkça derinlik **azalıyor** (örn. 1.85 W / 10 mm/s
+    pass 10 = 28.6, pass 20 = 12.2 µm; 1.45 W / 220 mm/s pass 10 = 45.0, pass 20 =
+    30.0 µm).
+  - (b) Yüksek hızda **daha derin** (örn. 1.85 W / 1500 mm/s pass 5 = 44.2 µm vs
+    10 mm/s pass 5 = 38.0; 1.45 W pass 5: 500 mm/s 27.9 vs 10 mm/s 13.5 µm).
+  - Bu değerler Alüminyum (eğitim malzemesi) için görüldü; karar Titanyum'a
+    bakılmadan verildi.
+- **`25112026_metadata.xlsx` (Steel 1.65/1.85 W, 21 nokta) bu koşuya ALINMAZ.**
+  Gerekçe: aynı seansta 1.45 W çapası yok; seans etkisi güç etkisinden ayrılamaz.
+  Ayrı adım.
+- **Steel için BİRİNCİL v1** (§9.2 ile tutarlı): 2→3 malzeme karşılaştırmasında
+  yalnız Alüminyum'un eklenmesi değişsin diye. 3-malzeme + Steel v2 = duyarlılık
+  analizi.
+
+### 10.3 Tahmin setleri (hepsi metriksiz dondurulur)
+
+| Set | Veri | Rol |
+|---|---|---|
+| 3mat-v1 | Silicon (597) + Steel v1 (44) + Alüminyum (64) | **BİRİNCİL** 3-malzeme seti |
+| 3mat-v2 | Silicon (597) + Steel v2 (60) + Alüminyum (64) | duyarlılık |
+
+Çıktılar: `results/titanium_zeroshot_3mat_{v1,v2}_{predictions,coverage,meta}.csv`.
+Komut: `python3 scripts/titanium_zeroshot.py --train 3mat --data {v1,v2}`.
+
+### 10.4 Kollar
+
+Z0–Z7 **aynı tanımlarla** koşulur; "havuz" = Silicon + Steel + Alüminyum.
+
+- **Sağlama kontrolü:** Z2 (yalnız Silicon) ve Z3 (yalnız Steel) 2-malzeme
+  setleriyle aynı veriyi kullanır; Z0b/Z2/Z3 `pred_um` değerleri **birebir eşit**
+  olmalı (kapsam aşağıda; CSV dosyaları `train_materials` sütunu yüzünden bayt
+  düzeyinde aynı olmaz).
+- **Ortam:** 3mat-v1 ve 3mat-v2 `.venv-tabpfn` (python 3.12.7, numpy 2.5.3,
+  pandas 3.0.6, lightgbm 4.7.0) ile üretilir. 2mat-v1 başka bir ortamda
+  (python 3.14.5, numpy 2.4.4, pandas 3.0.2, lightgbm 4.7.0) üretilmişti, ama
+  `.venv-tabpfn`'de predictions/coverage dosyaları bayt-aynı yeniden üretildi
+  (27.11.2026); ortam farkı tahminleri etkilemiyor.
+- **Yeni kol Z3c:** malzeme-kör, yalnız Alüminyum, özellikler
+  [log(hız), pass, güç].
+- Aynı `FIXED_PARAMS` / `FIXED_ROUNDS`, **hiçbir ayar yok.**
+- **Alüminyum özellikleri** (`scripts/material_properties.py`, A = 0.08 vb.)
+  c1ebfe9'dan beri, yani Al verisi gelmeden önce sabitlenmiş değerlerdir;
+  **değiştirilmedi.**
+- Sağlama kontrolünün kapsamı: Z0b, Z2, Z3 `pred_um` sütunları 3mat-v1 ↔ 2mat-v1
+  ve 3mat-v2 ↔ 2mat-v2 arasında eşit olmalı. Ölçüm okunmadan, tahmin commit'inden
+  ÖNCE kontrol edilir; sonuç commit mesajına yazılır.
+- Z6 (ham özellik) artık 3 farklı özellik vektörü görüyor; **negatif kontrol**
+  olarak kalır.
+
+### 10.5 Karar kuralları
+
+- **§5 T1–T4 BİRİNCİL olarak 2mat-v1'e uygulanır** (değişmedi).
+- **YENİ birincil soru K1** — "üçüncü eğitim malzemesi malzemeler-arası
+  genellemeyi iyileştiriyor mu?":
+  - R² = §5'teki tanım (pooled R²), aynı 63 Ti noktası üzerinde. Δ = Z4 R²
+    (3mat-v1) − Z4 R² (2mat-v1).
+  - **Δ ≥ +0.05** → "iyileştiriyor"
+  - **−0.05 < Δ < +0.05** → "anlamlı fark yok"
+  - **Δ ≤ −0.05** → "kötüleştiriyor"
+  - Eşik T2 ile aynı (0.05) ve iki yönde simetrik seçildi.
+  - İki R² de < 0 ise K1 etiketi ne olursa olsun T1'in geçmediği birlikte
+    raporlanır.
+- **K2 (ikincil):** 3mat-v1'de T2 (Z4, en iyi malzeme-kör kolu
+  Z1/Z2/Z3/Z3c'nin maksimumunu ≥ 0.05 geçiyor mu) **betimleyici** olarak
+  raporlanır.
+- **2mat-v2 ve 3mat-v2** sonuçları yalnız **BETİMLEYİCİ**; sonuç ne olursa olsun
+  raporlanır.
+
+### 10.6 Önceden yazılmış beklenti (kapsama)
+
+Alüminyum'un ζ aralığı Titanyum'un üst ucuna ulaşmıyor: Al maks log ζ ≈ −10.78 vs
+Ti maks −8.54; Ti'nin 27/63 noktası Al'un üst sınırının dışında. (Gerçek 64 Al
+noktası ve Ti TASARIMI ile doğrulandı, 27.11.2026; Ti derinliği kullanılmadı.)
+Dolayısıyla Al'un katkısının **Ti'nin alt-orta ζ bölgesinde** olması beklenir.
+
+**Betimleyici alt analiz (karar kuralı DEĞİL):** Ti noktaları Al'un ζ aralığının
+içinde / dışında diye ikiye ayrılır; K1 farkı her iki alt kümede ayrıca raporlanır.
+- **ζ tanımı:** heat_loss=True log ζ (`mp.zeta`, Z4'ün girdisi). ζ_ham (Z7) DEĞİL.
+- **Al aralığı:** 3mat-v1 eğitimindeki 64 Al `build_df` noktasının
+  [min, max]'ı, kapalı aralık (log ζ ≈ [−13.53, −10.78]).
+- Bu tanımla Ti: **36 içeride / 27 dışarıda** (27'si üstte, 0'ı altta).
+- Alt kümede R², alt kümenin kendi ortalamasına göre (§5 formülü) hesaplanır.
+
+**Ekstrapolasyon kaydı** (§5) Alüminyum dahil 3 malzemeyle tekrar verilir;
+değerlendirme script'i eğitim listesi olarak `material_properties.TRAIN_MATERIALS`
+(hâlâ 2 malzeme) değil Silicon + Steel + Alüminyum kullanır.
+
+### 10.7 Sıra (§7 ve §9.5'in uzantısı)
+
+1. Bu bölüm + 3-malzeme kodu **tek commit**, tahmin **YOK.**
+2. 3mat-v1 ve 3mat-v2 tahminleri, 1. adım commit'inden açılan **ayrı ve temiz
+   birer `git worktree`** içinde üretilir (biri ötekinin izlenmeyen çıktılarını
+   kirli saymasın diye), ana ağaca kopyalanır ve **hemen sonraki commit'te
+   metriksiz** eklenir. İki setin meta'sında da `git_commit_at_run` = 1. adım
+   commit'i, `git_dirty` = `False`.
+3. **Ancak ondan sonra DÖRT setin** (2mat-v1, 2mat-v2, 3mat-v1, 3mat-v2) metrikleri
+   **tek değerlendirme script'inde birlikte** açılır.
+
+Sıra `git log` ile doğrulanabilir.

@@ -57,7 +57,8 @@ PROPERTIES = {
         A=0.69, R=0.31, k=149.0, Cp=710.0, rho=2330.0, Tm_C=1414.0,
         Lf=1800e3, alpha=9.01e-5,
     ),
-    # Henüz ölçümü yok; Bölüm 20'deki plan için burada duruyor.
+    # Değerler c1ebfe9'dan beri sabit (Al verisi gelmeden önce). Veri: 24112026 (64 nokta),
+    # processdiary_6 §10. TRAIN_MATERIALS bilerek 2 malzeme kaldı (2mat tanımı).
     "Aluminium": dict(
         excel_label="Aluminium (AlMg3)",
         A=0.08, R=0.92, k=130.0, Cp=900.0, rho=2660.0, Tm_C=620.0,

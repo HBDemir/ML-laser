@@ -65,6 +65,14 @@ METADATA_FILES_V2 = [
     "17072026_metadata.xlsx" if f == "21072026_metadata.xlsx" else f for f in METADATA_FILES
 ]
 
+# 27.11.2026 — 3-malzemeli eğitim listeleri (Silicon + Steel + Alüminyum; process_6/
+# processdiary_6.md §10). Alüminyum 24112026_metadata.xlsx (Material = "Aluminium",
+# 64 nokta, 1.45/1.65/1.85 W). 25112026_metadata.xlsx (Steel 1.65/1.85 W) BİLEREK
+# hiçbir listede YOK. Mevcut listeler (METADATA_FILES / _V2) DEĞİŞMEDİ.
+AL_FILE = "24112026_metadata.xlsx"
+METADATA_FILES_3MAT_V1 = METADATA_FILES + [AL_FILE]
+METADATA_FILES_3MAT_V2 = METADATA_FILES_V2 + [AL_FILE]
+
 # Ölçüm toleransı (ablation_final_model.py / ablation_steel_transfer.py ile aynı):
 # profilometre ölçümünde ~0.8 µm'lik bir hata payı var; |tahmin - ölçüm| <= tolerans
 # ise tahmin pratikte doğru sayılır.

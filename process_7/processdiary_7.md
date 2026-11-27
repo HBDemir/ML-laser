@@ -455,3 +455,24 @@ LightGBM'in Si valid R²'si. ~0.45 ise neden bölmenin katılığı (process_4/5
 nokta-bazlı bölmeler sızıntıyla şişmiş olabilir) ve 0.60 eşiği bu bölme için
 gerçekçi değildi; belirgin şekilde yüksekse neden NN tasarımı. Eşik bu ön-kayıt içinde
 SONRADAN DÜŞÜRÜLMEZ; yeni tasarım yeni ön-kayıtla yapılır.
+
+## 17. Ek (27.11.2026): KULLANICI KARARI — G1'e rağmen tam koşu (KEŞİFSEL), test PUANLANMADAN önce
+
+Kullanıcı, G1 geçmemesine rağmen final fazının koşulup test setinin bir kez
+puanlanmasına AÇIKÇA karar verdi ("test açılsın"; test setinin bu koşudan sonra temiz
+hold-out olmayacağı kendisine bildirildi). Bu, §9 G1 kuralından **bilinçli sapmadır**;
+sonuçlar ön-kayıtlı karar DEĞİL, **KEŞİFSEL** olarak raporlanır.
+
+Sabitlenenler (test görülmeden):
+- **Seçim:** commit'li `results/continual/select/selected_config.json` (e7bc93f) —
+  A_sel = A4; kol-içi config'ler değişmez; log hedef + Huber (bc18eef kodu).
+  §16 sonrası keşifsel denemeler (lineer hedef, tanı) bu koşuya GİRMEZ.
+- **Kod:** `bc18eef` paketi, temiz worktree, yerel CPU (§15: platform farkı ≤1.2e-4 µm).
+- **Tabanlar:** L0 (LightGBM malzeme başına [log v, pass, P]), L1 (havuz [log ζ, pass]),
+  L2 (havuz [log ζ, log Fo, pass]), FIXED_PARAMS/FIXED_ROUNDS, dev'in tamamıyla.
+- **Puanlama:** §9 C1–C4 aynen ama BETİMLEYİCİ (eşikler, eşleşik grup-bootstrap
+  2000 / seed 20261127 / persentil %95, unutma matrisi, BWT, FWT, seed düzeyi
+  ıraksama). Ti tüm durumlarda betimleyici.
+- **Sıra:** (1) bu ek; (2) final + LightGBM test tahminleri METRİKSİZ commit;
+  (3) değerlendirme script'i sonuç görülmeden commit; (4) tek koşu puanlama + sonuç.
+- Bu koşudan sonra `results/continual_test_labels.csv` artık temiz bir hold-out DEĞİLDİR.

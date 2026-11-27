@@ -386,3 +386,28 @@ Sıra `git log` ile doğrulanabilir.
 | 6 | Final tahminler, METRİKSİZ commit | bekliyor |
 | 7 | Puanlama (`continual_eval.py`) + sonuç bölümü | bekliyor |
 | 8 | Faz 2 (few-shot eğrisi, sıra duyarlılığı) | bekliyor |
+
+## 15. Ek (27.11.2026): G0 eşdeğerlik sonucu ve override — SEÇİM FAZINDAN ÖNCE
+
+Colab'da `--phase smoke` (hücre 6) koşuldu. Seçim fazı (`--phase select`) henüz
+koşulmadı; bu ek, seçim sonuçları görülmeden yazılıp commit edilir.
+
+| Cihaz | max\|Δ\| µm sütunları | max\|Δ\| r2 | Eşik | Sonuç |
+|---|---|---|---|---|
+| Colab CPU (x86, Python 3.13) | 1.152e-04 | 1.146e-05 | 1e-4 µm | **KALDI (kıl payı)** |
+| Colab GPU (CUDA) | 5.395 | 0.786 | 1e-2 µm | **KALDI** |
+
+- **CPU farkı platform kaynaklı ve pratikte önemsiz:** referans Mac ARM'da (Python
+  3.12.7) üretildi, Colab x86'da; kayan nokta işlemleri platformlar arası bit-aynı
+  değildir. 1.15e-4 µm, ölçüm toleransının (0.8 µm) ~1/7000'i. §9 G0'daki 1e-4 µm
+  eşiği aynı platform varsayımıyla konmuştu.
+- **GPU farkı eşdeğerlik değil, farklı bir koşudur** (CUDA'da rastgele sayı üretimi
+  ve çekirdekler farklı; valid R² değerleri belirgin değişiyor). Bu nedenle
+  **GPU KULLANILMAZ.**
+- **Karar:** seçim ve final fazları **Colab CPU çalışma zamanında** koşulur;
+  `G0_OVERRIDE = True` (çıktıların `env.json`'unda `g0_override = true` olarak kayıtlı).
+  G0'ın öteki maddeleri (bölme yeniden üretimi, grup kesişimi, payload'da test etiketi
+  yok, manifest sha) geçerli ve değişmedi.
+- **Görülenler (şeffaflık):** smoke'un 50 epoch'luk valid R² değerleri (CPU ve GPU)
+  bir kez daha konsolda görüldü; §2'deki not geçerli — bunlar hiçbir tasarım veya
+  seçim kuralını etkilemedi.

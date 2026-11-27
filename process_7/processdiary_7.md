@@ -411,3 +411,47 @@ koşulmadı; bu ek, seçim sonuçları görülmeden yazılıp commit edilir.
 - **Görülenler (şeffaflık):** smoke'un 50 epoch'luk valid R² değerleri (CPU ve GPU)
   bir kez daha konsolda görüldü; §2'deki not geçerli — bunlar hiçbir tasarım veya
   seçim kuralını etkilemedi.
+
+## 16. SONUÇ (27.11.2026): G1 GEÇMEDİ — final koşulmadı, test açılmadı
+
+Seçim fazı Colab CPU'da `bc18eef` paketiyle tam modda koşuldu (10 seed × 3 rotasyon);
+çıktılar `results/continual/select/` (commit 2), `continual_verify_outputs.py` PASS
+26/26, A_sel bağımsız yeniden hesapla aynı.
+
+**G1 (§9):** Si ön-eğitimi seçilen config (dropout 0.2, wd 0.05) 3-rotasyon ortalama
+valid R² = **0.464 < 0.60 → GEÇMEDİ.** Dört config: 0.450 / 0.449 / 0.463 / 0.464.
+
+**Ön-kayıt gereği:** final fazı KOŞULMAZ, test etiketlerine (201 nokta) DOKUNULMAZ,
+C1–C4 DEĞERLENDİRİLMEZ. Test kümesi el değmemiş kalır ve yeni bir ön-kayıtla
+kullanılabilir.
+
+### 16.1 Valid sonuçları (YALNIZ BETİMLEYİCİ — karar kuralı yok)
+
+3-rotasyon ortalama valid R² / eski malzemelerde maksimum düşüş:
+
+| Kol | Steel (adım 1) | Al (adım 2) | Ti (adım 3) | Kısıt (adım 1 / 2) |
+|---|---|---|---|---|
+| A0 sıfırdan | **0.709** | **0.399** | 0.699 | uygulanmaz |
+| A1 tam fine-tune | 0.700 / 0.076 | 0.089 / 0.054 | 0.695 / 0.397 | ✗ / ✗ |
+| A2 gövde donuk | 0.622 / 0.066 | 0.038 / 0.007 | 0.447 / 0.226 | ✗ / ✓ |
+| A3 adapter | 0.604 / 0.375 | 0.088 / 0.106 | 0.491 / 0.816 | ✗ / ✗ |
+| **A4 replay + L2-SP** | 0.693 / 0.024 | 0.326 / 0.038 | 0.696 / −0.016 | ✓ / ✓ |
+| A5 joint (tavan) | 0.671 / −0.019 | −0.127 (ıraksama bayrağı) | 0.674 / −0.034 | — |
+| A6 EWC | 0.699 / 0.037 | 0.077 / 0.057 | 0.686 / 0.218 | ✓ / ✗ |
+
+**A_sel = A4** (skor 0.510; iki adımda kısıtı sağlayan tek aday) — yalnız kayıt.
+
+Gözlemler (betimleyici, hipotez üretir, sınamaz):
+- Zayıf Si ön-eğitimiyle, sıfırdan eğitim (A0) Steel ve Al valid'de transfer
+  kollarından iyi ya da eşit.
+- Unutmayı kısıt içinde tutan tek yöntem replay + L2-SP (A4); tam fine-tune, adapter
+  ve EWC kısıtı aşıyor.
+- Al tüm kollarda zor (en iyi 0.40); joint eğitim Al'de ıraksama gösteriyor.
+
+### 16.2 Sonraki adım (yeni ön-kayıt gerektirir)
+
+G1'in neden geçmediği yalnız valid verisiyle teşhis edilecek: aynı grup bölmelerinde
+LightGBM'in Si valid R²'si. ~0.45 ise neden bölmenin katılığı (process_4/5'teki
+nokta-bazlı bölmeler sızıntıyla şişmiş olabilir) ve 0.60 eşiği bu bölme için
+gerçekçi değildi; belirgin şekilde yüksekse neden NN tasarımı. Eşik bu ön-kayıt içinde
+SONRADAN DÜŞÜRÜLMEZ; yeni tasarım yeni ön-kayıtla yapılır.

@@ -1,0 +1,16 @@
+# git_commit=bc18eef4e00eb6f8eef39449271a4b911dc7a0b5
+# git_dirty=False
+# git_dirty_files=
+# created_utc=2026-11-27T12:49:22Z
+# python=3.12.7
+# numpy=2.5.3
+# pandas=3.0.6
+# torch=2.14.1
+3c2d2087687722a2209fc5cfbb812c5c1733bc5190b5bdb0b083a3b7620c22a3  README.md
+966ca68bd040246260ed809055a78c867ee8ff8afea5faead6cc6e385c7d1c64  continual_grid.json
+11e3888a4792a7b53f07850eb737ac9d43a991be7a3fd17b19433db0babe0672  continual_train.py
+18f0783c8f0ab9488e731fb262be42c77de5b3a2366dbef14bfb20076f3b3d39  labels_dev.csv
+a496cbc8d2510e1d6676f79ad6cd2171b93b96d5aae73065696944b9b3b0c4b2  points.csv
+1968279e308f6552933f84a6e48313a66c3f0347522673c76f2fa77890eede84  replay_buffer.csv
+27f90434eb3a0e57c0dd2c4dfdff9f466e9c23597dba0a55f89bb3789706bdd8  smoke_reference.csv
+3435518a3fd7692c45e8a9a542c81679396ec50fdb101a82703e1c667aa7dbc2  test_continual_train.py

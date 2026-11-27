@@ -1,0 +1,27 @@
+key,value
+git_commit_at_run,de62f645a17d48002c91d3fbc29c7b71c58ed8d2
+lightgbm,4.7.0
+numpy,2.5.3
+pandas,3.0.6
+python,3.12.7
+train_materials,Silicon Wafer+Stainless Steel
+n_train,657
+n_titanium,63
+fixed_rounds,100
+fixed_params,"{'objective': 'regression', 'max_depth': -1, 'learning_rate': 0.05, 'num_leaves': 7, 'min_data_in_leaf': 2, 'lambda_l1': 1.0, 'lambda_l2': 1.0, 'feature_fraction': 0.9, 'bagging_fraction': 0.9, 'bagging_freq': 1, 'seed': 42, 'verbosity': -1}"
+spot_m,1.5e-05
+T0_K,293.0
+metrics_computed,"HAYIR — ön-kayıt §7, metrikler ayrı script'te"
+data_version,v2
+metadata_files,DatasetMetadata11062025.xlsx;26082025_metadata.xlsx;01072026_metadata.xlsx;13072026_metadata.xlsx;14072026_metadata.xlsx;16072026_metadata.xlsx;17072026_metadata.xlsx;06082025_metadata.xlsx;16112026_metadata.xlsx
+sha256:DatasetMetadata11062025.xlsx,2a78ad2357f34143eb6a983ad1c922c264e286a1d696bad71b2599a6a1bc9564
+sha256:26082025_metadata.xlsx,b12ee6cda92ac0d2f1c8f94e434a9a8d3196d6d84334438ffcfbafa101491d21
+sha256:01072026_metadata.xlsx,11800d69515e9ecef262933ad1f8f6082c5ed6eaf5bb07032c57fe7d76c79044
+sha256:13072026_metadata.xlsx,40e9162fa16ce62b464ea976ef44fc8c33587628bf95e82dff87c0733bea6a94
+sha256:14072026_metadata.xlsx,b73f21d4a5bd38d32051dd906e121edefcc41e67a8478241ddac7020f0abc1a1
+sha256:16072026_metadata.xlsx,30330d898f0927308d1afe21aac91a937e0ebe418081fa288c6c24e321798ed0
+sha256:17072026_metadata.xlsx,d9665180e358196f39d186acbffcabf9ebb7adc6b4d157f2940406b6787480f1
+sha256:06082025_metadata.xlsx,9790a7420a4d64a25fd75d4b79254164ad09934e938af67840f9229377a12ff3
+sha256:16112026_metadata.xlsx,71bd11d7e95c37d42021d16be9d159f1bade912a8b2ad6f0e0342696532c2941
+git_dirty,False
+git_dirty_files,

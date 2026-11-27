@@ -1,49 +1,46 @@
 sira,grup,power_W,scan_speed_mms,pass_count,zeta_um,log_zeta,durum,zeta_tavanini_asiyor,gerekce
-1,A,1.45,600.0,1,6.63,-11.924,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-2,A,1.45,600.0,5,6.63,-11.924,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-3,A,1.45,600.0,10,6.63,-11.924,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-4,A,1.45,650.0,1,6.12,-12.005,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-5,A,1.45,650.0,5,6.12,-12.005,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-6,A,1.45,650.0,10,6.12,-12.005,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-7,A,1.45,700.0,1,5.68,-12.079,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-8,A,1.45,700.0,5,5.68,-12.079,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-9,A,1.45,700.0,10,5.68,-12.079,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-10,A,1.45,750.0,1,5.3,-12.148,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-11,A,1.45,750.0,5,5.3,-12.148,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-12,A,1.45,750.0,10,5.3,-12.148,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-13,A,1.45,800.0,1,4.97,-12.212,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-14,A,1.45,800.0,5,4.97,-12.212,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-15,A,1.45,800.0,10,4.97,-12.212,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-16,A,1.45,850.0,1,4.68,-12.273,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-17,A,1.45,850.0,5,4.68,-12.273,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-18,A,1.45,850.0,10,4.68,-12.273,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-19,A,1.45,900.0,1,4.42,-12.33,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-20,A,1.45,900.0,5,4.42,-12.33,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-21,A,1.45,900.0,10,4.42,-12.33,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-22,A,1.45,950.0,1,4.18,-12.384,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-23,A,1.45,950.0,5,4.18,-12.384,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
-24,A,1.45,950.0,10,4.18,-12.384,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
-25,B,1.45,1.5,1,198.79,-8.523,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-26,B,1.45,1.5,5,198.79,-8.523,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-27,B,1.45,1.5,10,198.79,-8.523,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-28,B,1.45,2.5,1,153.98,-8.779,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-29,B,1.45,2.5,5,153.98,-8.779,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-30,B,1.45,2.5,10,153.98,-8.779,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-31,B,1.45,5.0,1,108.88,-9.125,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-32,B,1.45,5.0,5,108.88,-9.125,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-33,B,1.45,5.0,10,108.88,-9.125,yeni nokta,True,üst ζ boşluğu — çok yavaş tarama
-34,B,1.85,2.5,1,196.45,-8.535,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-35,B,1.85,2.5,5,196.45,-8.535,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-36,B,1.85,2.5,10,196.45,-8.535,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-37,B,1.85,5.0,1,138.91,-8.882,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-38,B,1.85,5.0,5,138.91,-8.882,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-39,B,1.85,5.0,10,138.91,-8.882,yeni nokta,True,üst ζ boşluğu — 1.85 W kolu
-40,C,1.85,50.0,1,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-41,C,1.85,50.0,5,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-42,C,1.85,50.0,10,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-43,C,1.85,200.0,1,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-44,C,1.85,200.0,5,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-45,C,1.85,200.0,10,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-46,C,1.85,500.0,1,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-47,C,1.85,500.0,5,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
-48,C,1.85,500.0,10,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+1,A,1.45,600,1,6.63,-11.924,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+2,A,1.45,600,5,6.63,-11.924,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+3,A,1.45,600,10,6.63,-11.924,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+4,A,1.45,650,1,6.12,-12.005,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+5,A,1.45,650,5,6.12,-12.005,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+6,A,1.45,650,10,6.12,-12.005,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+7,A,1.45,700,1,5.68,-12.079,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+8,A,1.45,700,5,5.68,-12.079,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+9,A,1.45,700,10,5.68,-12.079,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+10,A,1.45,750,1,5.3,-12.148,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+11,A,1.45,750,5,5.3,-12.148,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+12,A,1.45,750,10,5.3,-12.148,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+13,A,1.45,800,1,4.97,-12.212,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+14,A,1.45,800,5,4.97,-12.212,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+15,A,1.45,800,10,4.97,-12.212,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+16,A,1.45,850,1,4.68,-12.273,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+17,A,1.45,850,5,4.68,-12.273,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+18,A,1.45,850,10,4.68,-12.273,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+19,A,1.45,900,1,4.42,-12.33,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+20,A,1.45,900,5,4.42,-12.33,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+21,A,1.45,900,10,4.42,-12.33,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+22,A,1.45,950,1,4.18,-12.384,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+23,A,1.45,950,5,4.18,-12.384,yeni pass (hız var),False,anomali tekrarı (pass=10) + eksik pass 1/5
+24,A,1.45,950,10,4.18,-12.384,TEKRAR (mevcut değer şüpheli),False,anomali tekrarı (pass=10) + eksik pass 1/5
+25,B,1.85,10,1,98.23,-9.228,yeni nokta,True,üst ζ boşluğu — en yavaş hız (10 mm/s) + en yüksek güç
+26,B,1.85,10,5,98.23,-9.228,yeni nokta,True,üst ζ boşluğu — en yavaş hız (10 mm/s) + en yüksek güç
+27,B,1.85,10,10,98.23,-9.228,yeni nokta,True,üst ζ boşluğu — en yavaş hız (10 mm/s) + en yüksek güç
+28,C,1.85,50,1,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+29,C,1.85,50,5,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+30,C,1.85,50,10,43.93,-10.033,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+31,C,1.85,200,1,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+32,C,1.85,200,5,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+33,C,1.85,200,10,21.96,-10.726,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+34,C,1.85,500,1,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+35,C,1.85,500,5,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+36,C,1.85,500,10,10.14,-11.499,yeni nokta,False,güç ekseni — 1.45 W ile eşli P-doğrusallığı
+37,C,1.65,50,1,39.18,-10.147,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+38,C,1.65,50,5,39.18,-10.147,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+39,C,1.65,50,10,39.18,-10.147,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+40,C,1.65,200,1,19.59,-10.841,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+41,C,1.65,200,5,19.59,-10.841,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+42,C,1.65,200,10,19.59,-10.841,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+43,C,1.65,500,1,9.05,-11.613,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+44,C,1.65,500,5,9.05,-11.613,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)
+45,C,1.65,500,10,9.05,-11.613,yeni nokta,False,güç ekseni — ara güç (eğrilik testi)

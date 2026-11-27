@@ -4,7 +4,7 @@ Steel için ek ölçüm planı (process_6 eki)
 ================================================================================
     python3 scripts/plan_steel_additional_measurements.py
 
-Steel'in mevcut 44 noktasında dört boşluk ölçüldü. Her grubun gerekçesi:
+Steel'in mevcut 44 noktasında üç boşluk ölçüldü. Her grubun gerekçesi:
 
 GRUP A — pass=10 / hız>=600 ANOMALİSİ + aynı hızlarda eksik pass 1 ve 5.
   Steel o bölgede ort. 87.5 µm gösteriyor; aynı Steel'in pass=10 / hız<600
@@ -18,14 +18,24 @@ GRUP A — pass=10 / hız>=600 ANOMALİSİ + aynı hızlarda eksik pass 1 ve 5.
 GRUP B — Titanyum'un ÜST ζ boşluğu.
   Titanyum'un 6 noktası (hız 10 ve 50) eğitim ζ aralığının ÜSTÜNDE kalıyor;
   ağaç modeli orada sınır yaprağına kilitlenir. Eğitim tavanı Steel'den geliyor
-  (log ζ = -9.47); Titanyum -8.54'e çıkıyor. Steel'i çok yavaş taramak bu tavanı
-  yükseltir. Hem 1.45 W hem 1.85 W verildi: sistem hangi hıza inebiliyorsa o kol
-  yapılır (ikisi birden yapılırsa ζ'nın P-doğrusallığı da aynı ζ'da sınanır).
+  (log ζ = -9.47); Titanyum -8.54'e çıkıyor.
+  KISIT (23.11.2026, laboratuvar): galvo hızı yalnız 10–3000 mm/s. Steel 1.45 W /
+  10 mm/s zaten ölçülmüş (tavanın kendisi), bu yüzden tavanı yükseltmenin tek yolu
+  güç: 1.85 W / 10 mm/s -> log ζ = -9.23. Titanyum'un hız-50 noktaları (-9.35)
+  kapanır, hız-10 noktaları (-8.54) AÇIK KALIR — bu, sonuçla birlikte raporlanır.
+  (v1 planındaki 1.5/2.5/5 mm/s önerileri bu aralığın dışında olduğu için çıkarıldı.)
 
 GRUP C — güç ekseni.
   Steel ve Titanyum yalnız 1.45 W'ta ölçülmüş; Silicon 4 güçte. ζ'nın güçle
   doğrusallığı şu an YALNIZ Silicon'da sınanmış durumda. 1.45 W'ta zaten ölçülmüş
-  hızlarda 1.85 W tekrarı, eşli bir P-doğrusallığı testi verir.
+  hızlarda 1.85 W tekrarı, eşli bir P-doğrusallığı testi verir. Aynı hızlarda
+  1.65 W ara gücü eklendi (23.11.2026): iki güçle yalnız orantı sınanır, üç güçle
+  eğrilik de görülür. 1.6 W yerine 1.65 W: Silicon'da 1.65 W 10–2900 mm/s'de
+  167 nokta, 1.6 W yalnız 500+ mm/s'de 90 nokta — eşli karşılaştırma 1.65'te.
+  Kısıt: yalnız laboratuvarda zaten kullanılan güçler (1.45/1.6/1.65/1.85 W).
+  SINIRLAMA: 1.45 W referansı ESKİ seanstan, 1.65/1.85 W yeni seansta ölçülecek.
+  Seanslar arası sistematik kayma (odak, kalibrasyon, numune partisi) güç
+  etkisiyle karışır ve "eğrilik" gibi görünebilir.
 
 Çıktı: results/steel_additional_measurement_plan.csv
 """
@@ -44,14 +54,18 @@ import transfer_common as tc  # noqa: E402
 
 ST, SI, TI = "Stainless Steel", "Silicon Wafer", "Titanium"
 PASSES = [1, 5, 10]
+SPEED_MIN_MMS, SPEED_MAX_MMS = 10, 3000   # galvo sınırı (laboratuvar, 23.11.2026)
 
 GROUPS = [
     ("A", 1.45, [600, 650, 700, 750, 800, 850, 900, 950],
      "anomali tekrarı (pass=10) + eksik pass 1/5"),
-    ("B", 1.45, [1.5, 2.5, 5], "üst ζ boşluğu — çok yavaş tarama"),
-    ("B", 1.85, [2.5, 5], "üst ζ boşluğu — 1.85 W kolu"),
+    ("B", 1.85, [10], "üst ζ boşluğu — en yavaş hız (10 mm/s) + en yüksek güç"),
     ("C", 1.85, [50, 200, 500], "güç ekseni — 1.45 W ile eşli P-doğrusallığı"),
+    ("C", 1.65, [50, 200, 500], "güç ekseni — ara güç (eğrilik testi)"),
 ]
+for _g, _P, _speeds, _w in GROUPS:
+    if not all(SPEED_MIN_MMS <= v <= SPEED_MAX_MMS for v in _speeds):
+        raise ValueError(f"Grup {_g}: hız {SPEED_MIN_MMS}-{SPEED_MAX_MMS} mm/s dışında: {_speeds}")
 
 
 def main():
@@ -87,7 +101,7 @@ def main():
     print(f"{'='*96}\nEK ÖLÇÜM PLANI — {len(df)} nokta, {df.groupby(['power_W','scan_speed_mms']).ngroups} numune\n{'='*96}")
     for grp in ["A", "B", "C"]:
         s = df[df.grup == grp]
-        print(f"\nGRUP {grp} — {s.gerekce.iloc[0] if grp != 'B' else 'üst ζ boşluğu'}"
+        print(f"\nGRUP {grp} — {' / '.join(s.gerekce.unique())}"
               f"  ({len(s)} nokta, {s.groupby(['power_W','scan_speed_mms']).ngroups} numune)")
         t = (s.groupby(["power_W", "scan_speed_mms"])
              .agg(zeta_um=("zeta_um", "first"), log_zeta=("log_zeta", "first"),

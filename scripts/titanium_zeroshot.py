@@ -34,6 +34,7 @@ scan_speed_mms, pass_count, pred_um)  — ÖLÇÜM KOLONU YOK.
 """
 
 import argparse
+import hashlib
 import os
 import subprocess
 import sys
@@ -48,9 +49,8 @@ os.chdir(ROOT)                      # transfer_common göreli yol kullanıyor
 import material_properties as mp  # noqa: E402
 import transfer_common as tc  # noqa: E402
 
-OUT = os.path.join(ROOT, "results/titanium_zeroshot_predictions.csv")
-COV = os.path.join(ROOT, "results/titanium_zeroshot_coverage.csv")
-META = os.path.join(ROOT, "results/titanium_zeroshot_meta.csv")
+# v1 = dondurulmuş çıktılar (METADATA_FILES); v2 = düzeltilmiş Steel listesi
+# (METADATA_FILES_V2, bkz. transfer_common) — AYRI dosyalara yazılır.
 SI, ST, TI = "Silicon Wafer", "Stainless Steel", "Titanium"
 
 
@@ -73,8 +73,28 @@ def titanium_design(raw):
     return design
 
 
-def main():
-    raw = tc.load_raw_all()
+def paths(data_version):
+    tag = "" if data_version == "v1" else f"_{data_version}"
+    return tuple(os.path.join(ROOT, f"results/titanium_zeroshot{tag}_{k}.csv")
+                 for k in ("predictions", "coverage", "meta"))
+
+
+def git_dirty_files():
+    """Çalışma ağacındaki kirli dosyalar (git status --porcelain satırları).
+    Çıktılar YAZILMADAN önce çağrılmalı — yoksa script kendi çıktısını kirli sayar."""
+    try:
+        out = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+        return [l for l in out.splitlines() if l.strip()]
+    except Exception:                                               # noqa: BLE001
+        return None
+
+
+def main(data_version="v1"):
+    OUT, COV, META = paths(data_version)
+    dirty_at_start = git_dirty_files()   # çıktılar yazılmadan ÖNCE
+    files = tc.METADATA_FILES if data_version == "v1" else tc.METADATA_FILES_V2
+    raw = tc.load_raw_all(files)
     si, st = tc.build_df(raw, SI), tc.build_df(raw, ST)
     ti_design = titanium_design(raw)
     print(f"Eğitim: Silicon {len(si)} + Steel {len(st)} = {len(si)+len(st)} nokta")
@@ -163,6 +183,16 @@ def main():
             ("n_titanium", n), ("fixed_rounds", tc.FIXED_ROUNDS),
             ("fixed_params", str(tc.FIXED_PARAMS)), ("spot_m", mp.SPOT_M), ("T0_K", mp.T0_K),
             ("metrics_computed", "HAYIR — ön-kayıt §7, metrikler ayrı script'te")]
+    if data_version != "v1":        # v1 meta formatı değişmez
+        meta += [("data_version", data_version), ("metadata_files", ";".join(files))]
+        for f in files:
+            with open(os.path.join(ROOT, tc.METADATA_DIR, f), "rb") as fh:
+                meta.append((f"sha256:{f}", hashlib.sha256(fh.read()).hexdigest()))
+        if dirty_at_start is None:
+            meta.append(("git_dirty", "bilinmiyor"))
+        else:
+            meta.append(("git_dirty", bool(dirty_at_start)))
+            meta.append(("git_dirty_files", ";".join(dirty_at_start)))
     pd.DataFrame(meta, columns=["key", "value"]).to_csv(META, index=False)
 
     print("Üretilen tahminler (yalnız tahmin dağılımı — ölçümle KARŞILAŞTIRILMADI):")
@@ -186,9 +216,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Titanyum zero-shot DONDURMA koşusu")
     ap.add_argument("--force", action="store_true",
                     help="dondurulmuş çıktının üzerine yazmaya izin ver")
+    ap.add_argument("--data", choices=["v1", "v2"], default="v1",
+                    help="veri listesi: v1 (varsayılan, dondurulmuş) veya v2 (21072026 yerine 17072026)")
     a = ap.parse_args()
-    if os.path.exists(OUT) and not a.force:
-        sys.exit(f"DURDU: {OUT} zaten var (dondurulmuş kanıt dosyası).\n"
+    out = paths(a.data)[0]
+    if os.path.exists(out) and not a.force:
+        sys.exit(f"DURDU: {out} zaten var (dondurulmuş kanıt dosyası).\n"
                  "Metrikler hesaplandıktan sonra üzerine yazmak kanıt değerini yok eder.\n"
                  "Bilerek yeniden üretmek için --force ver.")
-    main()
+    main(a.data)

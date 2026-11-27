@@ -53,6 +53,18 @@ METADATA_FILES = [
 # load_raw_all()'ın Titanyum ÖNCESİ hâli — yalnızca regresyon testi için.
 METADATA_FILES_PRE_TITANIUM = [f for f in METADATA_FILES if f != "16112026_metadata.xlsx"]
 
+# 27.11.2026 — DÜZELTİLMİŞ veri listesi (v2). METADATA_FILES (v1) dondurulmuş
+# çıktıların kaynağı olduğu için DEĞİŞTİRİLMEDİ; v2 ayrı bir liste.
+# Gerekçe: Steel 1.45 W için `21072026_metadata.xlsx` (10–950 mm/s, yalnız pass 10)
+# tutarsız bir ölçüm dosyası. Aynı numuneler (aynı Sample date + Sample no) üzerinde
+# 16072026'dan ~3.4x, yeni gelen `17072026_metadata.xlsx`'ten ~4.4x yüksek derinlik
+# veriyor (pass 10, 600–950 mm/s ortalaması: 87.5 µm vs 19.8 µm). "Hız >= 600'de
+# derinlik artıyor" anomalisi bu dosyadan geliyor. v2: 21072026 çıkarıldı,
+# 17072026 (600–950 mm/s × pass 1/5/10, 24 satır) eklendi. Diğer dosyalar ve sıra aynı.
+METADATA_FILES_V2 = [
+    "17072026_metadata.xlsx" if f == "21072026_metadata.xlsx" else f for f in METADATA_FILES
+]
+
 # Ölçüm toleransı (ablation_final_model.py / ablation_steel_transfer.py ile aynı):
 # profilometre ölçümünde ~0.8 µm'lik bir hata payı var; |tahmin - ölçüm| <= tolerans
 # ise tahmin pratikte doğru sayılır.
@@ -119,16 +131,18 @@ def make_features(scan_speed_arr, pass_count_arr, power_arr):
     return np.column_stack([np.log(scan_speed_arr), pass_count_arr, power_arr])
 
 
-def load_raw_all():
-    """Tüm METADATA_FILES'i oku + birleştir + dedup et (ablation_*.py ile birebir
+def load_raw_all(files=None):
+    """Tüm METADATA_FILES'i (files=None) ya da verilen dosya listesini oku + birleştir + dedup et (ablation_*.py ile birebir
     aynı 'eski veri kazanır' dedup mantığı: aynı (material, power, scan_speed,
     pass_count, sample_date, sample_no) kombinasyonunda ilkini tut).
 
     Yan etkisiz DEĞİLDİR (disk okuması yapar) — bilerek çağrıya bağlı (lazy),
     modül import edildiğinde otomatik ÇALIŞMAZ.
     """
+    if files is None:
+        files = METADATA_FILES
     frames = []
-    for f in METADATA_FILES:
+    for f in files:
         d = pd.read_excel(f"{METADATA_DIR}/{f}")
         d = d[["Material", "Power(W)", "Scanning speed(mm/s)", "Pass", "Range(micron)",
                "Sample date", "Sample no"]].copy()

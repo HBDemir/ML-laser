@@ -34,6 +34,12 @@ TASARIM ÖLÇÜTÜ:
   (b) ve (c) birlikte sağlanan hızlar en değerlidir: üç/dört malzeme aynı ζ'da
   buluşur. Hızlar bu ölçüte göre önceliklendirilir, pass seviyeleri dengelenir.
 
+GÜÇ KOLLARI (10 ve 45 mm/s'de, 1.45 W ana kolla eşli):
+  1.85 W -> ζ'nın güçle ORANTISI; 1.65 W -> üç güçle EĞRİLİK testi (23.11.2026).
+  1.6 W değil 1.65 W: Silicon'da 1.65 W 10–2900 mm/s'de 167 nokta, 1.6 W yalnız
+  500+ mm/s'de 90 nokta. Yalnız laboratuvarda zaten kullanılan güçler seçildi.
+  Galvo hız sınırı 10–3000 mm/s (laboratuvar, 23.11.2026).
+
 Çıktı: results/aluminium_measurement_plan_v2.csv
 """
 
@@ -53,6 +59,7 @@ AL, SI, ST, TI = "Aluminium", "Silicon Wafer", "Stainless Steel", "Titanium"
 MATCH_TOL = 0.05          # |Δ log ζ| eşleşme toleransı
 PASSES = [1, 5, 10]       # Steel ve Titanyum ile ORTAK pass seviyeleri
 PASS_INSURANCE = 20       # ölçülebilirlik sigortası (A=%8, sığ kalma riski)
+SPEED_MIN_MMS, SPEED_MAX_MMS = 10, 3000   # galvo sınırı (laboratuvar, 23.11.2026)
 
 
 def main():
@@ -117,8 +124,16 @@ def main():
     for p in PASSES:                        # 1.85 W yan kol
         for v in aux_speeds:
             plan.append((1.85, v, p, "1.85 W kolu (ζ'nın P-doğrusallığı)"))
+    # 1.65 W ara güç (23.11.2026): 1.45/1.65/1.85 üçlüsü eğriliği de gösterir.
+    # 1.6 W değil 1.65 W: Silicon'da 1.65 W 10 mm/s'ye iniyor, 1.6 W yalnız 500+.
+    for p in PASSES:
+        for v in aux_speeds:
+            plan.append((1.65, v, p, "1.65 W ara güç (P-eğrilik testi)"))
 
     df = pd.DataFrame(plan, columns=["power_W", "scan_speed_mms", "pass_count", "gerekce"])
+    bad = df[(df.scan_speed_mms < SPEED_MIN_MMS) | (df.scan_speed_mms > SPEED_MAX_MMS)]
+    if len(bad):
+        raise ValueError(f"Hız {SPEED_MIN_MMS}-{SPEED_MAX_MMS} mm/s dışında: {sorted(set(bad.scan_speed_mms))}")
     df.insert(0, "sira", range(1, len(df) + 1))
     df["zeta_um"] = [round(float(mp.zeta(AL, v, P)) * 1e6, 2)
                      for P, v in zip(df.power_W, df.scan_speed_mms)]
@@ -132,9 +147,9 @@ def main():
 
     print("\nBÜTÇE KADEMELERİ:")
     for k, note in [(3, "yalnız erken iptal kontrolü"),
-                    (len(main_speeds) + 3, "ana kolun pass=1 taraması"),
+                    (len(main_speeds) + 3, "ana kolun pass=1 taraması (+ erken iptal)"),
                     (3 + len(main_speeds) * len(PASSES), "ANA KOL TAM (önerilen asgari)"),
-                    (len(df), "tam plan (sigorta + 1.85 W kolu dahil)")]:
+                    (len(df), "tam plan (sigorta + 1.85 W ve 1.65 W kolları dahil)")]:
         s = df.head(min(k, len(df)))
         print(f"  ilk {min(k,len(df)):>2} nokta — {note}")
         print(f"       hız {sorted(set(s.scan_speed_mms))}")

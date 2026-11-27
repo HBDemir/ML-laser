@@ -36,3 +36,9 @@ sira,power_W,scan_speed_mms,pass_count,gerekce,zeta_um,log_zeta
 35,1.85,45,5,1.85 W kolu (ζ'nın P-doğrusallığı),9.78,-11.536
 36,1.85,10,10,1.85 W kolu (ζ'nın P-doğrusallığı),20.74,-10.784
 37,1.85,45,10,1.85 W kolu (ζ'nın P-doğrusallığı),9.78,-11.536
+38,1.65,10,1,1.65 W ara güç (P-eğrilik testi),18.5,-10.898
+39,1.65,45,1,1.65 W ara güç (P-eğrilik testi),8.72,-11.65
+40,1.65,10,5,1.65 W ara güç (P-eğrilik testi),18.5,-10.898
+41,1.65,45,5,1.65 W ara güç (P-eğrilik testi),8.72,-11.65
+42,1.65,10,10,1.65 W ara güç (P-eğrilik testi),18.5,-10.898
+43,1.65,45,10,1.65 W ara güç (P-eğrilik testi),8.72,-11.65

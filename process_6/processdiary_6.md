@@ -247,6 +247,91 @@ kanıt budur.
 | 1 | Ön-kayıt (bu belge) | **tamamlandı** |
 | 2 | Ti optik/termal özellikleri + `material_properties.py` | **kullanıcı bekleniyor** |
 | 3 | Z0–Z7 tahminlerini üret ve METRİKSİZ commit et | bekliyor |
+| 3b | Steel veri düzeltmesi (v2) + duyarlılık tahminleri, METRİKSİZ commit (§9) | **tamamlandı** (commit bekliyor) |
 | 4 | Metrikler + T1–T4 değerlendirmesi + sonuç bölümü | bekliyor |
 | 5 | Keşifsel EDA, görseller, rapor bölümü | bekliyor |
 | 6 | (koşullu) Titanyum az-örnek taraması — ayrı ön-kayıt | bekliyor |
+
+## 9. Ek ön-kayıt (27.11.2026): Steel verisi düzeltmesi ve v2 duyarlılık analizi
+
+**NOT:** Bu bölüm §1–§8'i DEĞİŞTİRMEZ; yalnız §8 tablosuna bir satır eklendi.
+Titanyum'a dair hiçbir model çıktısı veya metrik bu bölüm yazılırken görülmedi.
+
+### 9.1 Ne bulundu
+
+Steel'in **pass=10 / hız ≥ 600 mm/s "anomalisi"** (§6'da anılan) tek bir dosyadan
+geliyor: `data/metadata/21072026_metadata.xlsx` (1.45 W, 10–950 mm/s, yalnız
+pass 10, step 5.6 µm, 20 satır). Aynı numuneler (Sample date 8092025, aynı Sample
+no) başka dosyalarda da ölçülmüş:
+
+- **10–550 mm/s (#1–12):** `16072026` ort. **29.8 µm** vs `21072026` ort.
+  **102.2 µm** (~**3.4x**; 12 hızın hepsinde yüksek, 1.1–6.6x).
+- **600–950 mm/s (#13–20):** yeni gelen `data/metadata/17072026_metadata.xlsx`
+  (1.45 W, pass 1/5/10, step 0.8 µm, 24 satır) pass 10 ort. **19.8 µm** vs
+  `21072026` **87.5 µm** (~**4.4x**).
+- **Step size tek başına açıklamıyor:** `17072026` ve 23.11 seansındaki tekil
+  5.6 µm satırları komşularıyla uyumlu. Sebep (ölçüm/okuma farkı) laboratuvara
+  soruldu, **açık**.
+- **v1 veri hattında** (`transfer_common.METADATA_FILES`) dedup keep-first
+  nedeniyle Steel 44 nokta = `16072026`'dan 36 + `21072026`'dan 8 (600–950,
+  pass 10). Dondurulmuş v1 tahminleri (commit c1ebfe9) bu veriyle eğitildi.
+
+### 9.2 Karar: v1 BİRİNCİL kalır
+
+T1–T4 karar kuralları (§5) **yalnız v1 tahminlerine**
+(`results/titanium_zeroshot_predictions.csv`) uygulanır; sonuç v1'e göre ilan
+edilir. Gerekçe: ön-kayıt v1 için yapıldı; düzeltme kararı ön-kayıttan ve
+dondurmadan **sonra** geldi.
+
+### 9.3 v2 = önceden ilan edilmiş DUYARLILIK ANALİZİ
+
+- **Veri:** `METADATA_FILES_V2` (`21072026` çıkarıldı, `17072026` eklendi). Steel
+  **60 nokta**: 1.45 W, 20 hız × pass 1/5/10 tam ızgara. Silicon 597 nokta ve Ti
+  tasarımı v1 ile birebir aynı.
+- **Tahminler:** `results/titanium_zeroshot_v2_{predictions,coverage,meta}.csv`;
+  üretim komutu `python3 scripts/titanium_zeroshot.py --data v2`.
+- **Yöntem:** aynı kollar Z0–Z7, aynı `FIXED_PARAMS` / `FIXED_ROUNDS`, **hiçbir
+  ayar yok**.
+- **Raporlama:** metrikler v2 için de aynı şekilde hesaplanır ve **sonuç ne olursa
+  olsun v1'in yanında raporlanır.** T1–T4 v2'ye yalnız **BETİMLEYİCİ** olarak
+  uygulanır; birincil sonucu değiştirmez.
+- **Yorum:** v1–v2 farkı "**Steel veri hatasının Ti zero-shot sonucuna etkisi**"
+  olarak okunur.
+
+### 9.4 Şeffaflık
+
+Düzeltme kararı yalnız **Steel'in kendi verisine** (aynı numunelerin iki dosyadaki
+ölçümü) dayanıyor; Titanyum'a dair hiçbir model çıktısı veya metrik görülmedi.
+**ANCAK** §2'de kayıtlı olduğu üzere Ti'nin derinlikleri ve Steel ile ortak 43
+noktada yan yana karşılaştırması ön-kayıt yazılırken görülmüştü ve §6
+"Titanyum aynı noktalarda çok daha sığ" diyor. Dolayısıyla `21072026`'yı çıkarmanın
+Steel'i o bölgede Titanyum'a benzeteceği **ÖNCEDEN BİLİNİYORDU.**
+
+**v2'nin birincil değil duyarlılık analizi olmasının asıl nedeni budur:** v2'de
+görülecek bir iyileşme, kısmen bu önbilgiyle seçilmiş bir veri kararına bağlı
+olabilir.
+
+Ayrıca 27.11.2026'daki doğrulama sırasında `scripts/verify_titanium_data.py`
+Ti'nin özet derinlik satırını (zaten §2'de kayıtlı olan aralık/ortalama) yeniden
+yazdırdı; nokta bazında bakılmadı.
+
+### 9.5 Sıra (§7'nin v2'ye uzantısı)
+
+1. Bu ek bölüm + v2 kodu + `data/metadata/17072026_metadata.xlsx` bir commit'te.
+2. Ardından **temiz ağaçta** `--data v2` ile üretilen tahmin dosyaları **hemen
+   sonraki commit'te, metriksiz.** Tahmin commit'inin meta'sındaki
+   `git_commit_at_run` 1. adımdaki commit'i, `git_dirty` `False` göstermeli.
+   Arada hiçbir metrik hesaplanmaz.
+3. **Ancak ondan sonra** v1 ve v2 metrikleri aynı değerlendirme script'inde birlikte
+   hesaplanır.
+
+Sıra `git log` ile doğrulanabilir.
+
+### 9.6 Kapsam dışı / ileriye dönük
+
+- 23.11 seansı (`24112026` Alüminyum, `25112026` Steel 1.65/1.85 W) bu ekte veri
+  hattına **EKLENMEDİ.**
+- c1ebfe9'da planlanan **3-malzemeli (Alüminyum'lu) tahminler** ayrı bir adımdır ve
+  Steel için v2 verisini kullanır.
+- `transfer_common.pass_labels_steel_fewshot`'taki **"10_hi" katmanı** v2 verisinde
+  fiziksel anlamını yitiriyor; v2 few-shot'ta kullanılırsa yeniden düşünülmeli.

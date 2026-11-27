@@ -1,0 +1,504 @@
+{
+  "A_sel": {
+    "arm": "A4",
+    "candidates": {
+      "A1": {
+        "constraint_ok": false,
+        "diverged": false,
+        "max_drop": 0.07630434737389802,
+        "score": 0.394512407786302
+      },
+      "A2": {
+        "constraint_ok": false,
+        "diverged": false,
+        "max_drop": 0.06621848441352257,
+        "score": 0.3300656722858159
+      },
+      "A3": {
+        "constraint_ok": false,
+        "diverged": false,
+        "max_drop": 0.37549832326930066,
+        "score": 0.3459898630071609
+      },
+      "A4": {
+        "constraint_ok": true,
+        "diverged": false,
+        "max_drop": 0.03807919124322867,
+        "score": 0.5096119984460576
+      }
+    },
+    "constraint_ok": true,
+    "score": 0.5096119984460576
+  },
+  "arms": {
+    "A0": {
+      "1": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": -0.07355083757944664
+        },
+        "max_old_drop": -0.07355083757944664,
+        "n_candidates": 4,
+        "n_constraint_ok": 4,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.7091481205294129
+      },
+      "2": {
+        "config": {
+          "epochs": 1000,
+          "lr": 0.001
+        },
+        "config_id": "lr0.001_epochs1000",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": 1.374868532245429,
+          "Steel": 0.48141525487119463
+        },
+        "max_old_drop": 1.374868532245429,
+        "n_candidates": 4,
+        "n_constraint_ok": 4,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.3987221474629936
+      },
+      "3": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Al": 1.0003650145403222,
+          "Si": -0.08802943722164253,
+          "Steel": 0.04633715495196111
+        },
+        "max_old_drop": 1.0003650145403222,
+        "n_candidates": 4,
+        "n_constraint_ok": 4,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6985242573468756
+      }
+    },
+    "A1": {
+      "1": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.07630434737389802
+        },
+        "max_old_drop": 0.07630434737389802,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6996940569431098
+      },
+      "2": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.053835053765026064,
+          "Steel": 0.05141959356033465
+        },
+        "max_old_drop": 0.053835053765026064,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.08933075862949409
+      },
+      "3": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Al": 0.05049760471971161,
+          "Si": 0.396604229817537,
+          "Steel": 0.059260805715312004
+        },
+        "max_old_drop": 0.396604229817537,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6953454645509402
+      }
+    },
+    "A2": {
+      "1": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.06621848441352257
+        },
+        "max_old_drop": 0.06621848441352257,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6218638745168255
+      },
+      "2": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": -0.030789640898174042,
+          "Steel": 0.007200173087654194
+        },
+        "max_old_drop": 0.007200173087654194,
+        "n_candidates": 4,
+        "n_constraint_ok": 1,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.03826747005480632
+      },
+      "3": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Al": -0.10557016174648876,
+          "Si": 0.08140324501529006,
+          "Steel": 0.2259241631935534
+        },
+        "max_old_drop": 0.2259241631935534,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.4469058508445267
+      }
+    },
+    "A3": {
+      "1": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.37549832326930066
+        },
+        "max_old_drop": 0.37549832326930066,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6035358839946817
+      },
+      "2": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.10593687560914955,
+          "Steel": -0.016798750879747026
+        },
+        "max_old_drop": 0.10593687560914955,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.0884438420196401
+      },
+      "3": {
+        "config": {
+          "epochs": 300,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Al": -0.19320736723965087,
+          "Si": 0.8156720529432278,
+          "Steel": 0.27379383823661657
+        },
+        "max_old_drop": 0.8156720529432278,
+        "n_candidates": 4,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.4909776766292609
+      }
+    },
+    "A4": {
+      "1": {
+        "config": {
+          "alpha": 0.001,
+          "epochs": 300,
+          "lam_rep": 0.5,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300_lam_rep0.5_alpha0.001",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": 0.02409902625973359
+        },
+        "max_old_drop": 0.02409902625973359,
+        "n_candidates": 16,
+        "n_constraint_ok": 9,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6933707846983292
+      },
+      "2": {
+        "config": {
+          "alpha": 0.001,
+          "epochs": 1000,
+          "lam_rep": 0.5,
+          "lr": 0.001
+        },
+        "config_id": "lr0.001_epochs1000_lam_rep0.5_alpha0.001",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": -0.0011540648458522318,
+          "Steel": 0.03807919124322867
+        },
+        "max_old_drop": 0.03807919124322867,
+        "n_candidates": 16,
+        "n_constraint_ok": 14,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.325853212193786
+      },
+      "3": {
+        "config": {
+          "alpha": 0.001,
+          "epochs": 300,
+          "lam_rep": 0.5,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300_lam_rep0.5_alpha0.001",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Al": -0.02685081812930412,
+          "Si": -0.01614377921979515,
+          "Steel": -0.01936883706603787
+        },
+        "max_old_drop": -0.01614377921979515,
+        "n_candidates": 16,
+        "n_constraint_ok": 14,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6956737127660594
+      }
+    },
+    "A5": {
+      "1": {
+        "config": {
+          "epochs": 1500,
+          "lr": 0.001
+        },
+        "config_id": "lr0.001_epochs1500",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": -0.019111986149851212
+        },
+        "max_old_drop": -0.019111986149851212,
+        "n_candidates": 1,
+        "n_constraint_ok": 1,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6705480334843456
+      },
+      "2": {
+        "config": {
+          "epochs": 1500,
+          "lr": 0.001
+        },
+        "config_id": "lr0.001_epochs1500",
+        "constraint_ok": true,
+        "diverged": true,
+        "drops": {
+          "Si": -0.02639345607412613,
+          "Steel": 0.0031346172979141995
+        },
+        "max_old_drop": 0.0031346172979141995,
+        "n_candidates": 1,
+        "n_constraint_ok": 0,
+        "n_diverged": 1,
+        "valid_r2_mean": -0.12688787811154034
+      },
+      "3": {
+        "config": {
+          "epochs": 1500,
+          "lr": 0.001
+        },
+        "config_id": "lr0.001_epochs1500",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Al": -0.19141468634331044,
+          "Si": -0.03382420764221461,
+          "Steel": -0.04535085195757271
+        },
+        "max_old_drop": -0.03382420764221461,
+        "n_candidates": 1,
+        "n_constraint_ok": 1,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6744366208455314
+      }
+    },
+    "A6": {
+      "1": {
+        "config": {
+          "epochs": 300,
+          "ewc": 0.01,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300_ewc0.01",
+        "constraint_ok": true,
+        "diverged": false,
+        "drops": {
+          "Si": 0.03731516734351559
+        },
+        "max_old_drop": 0.03731516734351559,
+        "n_candidates": 8,
+        "n_constraint_ok": 4,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6987177089426413
+      },
+      "2": {
+        "config": {
+          "epochs": 300,
+          "ewc": 0.001,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs300_ewc0.001",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Si": 0.020813626182120626,
+          "Steel": 0.056709149668605296
+        },
+        "max_old_drop": 0.056709149668605296,
+        "n_candidates": 8,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.07738056299452593
+      },
+      "3": {
+        "config": {
+          "epochs": 1000,
+          "ewc": 0.01,
+          "lr": 0.0003
+        },
+        "config_id": "lr0.0003_epochs1000_ewc0.01",
+        "constraint_ok": false,
+        "diverged": false,
+        "drops": {
+          "Al": 0.09884351457568674,
+          "Si": 0.21824464684845774,
+          "Steel": 0.0379268874215648
+        },
+        "max_old_drop": 0.21824464684845774,
+        "n_candidates": 8,
+        "n_constraint_ok": 0,
+        "n_diverged": 0,
+        "valid_r2_mean": 0.6863562960480607
+      }
+    }
+  },
+  "base": {
+    "dropout": 0.2,
+    "epochs": 1500,
+    "lr": 0.001,
+    "wd": 0.05
+  },
+  "epochs_override": null,
+  "grid": {
+    "finetune": {
+      "alpha": [
+        0.001,
+        0.01
+      ],
+      "epochs": [
+        300,
+        1000
+      ],
+      "ewc": [
+        0.001,
+        0.01
+      ],
+      "lam_rep": [
+        0.5,
+        2.0
+      ],
+      "lr": [
+        0.0003,
+        0.001
+      ]
+    },
+    "pretrain": {
+      "depth": 2,
+      "dropout": [
+        0.1,
+        0.2
+      ],
+      "epochs": 1500,
+      "hidden": 64,
+      "lr": 0.001,
+      "wd": [
+        0.01,
+        0.05
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "continual_dev_labels.csv": "18f0783c8f0ab9488e731fb262be42c77de5b3a2366dbef14bfb20076f3b3d39",
+    "continual_replay_buffer.csv": "1968279e308f6552933f84a6e48313a66c3f0347522673c76f2fa77890eede84",
+    "continual_splits.csv": "a496cbc8d2510e1d6676f79ad6cd2171b93b96d5aae73065696944b9b3b0c4b2"
+  },
+  "mode": "main",
+  "n_seeds": 10,
+  "pretrain": {
+    "config": {
+      "dropout": 0.2,
+      "epochs": 1500,
+      "lr": 0.001,
+      "wd": 0.05
+    },
+    "config_id": "dropout0.2_wd0.05_lr0.001_epochs1500",
+    "diverged": false,
+    "valid_r2_mean": 0.4641732120905842
+  },
+  "rots": [
+    0,
+    1,
+    2
+  ]
+}

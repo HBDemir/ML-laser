@@ -1,0 +1,12 @@
+set,rol,kural,degerler,sonuc
+2mat-v1,birincil,T1,Z4 r2=0.3522 (> 0),GEÇTİ
+2mat-v1,birincil,T2,Z4 r2=0.3522; en iyi malzeme-kör Z1 r2=0.2371; fark=+0.1150 (>= 0.05),GEÇTİ
+2mat-v1,birincil,T3,Z4 adj_r2=0.4165 (> 0); negatif oran=0.0000 (<= 0.05),GEÇTİ
+2mat-v1,birincil,T4,T1=True T2=True T3=True,fiziksel-özellik tabanlı mimari DOĞRULANDI (üretim modeli LightGBM kalır) (§10: Alüminyum ile doğrulama turu artık uygulanamaz)
+2mat-v2,betimleyici,T1,Z4 r2=0.3203 (> 0),GEÇTİ
+2mat-v2,betimleyici,T2,Z4 r2=0.3203; en iyi malzeme-kör Z3 r2=0.3721; fark=-0.0518 (>= 0.05),GEÇMEDİ
+2mat-v2,betimleyici,T3,Z4 adj_r2=0.3865 (> 0); negatif oran=0.0000 (<= 0.05),DEĞERLENDİRİLMEDİ (T1 ve T2 birlikte geçmedi)
+2mat-v2,betimleyici,T4,T1=True T2=False T3=None,özellikler gerekli değil: malzeme-kör havuzlama kadar iyi ama daha iyi değil
+3mat-v1 - 2mat-v1,birincil,K1,"Z4 r2: 3mat-v1=0.3417, 2mat-v1=0.3522; Δ=-0.0104 (eşik ±0.05)",anlamlı fark yok
+3mat-v2 - 2mat-v2,betimleyici,K1,"Z4 r2: 3mat-v2=0.3251, 2mat-v2=0.3203; Δ=+0.0049 (eşik ±0.05)",anlamlı fark yok
+3mat-v1,betimleyici,K2,Z4 r2=0.3417; en iyi malzeme-kör Z3c r2=0.6041; fark=-0.2624 (>= 0.05),GEÇMEDİ

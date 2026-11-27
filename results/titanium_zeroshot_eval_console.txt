@@ -1,0 +1,118 @@
+Bütünlük kapısı — predictions dosyalarının son (metriksiz) commit'i:
+  2mat-v1 c1ebfe9a5fb0  script ilk commit'inden ÖNCE: EVET
+  2mat-v2 c52d6e144ad5  script ilk commit'inden ÖNCE: EVET
+  3mat-v1 bb06ca9de262  script ilk commit'inden ÖNCE: EVET
+  3mat-v2 bb06ca9de262  script ilk commit'inden ÖNCE: EVET
+  script ilk commit : 1671f65636e2
+  script son commit : 1671f65636e2
+  HEAD              : 1671f65636e2
+Malzeme-kör kol eşitliği (pred_um):
+  3mat-v1 vs 2mat-v1 Z0b: max|Δ|=0  EŞİT
+  3mat-v1 vs 2mat-v1 Z2: max|Δ|=0  EŞİT
+  3mat-v1 vs 2mat-v1 Z3: max|Δ|=0  EŞİT
+  3mat-v2 vs 2mat-v2 Z0b: max|Δ|=0  EŞİT
+  3mat-v2 vs 2mat-v2 Z2: max|Δ|=0  EŞİT
+  3mat-v2 vs 2mat-v2 Z3: max|Δ|=0  EŞİT
+Bütünlük kapısı: GEÇTİ
+
+Alt küme: Al log ζ aralığı [-13.533, -10.784]  Ti içeride/dışarıda = 36/27 (üstte 27, altta 0)
+Eşleşme: 63/63 nokta (güç, hız, pass) üzerinden birebir; point_index sırası uyuşuyor.
+
+
+METRİKLER (pooled, 63 Ti noktası)
+
+[2mat-v1] rol=birincil
+arm       r2    rmse     mae  median_ae   adj_r2  adj_rmse  tol_accuracy  neg_frac
+Z0a  -0.3124 15.6499 12.4066     9.3869  -0.2094   15.0232        0.0317       0.0
+Z0b  -0.5593 17.0589 14.8201    14.4614  -0.4356   16.3685        0.0159       0.0
+ Z1   0.2371 11.9320  8.4647     4.6418   0.3063   11.3782        0.0635       0.0
+ Z2  -0.0568 14.0434 10.0114     6.2039   0.0257   13.4842        0.1111       0.0
+ Z3  -9.9497 45.2050 33.8679    17.7241  -9.6627   44.6087        0.0159       0.0
+ Z4   0.3522 10.9957  7.8903     4.8756   0.4165   10.4351        0.1270       0.0
+ Z5 -12.7669 50.6879 40.9014    49.8654 -12.4196   50.0444        0.0476       0.0
+ Z6  -1.8036 22.8741 17.8030    17.0080  -1.6544   22.2569        0.0476       0.0
+ Z7  -0.0105 13.7329 10.1068     5.5878   0.0727   13.1550        0.0794       0.0
+
+[2mat-v2] rol=betimleyici
+arm      r2    rmse     mae  median_ae  adj_r2  adj_rmse  tol_accuracy  neg_frac
+Z0a -0.3999 16.1634 12.6969     9.3169 -0.2944   15.5426        0.0476       0.0
+Z0b -0.1642 14.7399 11.9503     9.6867 -0.0651   14.0990        0.0317       0.0
+ Z1  0.2298 11.9892  8.6924     4.6498  0.3009   11.4221        0.0476       0.0
+ Z2 -0.0568 14.0434 10.0114     6.2039  0.0257   13.4842        0.1111       0.0
+ Z3  0.3721 10.8254  8.6385     8.2471  0.4428   10.1978        0.0476       0.0
+ Z4  0.3203 11.2631  8.1074     6.1116  0.3865   10.6999        0.1429       0.0
+ Z5  0.6136  8.4921  6.5955     6.1326  0.6669    7.8847        0.1587       0.0
+ Z6  0.4193 10.4105  7.8764     4.6892  0.4834    9.8192        0.0159       0.0
+ Z7 -0.0387 13.9226 10.2636     6.0905  0.0460   13.3432        0.0794       0.0
+
+[3mat-v1] rol=birincil
+arm       r2    rmse     mae  median_ae   adj_r2  adj_rmse  tol_accuracy  neg_frac
+Z0a  -0.2665 15.3740 12.2678     9.0303  -0.1647   14.7434        0.0317       0.0
+Z0b  -0.5593 17.0589 14.8201    14.4614  -0.4356   16.3685        0.0159       0.0
+ Z1   0.2558 11.7849  8.4610     4.6399   0.3251   11.2233        0.0952       0.0
+ Z2  -0.0568 14.0434 10.0114     6.2039   0.0257   13.4842        0.1111       0.0
+ Z3  -9.9497 45.2050 33.8679    17.7241  -9.6627   44.6087        0.0159       0.0
+Z3c   0.6041  8.5957  6.5419     5.9756   0.6569    8.0017        0.1111       0.0
+ Z4   0.3417 11.0838  7.8646     4.6513   0.4058   10.5308        0.0794       0.0
+ Z5 -12.2692 49.7632 40.1899    48.7435 -11.9280   49.1193        0.0000       0.0
+ Z6  -1.6723 22.3321 16.8234    12.7697  -1.5315   21.7356        0.0476       0.0
+ Z7   0.0321 13.4398  9.8509     5.2166   0.1132   12.8649        0.0476       0.0
+
+[3mat-v2] rol=betimleyici
+arm      r2    rmse     mae  median_ae  adj_r2  adj_rmse  tol_accuracy  neg_frac
+Z0a -0.3412 15.8210 12.4981     9.0421 -0.2374   15.1965        0.0476       0.0
+Z0b -0.1642 14.7399 11.9503     9.6867 -0.0651   14.0990        0.0317       0.0
+ Z1  0.2510 11.8229  8.7305     4.9029  0.3225   11.2448        0.0635       0.0
+ Z2 -0.0568 14.0434 10.0114     6.2039  0.0257   13.4842        0.1111       0.0
+ Z3  0.3721 10.8254  8.6385     8.2471  0.4428   10.1978        0.0476       0.0
+Z3c  0.6041  8.5957  6.5419     5.9756  0.6569    8.0017        0.1111       0.0
+ Z4  0.3251 11.2228  7.9367     4.6881  0.3899   10.6709        0.1111       0.0
+ Z5  0.6394  8.2035  6.3000     6.1758  0.6901    7.6051        0.1270       0.0
+ Z6  0.4557 10.0788  7.6633     5.3032  0.5181    9.4839        0.0794       0.0
+ Z7  0.0132 13.5709 10.0087     6.4531  0.0955   12.9921        0.0476       0.0
+
+KARAR KURALLARI
+  [2mat-v1           |birincil   ] T1  Z4 r2=0.3522 (> 0)  =>  GEÇTİ
+  [2mat-v1           |birincil   ] T2  Z4 r2=0.3522; en iyi malzeme-kör Z1 r2=0.2371; fark=+0.1150 (>= 0.05)  =>  GEÇTİ
+  [2mat-v1           |birincil   ] T3  Z4 adj_r2=0.4165 (> 0); negatif oran=0.0000 (<= 0.05)  =>  GEÇTİ
+  [2mat-v1           |birincil   ] T4  T1=True T2=True T3=True  =>  fiziksel-özellik tabanlı mimari DOĞRULANDI (üretim modeli LightGBM kalır) (§10: Alüminyum ile doğrulama turu artık uygulanamaz)
+  [2mat-v2           |betimleyici] T1  Z4 r2=0.3203 (> 0)  =>  GEÇTİ
+  [2mat-v2           |betimleyici] T2  Z4 r2=0.3203; en iyi malzeme-kör Z3 r2=0.3721; fark=-0.0518 (>= 0.05)  =>  GEÇMEDİ
+  [2mat-v2           |betimleyici] T3  Z4 adj_r2=0.3865 (> 0); negatif oran=0.0000 (<= 0.05)  =>  DEĞERLENDİRİLMEDİ (T1 ve T2 birlikte geçmedi)
+  [2mat-v2           |betimleyici] T4  T1=True T2=False T3=None  =>  özellikler gerekli değil: malzeme-kör havuzlama kadar iyi ama daha iyi değil
+  [3mat-v1 - 2mat-v1 |birincil   ] K1  Z4 r2: 3mat-v1=0.3417, 2mat-v1=0.3522; Δ=-0.0104 (eşik ±0.05)  =>  anlamlı fark yok
+  [3mat-v2 - 2mat-v2 |betimleyici] K1  Z4 r2: 3mat-v2=0.3251, 2mat-v2=0.3203; Δ=+0.0049 (eşik ±0.05)  =>  anlamlı fark yok
+  [3mat-v1           |betimleyici] K2  Z4 r2=0.3417; en iyi malzeme-kör Z3c r2=0.6041; fark=-0.2624 (>= 0.05)  =>  GEÇMEDİ
+
+ALT KÜME (Z4 r2, alt kümenin kendi ortalamasıyla)
+alt_kume  n  al_logzeta_min  al_logzeta_max  z4_r2_2mat_v1  z4_r2_3mat_v1   delta
+ içeride 36        -13.5325        -10.7836         0.4252         0.4425  0.0173
+dışarıda 27        -13.5325        -10.7836         0.1628         0.1266 -0.0362
+
+EKSTRAPOLASYON KAYDI
+                 egitim_kumesi buyukluk  egitim_min  egitim_max  titanyum                    durum
+          2mat (Silicon+Steel)        A        0.32        0.69      0.45            interpolasyon
+          2mat (Silicon+Steel)        k          16         149       6.7 EKSTRAPOLASYON (altında)
+          2mat (Silicon+Steel)       Cp         500         710       526            interpolasyon
+          2mat (Silicon+Steel)      rho        2330        8000      4430            interpolasyon
+          2mat (Silicon+Steel)     Tm_C        1385        1414      1660 EKSTRAPOLASYON (üstünde)
+          2mat (Silicon+Steel)       Lf     2.9e+05     1.8e+06  2.86e+05 EKSTRAPOLASYON (altında)
+          2mat (Silicon+Steel)    alpha       4e-06    9.01e-05  2.88e-06 EKSTRAPOLASYON (altında)
+          2mat (Silicon+Steel)      H_v     6.5e+09   7.781e+09 5.089e+09 EKSTRAPOLASYON (altında)
+          2mat (Silicon+Steel)    A/H_v   4.113e-11   1.061e-10 8.843e-11            interpolasyon
+3mat (Silicon+Steel+Aluminium)        A        0.08        0.69      0.45            interpolasyon
+3mat (Silicon+Steel+Aluminium)        k          16         149       6.7 EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium)       Cp         500         900       526            interpolasyon
+3mat (Silicon+Steel+Aluminium)      rho        2330        8000      4430            interpolasyon
+3mat (Silicon+Steel+Aluminium)     Tm_C         620        1414      1660 EKSTRAPOLASYON (üstünde)
+3mat (Silicon+Steel+Aluminium)       Lf     2.9e+05     1.8e+06  2.86e+05 EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium)    alpha       4e-06    9.01e-05  2.88e-06 EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium)      H_v   2.501e+09   7.781e+09 5.089e+09            interpolasyon
+3mat (Silicon+Steel+Aluminium)    A/H_v   3.199e-11   1.061e-10 8.843e-11            interpolasyon
+
+Yazıldı:
+  results/titanium_zeroshot_eval_metrics.csv
+  results/titanium_zeroshot_eval_decisions.csv
+  results/titanium_zeroshot_eval_subsets.csv
+  results/titanium_zeroshot_eval_extrapolation.csv
+  results/titanium_zeroshot_eval_meta.csv

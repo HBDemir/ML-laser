@@ -1,0 +1,19 @@
+egitim_kumesi,buyukluk,egitim_min,egitim_max,titanyum,durum
+2mat (Silicon+Steel),A,0.32,0.69,0.45,interpolasyon
+2mat (Silicon+Steel),k,16.0,149.0,6.7,EKSTRAPOLASYON (altında)
+2mat (Silicon+Steel),Cp,500.0,710.0,526.0,interpolasyon
+2mat (Silicon+Steel),rho,2330.0,8000.0,4430.0,interpolasyon
+2mat (Silicon+Steel),Tm_C,1385.0,1414.0,1660.0,EKSTRAPOLASYON (üstünde)
+2mat (Silicon+Steel),Lf,290000.0,1800000.0,286000.0,EKSTRAPOLASYON (altında)
+2mat (Silicon+Steel),alpha,4e-06,9.01e-05,2.88e-06,EKSTRAPOLASYON (altında)
+2mat (Silicon+Steel),H_v,6500342345.0,7780600000.0,5088824727.0,EKSTRAPOLASYON (altında)
+2mat (Silicon+Steel),A/H_v,4.112793357838727e-11,1.0614825548853457e-10,8.84290625323398e-11,interpolasyon
+3mat (Silicon+Steel+Aluminium),A,0.08,0.69,0.45,interpolasyon
+3mat (Silicon+Steel+Aluminium),k,16.0,149.0,6.7,EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium),Cp,500.0,900.0,526.0,interpolasyon
+3mat (Silicon+Steel+Aluminium),rho,2330.0,8000.0,4430.0,interpolasyon
+3mat (Silicon+Steel+Aluminium),Tm_C,620.0,1414.0,1660.0,EKSTRAPOLASYON (üstünde)
+3mat (Silicon+Steel+Aluminium),Lf,290000.0,1800000.0,286000.0,EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium),alpha,4e-06,9.01e-05,2.88e-06,EKSTRAPOLASYON (altında)
+3mat (Silicon+Steel+Aluminium),H_v,2500759100.0,7780600000.0,5088824727.0,interpolasyon
+3mat (Silicon+Steel+Aluminium),A/H_v,3.199028646941643e-11,1.0614825548853457e-10,8.84290625323398e-11,interpolasyon

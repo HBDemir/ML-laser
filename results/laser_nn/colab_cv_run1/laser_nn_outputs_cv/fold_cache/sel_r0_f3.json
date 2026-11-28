@@ -1,0 +1,296 @@
+{
+  "repeat": 0,
+  "fold": 3,
+  "base_config": {
+    "lr": 0.001,
+    "wd": 0.0001,
+    "drop": 0.2
+  },
+  "base_valid_r2_mean": 0.3662826039082261,
+  "base_grid": [
+    {
+      "lr": 0.001,
+      "wd": 0.0001,
+      "drop": 0.1,
+      "valid_r2_SI": 0.4605356052348778,
+      "valid_r2_AL": -0.20076639302699206,
+      "valid_r2_ST": 0.7934568397294708,
+      "valid_r2_mean": 0.35107535064578554
+    },
+    {
+      "lr": 0.001,
+      "wd": 0.0001,
+      "drop": 0.2,
+      "valid_r2_SI": 0.4594349868488993,
+      "valid_r2_AL": -0.11782882689351593,
+      "valid_r2_ST": 0.757241651769295,
+      "valid_r2_mean": 0.3662826039082261
+    },
+    {
+      "lr": 0.001,
+      "wd": 0.01,
+      "drop": 0.1,
+      "valid_r2_SI": 0.46094353888323336,
+      "valid_r2_AL": -0.2101539631039233,
+      "valid_r2_ST": 0.7929571162083561,
+      "valid_r2_mean": 0.3479155639958887
+    },
+    {
+      "lr": 0.001,
+      "wd": 0.01,
+      "drop": 0.2,
+      "valid_r2_SI": 0.45935559905801215,
+      "valid_r2_AL": -0.12063963015376578,
+      "valid_r2_ST": 0.758470794313104,
+      "valid_r2_mean": 0.36572892107245014
+    },
+    {
+      "lr": 0.003,
+      "wd": 0.0001,
+      "drop": 0.1,
+      "valid_r2_SI": 0.46250603671674795,
+      "valid_r2_AL": -0.3783900884793783,
+      "valid_r2_ST": 0.8181593969890292,
+      "valid_r2_mean": 0.3007584484087996
+    },
+    {
+      "lr": 0.003,
+      "wd": 0.0001,
+      "drop": 0.2,
+      "valid_r2_SI": 0.4619645079593654,
+      "valid_r2_AL": -0.34728856290776977,
+      "valid_r2_ST": 0.8346515693804446,
+      "valid_r2_mean": 0.3164425048106801
+    },
+    {
+      "lr": 0.003,
+      "wd": 0.01,
+      "drop": 0.1,
+      "valid_r2_SI": 0.46560080213418165,
+      "valid_r2_AL": -0.41597230152669185,
+      "valid_r2_ST": 0.8169996077263252,
+      "valid_r2_mean": 0.28887603611127166
+    },
+    {
+      "lr": 0.003,
+      "wd": 0.01,
+      "drop": 0.2,
+      "valid_r2_SI": 0.4625838489304833,
+      "valid_r2_AL": -0.3447288432051705,
+      "valid_r2_ST": 0.8345135361595521,
+      "valid_r2_mean": 0.31745618062828834
+    }
+  ],
+  "ti_hyperparameters": {
+    "naive": {
+      "lr": 0.001,
+      "epochs": 200
+    },
+    "film": {
+      "lr": 0.001,
+      "epochs": 500
+    },
+    "adaptive": {
+      "lr": 0.001,
+      "epochs": 500,
+      "lam": 2.0,
+      "alpha": 0.001
+    },
+    "scratch": {
+      "note": "taban config + EP_BASE epoch"
+    }
+  },
+  "ti_search": [
+    {
+      "method": "naive",
+      "lr": 0.0003,
+      "epochs": 200,
+      "ti_inner_valid_r2": 0.8132397638415119
+    },
+    {
+      "method": "naive",
+      "lr": 0.0003,
+      "epochs": 500,
+      "ti_inner_valid_r2": 0.8565549763564113
+    },
+    {
+      "method": "naive",
+      "lr": 0.001,
+      "epochs": 200,
+      "ti_inner_valid_r2": 0.8665614101365999
+    },
+    {
+      "method": "naive",
+      "lr": 0.001,
+      "epochs": 500,
+      "ti_inner_valid_r2": 0.859977195568267
+    },
+    {
+      "method": "film",
+      "lr": 0.0003,
+      "epochs": 200,
+      "ti_inner_valid_r2": 0.809350865324995
+    },
+    {
+      "method": "film",
+      "lr": 0.0003,
+      "epochs": 500,
+      "ti_inner_valid_r2": 0.7895693441174932
+    },
+    {
+      "method": "film",
+      "lr": 0.001,
+      "epochs": 200,
+      "ti_inner_valid_r2": 0.7863744147978212
+    },
+    {
+      "method": "film",
+      "lr": 0.001,
+      "epochs": 500,
+      "ti_inner_valid_r2": 0.8153169762258421
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 200,
+      "lam": 0.5,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8150624884743966
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 200,
+      "lam": 0.5,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8141349962160968
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 200,
+      "lam": 2.0,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8137270261904151
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 200,
+      "lam": 2.0,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8128999168288665
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 500,
+      "lam": 0.5,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8484765070061078
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 500,
+      "lam": 0.5,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8444334821152534
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 500,
+      "lam": 2.0,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8354054033793208
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.0003,
+      "epochs": 500,
+      "lam": 2.0,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8328868028936645
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 200,
+      "lam": 0.5,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8564310019597235
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 200,
+      "lam": 0.5,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8520564379030917
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 200,
+      "lam": 2.0,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8408059426927104
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 200,
+      "lam": 2.0,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8376572029292846
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 500,
+      "lam": 0.5,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8628319295328599
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 500,
+      "lam": 0.5,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8640204206210615
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 500,
+      "lam": 2.0,
+      "alpha": 0.001,
+      "ti_inner_valid_r2": 0.8645726424819447
+    },
+    {
+      "method": "adaptive",
+      "lr": 0.001,
+      "epochs": 500,
+      "lam": 2.0,
+      "alpha": 0.01,
+      "ti_inner_valid_r2": 0.8600484743735729
+    }
+  ],
+  "ti_dev_groups": 18,
+  "ti_inner_valid_groups": 4,
+  "n_dev_points": {
+    "Silicon Wafer": 487,
+    "Aluminium": 52,
+    "Stainless Steel": 48,
+    "Titanium": 52
+  },
+  "n_test_points": {
+    "Silicon Wafer": 110,
+    "Aluminium": 12,
+    "Stainless Steel": 12,
+    "Titanium": 11
+  },
+  "elapsed_seconds": 811.1
+}

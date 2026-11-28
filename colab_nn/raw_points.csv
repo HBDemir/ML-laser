@@ -1,0 +1,841 @@
+material,power_W,scan_speed_mms,pass_count,depth_um,sample_date,sample_no,source_file
+Silicon Wafer,1.85,1500,1,9.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1500,5,10.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1500,10,21.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1500,15,23.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1500,20,28.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1500,25,36.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,1,6.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,5,20.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,10,30.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,15,30.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,20,34.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,1000,25,35.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,1,10.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,5,26.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,10,34.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,15,40.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,20,51.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,500,25,30.0,21052025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,1,6.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,5,11.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,10,20.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,15,23.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,20,27.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,3000,25,32.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,1,8.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,5,12.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,10,23.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,15,25.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,20,30.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2500,25,36.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,1,6.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,5,16.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,10,23.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,15,25.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,20,28.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.85,2000,25,31.0,21052025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,1,6.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,5,6.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,10,7.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,15,6.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,20,8.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1500,25,11.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,1,7.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,5,15.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,10,12.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,15,16.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,20,21.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1000,25,23.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,1,9.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,5,14.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,10,26.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,15,32.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,20,34.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,500,25,35.0,21052025,4,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,1,5.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,5,13.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,10,17.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,15,22.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,20,26.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,25,27.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,1,5.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,5,11.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,10,14.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,15,18.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,20,20.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,25,22.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,1,4.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,5,6.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,10,8.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,15,19.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,20,25.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,25,29.0,21052025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,10,18.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,20,18.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,30,26.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,40,22.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2000,50,17.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,10,19.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,20,29.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,30,28.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,40,26.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,2500,50,20.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,10,16.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,20,26.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,30,33.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,40,40.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,3000,50,42.0,21052025,5,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1600,1,3.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1600,5,5.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1600,10,10.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1600,15,13.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1600,20,16.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1400,1,4.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1400,5,7.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1400,10,13.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1400,15,17.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1400,20,23.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1300,1,4.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1300,5,7.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1300,10,9.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1300,15,12.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1300,20,13.0,27062025,3,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1200,1,6.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1200,5,7.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1200,10,11.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1200,15,13.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1200,20,15.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1100,1,4.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1100,5,9.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1100,10,11.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1100,15,17.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,1100,20,19.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,900,1,7.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,900,5,10.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,900,10,11.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,900,15,13.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,900,20,14.0,27062025,2,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,800,1,4.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,800,5,6.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,800,10,8.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,800,15,12.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,800,20,16.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,700,1,6.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,700,5,12.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,700,10,20.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,700,15,21.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,700,20,24.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,600,1,6.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,600,5,7.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,600,10,7.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,600,15,8.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.6,600,20,8.0,27062025,1,DatasetMetadata11062025.xlsx
+Silicon Wafer,1.65,1600,1,6.4,14082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1600,5,8.0,14082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1600,10,10.4,14082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1600,15,15.2,14082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1700,1,5.6,14082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1700,5,12.0,14082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1700,10,19.2,14082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1700,15,11.2,14082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1800,1,4.8,14082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1800,5,6.4,14082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1800,10,5.6,14082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1800,15,5.2,14082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1900,1,4.8,14082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1900,5,10.4,14082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1900,10,5.6,14082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1900,15,8.0,14082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,2000,1,4.8,14082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,2000,5,4.8,14082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,2000,10,5.6,14082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,2000,15,8.0,14082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,2100,1,4.8,14082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,2100,5,7.2,14082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,2100,10,9.6,14082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,2100,15,11.2,14082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,2200,1,5.6,14082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,2200,5,14.4,14082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,2200,15,9.6,14082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,2300,1,5.6,14082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,2300,5,16.0,14082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,2300,10,14.4,14082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,2300,15,18.4,14082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,2400,1,4.8,14082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,2400,5,10.4,14082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,2400,10,9.6,14082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,2400,15,12.0,14082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,2500,1,5.6,14082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,2500,5,12.8,14082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,2500,10,14.4,14082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,2500,15,13.6,14082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,2600,1,5.6,14082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,2600,5,9.6,14082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,2600,10,15.2,14082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,2600,15,13.6,14082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,2700,1,4.0,14082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,2700,5,12.0,14082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,2700,10,17.6,14082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,2700,15,17.6,14082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,2800,1,5.6,14082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,2800,5,8.0,14082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,2800,10,14.4,14082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,2800,15,15.2,14082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,2900,1,4.8,14082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,2900,5,10.4,14082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,2900,10,16.8,14082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,2900,15,8.8,14082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.85,550,1,8.8,12082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.85,550,5,7.2,12082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.85,550,10,14.4,12082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.85,550,15,15.2,12082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.85,600,1,6.4,12082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.85,600,5,9.6,12082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.85,600,10,15.2,12082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.85,600,15,19.2,12082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.85,650,1,8.0,12082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.85,650,5,16.0,12082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.85,650,10,20.0,12082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.85,650,15,23.2,12082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.85,700,1,7.2,12082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.85,700,5,12.0,12082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.85,700,10,19.2,12082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.85,700,15,24.0,12082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.85,750,1,5.6,12082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.85,750,5,16.8,12082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.85,750,10,18.4,12082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.85,750,15,18.4,12082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.85,800,1,6.4,12082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.85,800,5,16.0,12082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.85,800,10,18.4,12082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.85,800,15,16.8,12082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.85,850,1,5.6,12082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.85,850,5,12.8,12082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.85,850,10,14.4,12082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.85,850,15,14.4,12082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.85,900,1,5.6,12082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.85,900,5,13.6,12082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.85,900,10,16.8,12082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.85,900,15,15.2,12082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.85,950,1,4.8,12082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.85,950,5,6.4,12082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.85,950,10,13.6,12082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.85,950,15,12.8,12082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.85,1050,1,4.0,12082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,1050,5,12.8,12082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,1050,10,12.8,12082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,1050,15,17.6,12082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,1100,1,4.8,12082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.85,1100,5,12.8,12082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.85,1100,10,15.2,12082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.85,1100,15,18.4,12082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.85,1150,1,5.6,12082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.85,1150,5,13.6,12082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.85,1150,10,13.6,12082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.85,1150,15,16.8,12082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.85,1200,1,4.0,12082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.85,1200,5,12.0,12082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.85,1200,10,15.2,12082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.85,1200,15,16.8,12082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.85,1250,1,4.0,12082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.85,1250,5,12.8,12082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.85,1250,10,15.2,12082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.85,1250,15,18.4,12082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.85,1300,1,4.8,12082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.85,1300,5,12.0,12082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.85,1300,10,16.8,12082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.85,1300,15,16.8,12082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.85,1350,1,4.8,12082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.85,1350,5,8.0,12082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.85,1350,10,10.4,12082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.85,1350,15,13.6,12082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.85,1400,1,4.0,12082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.85,1400,5,7.2,12082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.85,1400,10,8.8,12082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.85,1400,15,12.0,12082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.85,1450,1,4.0,12082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.85,1450,5,7.2,12082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.85,1450,10,10.4,12082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.85,1450,15,12.8,12082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.85,1600,1,4.0,12082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.85,1600,5,12.8,12082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.85,1600,10,16.0,12082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.85,1600,15,17.6,12082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.85,1700,1,3.2,12082025,20,26082025_metadata.xlsx
+Silicon Wafer,1.85,1700,5,12.8,12082025,20,26082025_metadata.xlsx
+Silicon Wafer,1.85,1700,10,16.0,12082025,20,26082025_metadata.xlsx
+Silicon Wafer,1.85,1700,15,18.4,12082025,20,26082025_metadata.xlsx
+Silicon Wafer,1.85,1800,1,4.0,12082025,21,26082025_metadata.xlsx
+Silicon Wafer,1.85,1800,5,12.0,12082025,21,26082025_metadata.xlsx
+Silicon Wafer,1.85,1800,10,15.2,12082025,21,26082025_metadata.xlsx
+Silicon Wafer,1.85,1800,15,18.4,12082025,21,26082025_metadata.xlsx
+Silicon Wafer,1.85,1900,1,4.0,12082025,22,26082025_metadata.xlsx
+Silicon Wafer,1.85,1900,5,10.4,12082025,22,26082025_metadata.xlsx
+Silicon Wafer,1.85,1900,10,15.2,12082025,22,26082025_metadata.xlsx
+Silicon Wafer,1.85,1900,15,15.2,12082025,22,26082025_metadata.xlsx
+Silicon Wafer,1.85,2000,1,3.2,12082025,23,26082025_metadata.xlsx
+Silicon Wafer,1.85,2000,5,8.8,12082025,23,26082025_metadata.xlsx
+Silicon Wafer,1.85,2000,10,12.0,12082025,23,26082025_metadata.xlsx
+Silicon Wafer,1.85,2000,15,16.8,12082025,23,26082025_metadata.xlsx
+Silicon Wafer,1.85,2100,1,4.0,12082025,24,26082025_metadata.xlsx
+Silicon Wafer,1.85,2100,5,10.4,12082025,24,26082025_metadata.xlsx
+Silicon Wafer,1.85,2100,10,12.8,12082025,24,26082025_metadata.xlsx
+Silicon Wafer,1.85,2100,15,16.8,12082025,24,26082025_metadata.xlsx
+Silicon Wafer,1.85,2200,1,4.8,12082025,25,26082025_metadata.xlsx
+Silicon Wafer,1.85,2200,5,12.8,12082025,25,26082025_metadata.xlsx
+Silicon Wafer,1.85,2200,10,14.4,12082025,25,26082025_metadata.xlsx
+Silicon Wafer,1.85,2200,15,19.2,12082025,25,26082025_metadata.xlsx
+Silicon Wafer,1.85,2300,1,4.0,12082025,26,26082025_metadata.xlsx
+Silicon Wafer,1.85,2300,5,9.6,12082025,26,26082025_metadata.xlsx
+Silicon Wafer,1.85,2300,10,11.2,12082025,26,26082025_metadata.xlsx
+Silicon Wafer,1.85,2300,15,13.6,12082025,26,26082025_metadata.xlsx
+Silicon Wafer,1.85,2400,1,4.8,12082025,27,26082025_metadata.xlsx
+Silicon Wafer,1.85,2400,5,12.8,12082025,27,26082025_metadata.xlsx
+Silicon Wafer,1.85,2400,10,14.4,12082025,27,26082025_metadata.xlsx
+Silicon Wafer,1.85,2400,15,16.8,12082025,27,26082025_metadata.xlsx
+Silicon Wafer,1.85,2500,1,4.8,12082025,28,26082025_metadata.xlsx
+Silicon Wafer,1.85,2500,5,9.6,12082025,28,26082025_metadata.xlsx
+Silicon Wafer,1.85,2500,10,13.6,12082025,28,26082025_metadata.xlsx
+Silicon Wafer,1.85,2500,15,16.8,12082025,28,26082025_metadata.xlsx
+Silicon Wafer,1.85,2600,1,3.2,12082025,29,26082025_metadata.xlsx
+Silicon Wafer,1.85,2600,5,9.6,12082025,29,26082025_metadata.xlsx
+Silicon Wafer,1.85,2600,10,13.6,12082025,29,26082025_metadata.xlsx
+Silicon Wafer,1.85,2600,15,15.2,12082025,29,26082025_metadata.xlsx
+Silicon Wafer,1.85,2700,1,4.0,12082025,30,26082025_metadata.xlsx
+Silicon Wafer,1.85,2700,5,7.2,12082025,30,26082025_metadata.xlsx
+Silicon Wafer,1.85,2700,10,12.8,12082025,30,26082025_metadata.xlsx
+Silicon Wafer,1.85,2700,15,16.8,12082025,30,26082025_metadata.xlsx
+Silicon Wafer,1.85,2800,1,4.0,12082025,31,26082025_metadata.xlsx
+Silicon Wafer,1.85,2800,5,8.8,12082025,31,26082025_metadata.xlsx
+Silicon Wafer,1.85,2800,10,13.6,12082025,31,26082025_metadata.xlsx
+Silicon Wafer,1.85,2800,15,12.8,12082025,31,26082025_metadata.xlsx
+Silicon Wafer,1.85,2900,1,4.0,12082025,32,26082025_metadata.xlsx
+Silicon Wafer,1.85,2900,5,9.6,12082025,32,26082025_metadata.xlsx
+Silicon Wafer,1.85,2900,10,12.8,12082025,32,26082025_metadata.xlsx
+Silicon Wafer,1.85,2900,15,15.2,12082025,32,26082025_metadata.xlsx
+Silicon Wafer,1.65,10,1,8.8,7082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,10,5,17.6,7082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,10,10,14.4,7082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,10,15,13.6,7082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,50,1,12.8,7082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,50,5,19.2,7082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,50,10,20.0,7082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,50,15,16.0,7082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,100,1,9.6,7082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,100,5,10.4,7082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,100,10,16.8,7082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,100,15,22.4,7082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,150,1,8.0,7082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,150,5,14.4,7082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,150,10,17.6,7082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,150,15,16.0,7082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,200,1,8.8,7082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,200,5,13.6,7082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,200,10,21.6,7082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,200,15,19.2,7082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,250,1,8.8,7082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,250,5,12.8,7082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,250,10,19.2,7082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,250,15,16.0,7082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,300,1,8.8,7082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,300,5,13.6,7082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,300,10,14.4,7082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,300,15,20.0,7082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,350,1,8.8,7082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,350,5,12.8,7082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,350,10,15.2,7082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,350,15,20.0,7082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,400,1,8.8,7082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,400,5,16.0,7082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,400,10,18.4,7082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,400,15,14.4,7082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,450,1,7.2,7082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,450,5,7.2,7082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,450,10,16.0,7082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,450,15,12.0,7082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.65,550,1,7.2,7082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,550,5,13.6,7082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,550,10,18.4,7082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,550,15,16.8,7082025,11,26082025_metadata.xlsx
+Silicon Wafer,1.65,600,1,6.4,7082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,600,5,12.0,7082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,600,10,14.4,7082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,600,15,20.8,7082025,12,26082025_metadata.xlsx
+Silicon Wafer,1.65,650,1,8.0,7082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,650,5,12.8,7082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,650,10,15.2,7082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,650,15,23.2,7082025,13,26082025_metadata.xlsx
+Silicon Wafer,1.65,700,1,6.4,7082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,700,5,10.4,7082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,700,10,16.0,7082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,700,15,16.8,7082025,14,26082025_metadata.xlsx
+Silicon Wafer,1.65,750,1,7.2,7082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.65,750,5,8.0,7082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.65,750,10,12.8,7082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.65,750,15,16.8,7082025,15,26082025_metadata.xlsx
+Silicon Wafer,1.65,800,1,4.8,7082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.65,800,5,9.6,7082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.65,800,10,12.8,7082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.65,800,15,16.0,7082025,16,26082025_metadata.xlsx
+Silicon Wafer,1.65,850,1,5.6,7082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.65,850,5,8.8,7082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.65,850,10,12.0,7082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.65,850,15,16.0,7082025,17,26082025_metadata.xlsx
+Silicon Wafer,1.65,900,1,4.8,7082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.65,900,5,6.4,7082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.65,900,10,11.2,7082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.65,900,15,13.6,7082025,18,26082025_metadata.xlsx
+Silicon Wafer,1.65,950,1,4.8,7082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.65,950,5,8.0,7082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.65,950,10,11.2,7082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.65,950,15,13.6,7082025,19,26082025_metadata.xlsx
+Silicon Wafer,1.65,1050,1,6.4,8082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1050,5,13.6,8082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1050,10,14.4,8082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1050,15,15.2,8082025,1,26082025_metadata.xlsx
+Silicon Wafer,1.65,1100,1,8.8,8082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1100,5,13.6,8082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1100,10,16.0,8082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1100,15,17.6,8082025,2,26082025_metadata.xlsx
+Silicon Wafer,1.65,1150,1,6.4,8082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1150,5,14.4,8082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1150,10,12.8,8082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1150,15,17.6,8082025,3,26082025_metadata.xlsx
+Silicon Wafer,1.65,1200,1,6.4,8082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1200,5,14.4,8082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1200,10,16.0,8082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1200,15,16.0,8082025,4,26082025_metadata.xlsx
+Silicon Wafer,1.65,1250,1,6.4,8082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,1250,5,13.6,8082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,1250,10,16.0,8082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,1250,15,18.4,8082025,5,26082025_metadata.xlsx
+Silicon Wafer,1.65,1300,1,4.0,8082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,1300,5,13.6,8082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,1300,10,16.8,8082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,1300,15,17.59,8082025,6,26082025_metadata.xlsx
+Silicon Wafer,1.65,1350,1,4.8,8082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,1350,5,11.2,8082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,1350,10,14.4,8082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,1350,15,19.2,8082025,7,26082025_metadata.xlsx
+Silicon Wafer,1.65,1400,1,4.0,8082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,1400,5,13.6,8082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,1400,10,16.0,8082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,1400,15,16.8,8082025,8,26082025_metadata.xlsx
+Silicon Wafer,1.65,1450,1,4.8,8082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,1450,5,14.4,8082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,1450,10,16.8,8082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.65,1450,15,18.4,8082025,9,26082025_metadata.xlsx
+Silicon Wafer,1.85,450,1,8.0,5082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,450,5,14.4,5082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,450,10,14.4,5082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.85,450,15,23.2,5082025,10,26082025_metadata.xlsx
+Silicon Wafer,1.45,100,1,3.9,25082025,3,01072026_metadata.xlsx
+Silicon Wafer,1.45,100,5,11.8,25082025,3,01072026_metadata.xlsx
+Silicon Wafer,1.45,100,10,14.2,25082025,3,01072026_metadata.xlsx
+Silicon Wafer,1.45,300,1,6.8,25082025,7,01072026_metadata.xlsx
+Silicon Wafer,1.45,300,5,9.4,25082025,7,01072026_metadata.xlsx
+Silicon Wafer,1.45,300,10,15.6,25082025,7,01072026_metadata.xlsx
+Silicon Wafer,1.45,500,1,6.9,25082025,11,01072026_metadata.xlsx
+Silicon Wafer,1.45,500,5,13.6,25082025,11,01072026_metadata.xlsx
+Silicon Wafer,1.45,500,10,20.0,25082025,11,01072026_metadata.xlsx
+Silicon Wafer,1.45,700,1,4.2,27082025,5,01072026_metadata.xlsx
+Silicon Wafer,1.45,700,5,16.9,27082025,5,01072026_metadata.xlsx
+Silicon Wafer,1.45,700,10,25.8,27082025,5,01072026_metadata.xlsx
+Silicon Wafer,1.45,900,1,9.0,27082025,9,01072026_metadata.xlsx
+Silicon Wafer,1.45,900,5,23.6,27082025,9,01072026_metadata.xlsx
+Silicon Wafer,1.45,900,10,17.5,27082025,9,01072026_metadata.xlsx
+Silicon Wafer,1.45,1100,1,4.9,27082025,13,01072026_metadata.xlsx
+Silicon Wafer,1.45,1100,5,15.4,27082025,13,01072026_metadata.xlsx
+Silicon Wafer,1.45,1100,10,19.4,27082025,13,01072026_metadata.xlsx
+Silicon Wafer,1.45,1300,1,4.5,27082025,17,01072026_metadata.xlsx
+Silicon Wafer,1.45,1300,5,12.9,27082025,17,01072026_metadata.xlsx
+Silicon Wafer,1.45,1300,10,13.8,27082025,17,01072026_metadata.xlsx
+Silicon Wafer,1.45,1500,1,5.4,27082025,21,01072026_metadata.xlsx
+Silicon Wafer,1.45,1500,5,11.2,27082025,21,01072026_metadata.xlsx
+Silicon Wafer,1.45,1500,10,18.4,27082025,21,01072026_metadata.xlsx
+Silicon Wafer,1.45,1700,1,3.8,28082025,2,01072026_metadata.xlsx
+Silicon Wafer,1.45,1700,5,7.9,28082025,2,01072026_metadata.xlsx
+Silicon Wafer,1.45,1700,10,14.3,28082025,2,01072026_metadata.xlsx
+Silicon Wafer,1.45,1900,1,3.3,28082025,4,01072026_metadata.xlsx
+Silicon Wafer,1.45,1900,5,7.0,28082025,4,01072026_metadata.xlsx
+Silicon Wafer,1.45,1900,10,18.7,28082025,4,01072026_metadata.xlsx
+Silicon Wafer,1.45,2100,1,3.1,28082025,6,01072026_metadata.xlsx
+Silicon Wafer,1.45,2100,5,10.6,28082025,6,01072026_metadata.xlsx
+Silicon Wafer,1.45,2100,10,16.2,28082025,6,01072026_metadata.xlsx
+Silicon Wafer,1.45,2300,1,3.5,28082025,8,01072026_metadata.xlsx
+Silicon Wafer,1.45,2300,5,8.4,28082025,8,01072026_metadata.xlsx
+Silicon Wafer,1.45,2300,10,14.7,28082025,8,01072026_metadata.xlsx
+Silicon Wafer,1.45,2500,1,3.0,28082025,10,01072026_metadata.xlsx
+Silicon Wafer,1.45,2500,5,8.4,28082025,10,01072026_metadata.xlsx
+Silicon Wafer,1.45,2500,10,17.8,28082025,10,01072026_metadata.xlsx
+Silicon Wafer,1.45,2700,1,2.9,28082025,12,01072026_metadata.xlsx
+Silicon Wafer,1.45,2700,5,10.0,28082025,12,01072026_metadata.xlsx
+Silicon Wafer,1.45,2700,10,19.6,28082025,12,01072026_metadata.xlsx
+Silicon Wafer,1.45,2900,1,5.0,28082025,14,01072026_metadata.xlsx
+Silicon Wafer,1.45,2900,5,11.2,28082025,14,01072026_metadata.xlsx
+Silicon Wafer,1.45,2900,10,12.8,28082025,14,01072026_metadata.xlsx
+Silicon Wafer,1.45,10,1,4.8,25082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,10,5,17.9,25082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,10,10,6.2,25082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,50,1,6.6,25082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,50,5,14.9,25082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,50,10,23.1,25082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,150,1,8.3,25082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,150,5,11.5,25082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,150,10,21.7,25082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,200,1,10.0,25082025,5,13072026_metadata.xlsx
+Silicon Wafer,1.45,200,5,11.6,25082025,5,13072026_metadata.xlsx
+Silicon Wafer,1.45,200,10,13.9,25082025,5,13072026_metadata.xlsx
+Silicon Wafer,1.45,250,1,9.2,25082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,250,5,13.8,25082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,250,10,11.5,25082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,350,1,9.0,25082025,8,13072026_metadata.xlsx
+Silicon Wafer,1.45,350,5,8.8,25082025,8,13072026_metadata.xlsx
+Silicon Wafer,1.45,350,10,16.3,25082025,8,13072026_metadata.xlsx
+Silicon Wafer,1.45,400,1,7.6,25082025,9,13072026_metadata.xlsx
+Silicon Wafer,1.45,400,5,18.1,25082025,9,13072026_metadata.xlsx
+Silicon Wafer,1.45,400,10,13.7,25082025,9,13072026_metadata.xlsx
+Silicon Wafer,1.45,450,1,8.1,25082025,10,13072026_metadata.xlsx
+Silicon Wafer,1.45,450,5,19.6,25082025,10,13072026_metadata.xlsx
+Silicon Wafer,1.45,450,10,22.8,25082025,10,13072026_metadata.xlsx
+Silicon Wafer,1.45,550,1,8.0,27082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,550,5,12.0,27082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,550,10,16.6,27082025,1,13072026_metadata.xlsx
+Silicon Wafer,1.45,600,1,5.2,27082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,600,5,14.6,27082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,600,10,17.3,27082025,2,13072026_metadata.xlsx
+Silicon Wafer,1.45,650,1,6.8,27082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,650,5,18.9,27082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,650,10,18.4,27082025,4,13072026_metadata.xlsx
+Silicon Wafer,1.45,750,1,6.1,27082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,750,5,17.3,27082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,750,10,23.2,27082025,6,13072026_metadata.xlsx
+Silicon Wafer,1.45,800,1,5.1,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,800,5,15.9,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,800,10,14.0,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,850,1,4.1,28082025,8,14072026_metadata.xlsx
+Silicon Wafer,1.45,850,5,14.5,28082025,8,14072026_metadata.xlsx
+Silicon Wafer,1.45,850,10,20.9,28082025,8,14072026_metadata.xlsx
+Silicon Wafer,1.45,950,1,6.9,28082025,10,14072026_metadata.xlsx
+Silicon Wafer,1.45,950,5,15.7,28082025,10,14072026_metadata.xlsx
+Silicon Wafer,1.45,950,10,16.9,28082025,10,14072026_metadata.xlsx
+Silicon Wafer,1.45,1000,1,4.2,28082025,11,14072026_metadata.xlsx
+Silicon Wafer,1.45,1000,5,15.5,27082025,11,14072026_metadata.xlsx
+Silicon Wafer,1.45,1000,10,19.7,27082025,11,14072026_metadata.xlsx
+Silicon Wafer,1.45,1050,1,5.2,27082025,12,14072026_metadata.xlsx
+Silicon Wafer,1.45,1050,5,20.3,27082025,12,14072026_metadata.xlsx
+Silicon Wafer,1.45,1050,10,16.2,27082025,12,14072026_metadata.xlsx
+Silicon Wafer,1.45,1150,1,5.0,27082025,14,14072026_metadata.xlsx
+Silicon Wafer,1.45,1150,5,21.8,27082025,14,14072026_metadata.xlsx
+Silicon Wafer,1.45,1150,10,30.6,27082025,14,14072026_metadata.xlsx
+Silicon Wafer,1.45,1200,1,4.8,27082025,15,14072026_metadata.xlsx
+Silicon Wafer,1.45,1200,5,17.3,27082025,15,14072026_metadata.xlsx
+Silicon Wafer,1.45,1200,10,22.8,27082025,15,14072026_metadata.xlsx
+Silicon Wafer,1.45,1250,1,6.6,27082025,16,14072026_metadata.xlsx
+Silicon Wafer,1.45,1250,5,15.6,27082025,16,14072026_metadata.xlsx
+Silicon Wafer,1.45,1250,10,24.5,27082025,16,14072026_metadata.xlsx
+Silicon Wafer,1.45,1350,1,5.1,27082025,18,14072026_metadata.xlsx
+Silicon Wafer,1.45,1350,5,20.6,27082025,18,14072026_metadata.xlsx
+Silicon Wafer,1.45,1350,10,27.9,27082025,18,14072026_metadata.xlsx
+Silicon Wafer,1.45,1450,1,3.04,27082025,20,14072026_metadata.xlsx
+Silicon Wafer,1.45,1450,5,14.6,27082025,20,14072026_metadata.xlsx
+Silicon Wafer,1.45,1450,10,20.9,27082025,20,14072026_metadata.xlsx
+Silicon Wafer,1.45,1600,1,3.0,28082025,1,14072026_metadata.xlsx
+Silicon Wafer,1.45,1600,5,14.5,28082025,1,14072026_metadata.xlsx
+Silicon Wafer,1.45,1600,10,13.4,28082025,1,14072026_metadata.xlsx
+Silicon Wafer,1.45,1800,1,2.3,28082025,3,14072026_metadata.xlsx
+Silicon Wafer,1.45,1800,5,10.1,28082025,3,14072026_metadata.xlsx
+Silicon Wafer,1.45,1800,10,17.9,28082025,3,14072026_metadata.xlsx
+Silicon Wafer,1.45,2000,1,2.5,28082025,5,14072026_metadata.xlsx
+Silicon Wafer,1.45,2000,5,9.9,28082025,5,14072026_metadata.xlsx
+Silicon Wafer,1.45,2000,10,18.7,28082025,5,14072026_metadata.xlsx
+Silicon Wafer,1.45,2200,1,4.0,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,2200,5,9.6,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,2200,10,19.3,28082025,7,14072026_metadata.xlsx
+Silicon Wafer,1.45,2400,1,3.1,28082025,9,14072026_metadata.xlsx
+Silicon Wafer,1.45,2400,5,13.4,28082025,9,14072026_metadata.xlsx
+Silicon Wafer,1.45,2400,10,21.8,28082025,9,14072026_metadata.xlsx
+Silicon Wafer,1.45,2600,1,2.5,28082025,1,16072026_metadata.xlsx
+Silicon Wafer,1.45,2600,5,11.8,28082025,2,16072026_metadata.xlsx
+Silicon Wafer,1.45,2600,10,24.3,28082025,11,16072026_metadata.xlsx
+Silicon Wafer,1.45,2800,1,1.7,28082025,13,16072026_metadata.xlsx
+Silicon Wafer,1.45,2800,5,8.5,28082025,13,16072026_metadata.xlsx
+Silicon Wafer,1.45,2800,10,23.0,28082025,13,16072026_metadata.xlsx
+Silicon Wafer,1.45,3000,1,2.8,28082025,15,16072026_metadata.xlsx
+Silicon Wafer,1.45,3000,5,10.0,28082025,15,16072026_metadata.xlsx
+Silicon Wafer,1.45,3000,10,13.3,28082025,15,16072026_metadata.xlsx
+Stainless Steel,1.45,10,1,12.6,8092025,1,16072026_metadata.xlsx
+Stainless Steel,1.45,10,5,27.0,8092025,1,16072026_metadata.xlsx
+Stainless Steel,1.45,10,10,50.0,8092025,1,16072026_metadata.xlsx
+Stainless Steel,1.45,50,1,10.9,8092025,2,16072026_metadata.xlsx
+Stainless Steel,1.45,50,5,34.0,8092025,2,16072026_metadata.xlsx
+Stainless Steel,1.45,50,10,33.0,8092025,2,16072026_metadata.xlsx
+Stainless Steel,1.45,100,1,13.0,8092025,3,16072026_metadata.xlsx
+Stainless Steel,1.45,100,5,28.7,8092025,3,16072026_metadata.xlsx
+Stainless Steel,1.45,100,10,28.9,8092025,3,16072026_metadata.xlsx
+Stainless Steel,1.45,150,1,9.6,8092025,4,16072026_metadata.xlsx
+Stainless Steel,1.45,150,5,29.9,8092025,4,16072026_metadata.xlsx
+Stainless Steel,1.45,150,10,19.0,8092025,4,16072026_metadata.xlsx
+Stainless Steel,1.45,200,1,10.0,8092025,5,16072026_metadata.xlsx
+Stainless Steel,1.45,200,5,27.3,8092025,5,16072026_metadata.xlsx
+Stainless Steel,1.45,200,10,27.2,8092025,5,16072026_metadata.xlsx
+Stainless Steel,1.45,250,1,7.7,8092025,6,16072026_metadata.xlsx
+Stainless Steel,1.45,250,5,21.9,8092025,6,16072026_metadata.xlsx
+Stainless Steel,1.45,250,10,43.6,8092025,6,16072026_metadata.xlsx
+Stainless Steel,1.45,300,1,5.2,8092025,7,16072026_metadata.xlsx
+Stainless Steel,1.45,300,5,22.5,8092025,7,16072026_metadata.xlsx
+Stainless Steel,1.45,300,10,27.4,8092025,7,16072026_metadata.xlsx
+Stainless Steel,1.45,350,1,5.9,8092025,8,16072026_metadata.xlsx
+Stainless Steel,1.45,350,5,17.2,8092025,8,16072026_metadata.xlsx
+Stainless Steel,1.45,350,10,25.6,8092025,8,16072026_metadata.xlsx
+Stainless Steel,1.45,400,1,3.8,8092025,9,16072026_metadata.xlsx
+Stainless Steel,1.45,400,5,13.6,8092025,9,16072026_metadata.xlsx
+Stainless Steel,1.45,400,10,15.1,8092025,9,16072026_metadata.xlsx
+Stainless Steel,1.45,450,1,6.1,8092025,10,16072026_metadata.xlsx
+Stainless Steel,1.45,450,5,17.0,8092025,10,16072026_metadata.xlsx
+Stainless Steel,1.45,450,10,22.6,8092025,10,16072026_metadata.xlsx
+Stainless Steel,1.45,500,1,5.9,8092025,11,16072026_metadata.xlsx
+Stainless Steel,1.45,500,5,18.9,8092025,11,16072026_metadata.xlsx
+Stainless Steel,1.45,500,10,28.5,8092025,11,16072026_metadata.xlsx
+Stainless Steel,1.45,550,1,5.4,8092025,12,16072026_metadata.xlsx
+Stainless Steel,1.45,550,5,16.1,8092025,12,16072026_metadata.xlsx
+Stainless Steel,1.45,550,10,36.2,8092025,12,16072026_metadata.xlsx
+Stainless Steel,1.45,600,1,4.5,8092025,13,17072026_metadata.xlsx
+Stainless Steel,1.45,600,5,12.4,8092025,13,17072026_metadata.xlsx
+Stainless Steel,1.45,600,10,25.0,8092025,13,17072026_metadata.xlsx
+Stainless Steel,1.45,650,1,5.2,8092025,14,17072026_metadata.xlsx
+Stainless Steel,1.45,650,5,13.4,8092025,14,17072026_metadata.xlsx
+Stainless Steel,1.45,650,10,23.0,8092025,14,17072026_metadata.xlsx
+Stainless Steel,1.45,700,1,5.0,8092025,15,17072026_metadata.xlsx
+Stainless Steel,1.45,700,5,14.0,8092025,15,17072026_metadata.xlsx
+Stainless Steel,1.45,700,10,25.4,8092025,15,17072026_metadata.xlsx
+Stainless Steel,1.45,750,1,1.5,8092025,16,17072026_metadata.xlsx
+Stainless Steel,1.45,750,5,8.2,8092025,16,17072026_metadata.xlsx
+Stainless Steel,1.45,750,10,19.9,8092025,16,17072026_metadata.xlsx
+Stainless Steel,1.45,800,1,3.0,8092025,17,17072026_metadata.xlsx
+Stainless Steel,1.45,800,5,5.0,8092025,17,17072026_metadata.xlsx
+Stainless Steel,1.45,800,10,11.8,8092025,17,17072026_metadata.xlsx
+Stainless Steel,1.45,850,1,4.7,8092025,18,17072026_metadata.xlsx
+Stainless Steel,1.45,850,5,10.8,8092025,18,17072026_metadata.xlsx
+Stainless Steel,1.45,850,10,20.1,8092025,18,17072026_metadata.xlsx
+Stainless Steel,1.45,900,1,4.7,8092025,19,17072026_metadata.xlsx
+Stainless Steel,1.45,900,5,9.0,8092025,19,17072026_metadata.xlsx
+Stainless Steel,1.45,900,10,16.2,8092025,19,17072026_metadata.xlsx
+Stainless Steel,1.45,950,1,3.5,8092025,20,17072026_metadata.xlsx
+Stainless Steel,1.45,950,5,10.8,8092025,20,17072026_metadata.xlsx
+Stainless Steel,1.45,950,10,16.8,8092025,20,17072026_metadata.xlsx
+Silicon Wafer,1.85,3000,1,4.8,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,5,6.4,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,10,7.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,15,19.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,20,19.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,25,27.19,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,1,6.4,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,5,11.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,10,15.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,15,16.0,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,20,20.0,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,25,24.0,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,1,5.6,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,5,12.0,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,10,16.8,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,15,20.0,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,20,22.4,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,25,23.2,21052025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,1,3.2,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,5,4.0,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,10,4.8,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,15,7.2,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,20,6.4,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1500,25,8.0,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,1,4.8,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,5,8.0,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,10,14.4,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,15,15.2,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,20,20.0,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,1000,25,21.6,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,1,6.4,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,5,12.8,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,10,15.2,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,15,24.0,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,20,9.6,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,500,25,19.2,21052025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,10,14.4,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,20,22.4,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,30,28.8,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,40,31.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,3000,50,9.6,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,10,17.6,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,20,20.8,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,30,27.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,40,27.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2500,50,19.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,10,19.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,20,23.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,30,20.8,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,40,16.0,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,2000,50,19.2,21052025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,10,1,15.2,5082025,1,06082025_metadata.xlsx
+Silicon Wafer,1.85,10,5,33.6,5082025,1,06082025_metadata.xlsx
+Silicon Wafer,1.85,10,10,27.2,5082025,1,06082025_metadata.xlsx
+Silicon Wafer,1.85,10,15,22.4,5082025,1,06082025_metadata.xlsx
+Silicon Wafer,1.85,50,1,16.0,5082025,2,06082025_metadata.xlsx
+Silicon Wafer,1.85,50,5,20.8,5082025,2,06082025_metadata.xlsx
+Silicon Wafer,1.85,50,10,15.2,5082025,2,06082025_metadata.xlsx
+Silicon Wafer,1.85,50,15,25.6,5082025,2,06082025_metadata.xlsx
+Silicon Wafer,1.85,100,1,14.4,5082025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,100,5,27.2,5082025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,100,10,14.4,5082025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,100,15,14.4,5082025,3,06082025_metadata.xlsx
+Silicon Wafer,1.85,150,1,10.4,5082025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,150,5,18.4,5082025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,150,10,26.4,5082025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,150,15,20.8,5082025,4,06082025_metadata.xlsx
+Silicon Wafer,1.85,200,1,11.2,5082025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,200,5,12.0,5082025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,200,10,16.0,5082025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,200,15,24.8,5082025,5,06082025_metadata.xlsx
+Silicon Wafer,1.85,250,1,4.8,5082025,6,06082025_metadata.xlsx
+Silicon Wafer,1.85,250,5,8.8,5082025,6,06082025_metadata.xlsx
+Silicon Wafer,1.85,250,10,12.0,5082025,6,06082025_metadata.xlsx
+Silicon Wafer,1.85,250,15,14.4,5082025,6,06082025_metadata.xlsx
+Silicon Wafer,1.85,300,1,6.4,5082025,7,06082025_metadata.xlsx
+Silicon Wafer,1.85,300,5,16.0,5082025,7,06082025_metadata.xlsx
+Silicon Wafer,1.85,300,10,10.4,5082025,7,06082025_metadata.xlsx
+Silicon Wafer,1.85,300,15,11.2,5082025,7,06082025_metadata.xlsx
+Silicon Wafer,1.85,350,1,5.6,5082025,8,06082025_metadata.xlsx
+Silicon Wafer,1.85,350,5,11.2,5082025,8,06082025_metadata.xlsx
+Silicon Wafer,1.85,350,10,12.8,5082025,8,06082025_metadata.xlsx
+Silicon Wafer,1.85,350,15,15.99,5082025,8,06082025_metadata.xlsx
+Silicon Wafer,1.85,400,1,6.4,5082025,9,06082025_metadata.xlsx
+Silicon Wafer,1.85,400,5,11.2,5082025,9,06082025_metadata.xlsx
+Silicon Wafer,1.85,400,10,20.8,5082025,9,06082025_metadata.xlsx
+Silicon Wafer,1.85,400,15,22.39,5082025,9,06082025_metadata.xlsx
+Titanium,1.45,10,1,6.1,27102026,1,16112026_metadata.xlsx
+Titanium,1.45,10,5,22.9,27102026,1,16112026_metadata.xlsx
+Titanium,1.45,10,10,26.0,27102026,1,16112026_metadata.xlsx
+Titanium,1.45,50,1,23.0,27102026,2,16112026_metadata.xlsx
+Titanium,1.45,50,5,33.3,27102026,2,16112026_metadata.xlsx
+Titanium,1.45,50,10,27.3,27102026,2,16112026_metadata.xlsx
+Titanium,1.45,100,1,14.3,27102026,3,16112026_metadata.xlsx
+Titanium,1.45,100,5,38.9,27102026,3,16112026_metadata.xlsx
+Titanium,1.45,100,10,44.8,27102026,3,16112026_metadata.xlsx
+Titanium,1.45,150,1,10.5,27102026,4,16112026_metadata.xlsx
+Titanium,1.45,150,5,37.0,27102026,4,16112026_metadata.xlsx
+Titanium,1.45,150,10,51.0,27102026,4,16112026_metadata.xlsx
+Titanium,1.45,200,1,5.2,27102026,5,16112026_metadata.xlsx
+Titanium,1.45,200,5,14.48,27102026,5,16112026_metadata.xlsx
+Titanium,1.45,200,10,42.4,27102026,5,16112026_metadata.xlsx
+Titanium,1.45,250,1,11.3,27102026,6,16112026_metadata.xlsx
+Titanium,1.45,250,5,33.4,27102026,6,16112026_metadata.xlsx
+Titanium,1.45,250,10,48.0,27102026,6,16112026_metadata.xlsx
+Titanium,1.45,300,1,7.9,27102026,7,16112026_metadata.xlsx
+Titanium,1.45,300,5,22.0,27102026,7,16112026_metadata.xlsx
+Titanium,1.45,300,10,46.9,27102026,7,16112026_metadata.xlsx
+Titanium,1.45,350,1,11.6,27102026,8,16112026_metadata.xlsx
+Titanium,1.45,350,5,30.6,27102026,8,16112026_metadata.xlsx
+Titanium,1.45,350,10,42.9,27102026,8,16112026_metadata.xlsx
+Titanium,1.45,400,1,8.0,27102026,9,16112026_metadata.xlsx
+Titanium,1.45,400,5,24.8,27102026,9,16112026_metadata.xlsx
+Titanium,1.45,400,10,47.2,27102026,9,16112026_metadata.xlsx
+Titanium,1.45,450,1,9.8,27102026,10,16112026_metadata.xlsx
+Titanium,1.45,450,5,35.5,27102026,10,16112026_metadata.xlsx
+Titanium,1.45,450,10,21.7,27102026,10,16112026_metadata.xlsx
+Titanium,1.45,500,1,2.6,27102026,11,16112026_metadata.xlsx
+Titanium,1.45,500,5,12.9,27102026,11,16112026_metadata.xlsx
+Titanium,1.45,500,10,20.6,27102026,11,16112026_metadata.xlsx
+Titanium,1.45,550,1,8.3,27102026,12,16112026_metadata.xlsx
+Titanium,1.45,550,5,16.3,27102026,12,16112026_metadata.xlsx
+Titanium,1.45,550,10,40.7,27102026,12,16112026_metadata.xlsx
+Titanium,1.45,600,1,8.4,27102026,13,16112026_metadata.xlsx
+Titanium,1.45,600,5,26.7,27102026,13,16112026_metadata.xlsx
+Titanium,1.45,600,10,41.4,27102026,13,16112026_metadata.xlsx
+Titanium,1.45,650,1,8.5,27102026,14,16112026_metadata.xlsx
+Titanium,1.45,650,5,18.5,27102026,14,16112026_metadata.xlsx
+Titanium,1.45,650,10,32.5,27102026,14,16112026_metadata.xlsx
+Titanium,1.45,700,1,7.0,27102026,15,16112026_metadata.xlsx
+Titanium,1.45,700,5,24.7,27102026,15,16112026_metadata.xlsx
+Titanium,1.45,700,10,35.7,27102026,15,16112026_metadata.xlsx
+Titanium,1.45,750,1,6.5,27102026,16,16112026_metadata.xlsx
+Titanium,1.45,750,5,17.4,27102026,16,16112026_metadata.xlsx
+Titanium,1.45,750,10,27.1,27102026,16,16112026_metadata.xlsx
+Titanium,1.45,800,1,7.4,27102026,17,16112026_metadata.xlsx
+Titanium,1.45,800,5,21.9,27102026,17,16112026_metadata.xlsx
+Titanium,1.45,800,10,24.0,27102026,17,16112026_metadata.xlsx
+Titanium,1.45,850,1,6.7,27102026,18,16112026_metadata.xlsx
+Titanium,1.45,850,5,17.8,27102026,18,16112026_metadata.xlsx
+Titanium,1.45,850,10,39.3,27102026,18,16112026_metadata.xlsx
+Titanium,1.45,900,1,7.0,27102026,19,16112026_metadata.xlsx
+Titanium,1.45,900,5,24.2,27102026,19,16112026_metadata.xlsx
+Titanium,1.45,900,10,38.0,27102026,19,16112026_metadata.xlsx
+Titanium,1.45,1200,1,4.6,27102026,20,16112026_metadata.xlsx
+Titanium,1.45,1200,5,15.7,27102026,20,16112026_metadata.xlsx
+Titanium,1.45,2000,1,4.0,27102026,21,16112026_metadata.xlsx
+Titanium,1.45,2000,5,18.1,27102026,21,16112026_metadata.xlsx
+Titanium,1.45,2500,1,3.2,27102026,22,16112026_metadata.xlsx
+Titanium,1.45,2500,5,13.5,27102026,22,16112026_metadata.xlsx
+Aluminium,1.45,10,1,5.8,23112026,1,24112026_metadata.xlsx
+Aluminium,1.45,10,5,13.5,23112026,1,24112026_metadata.xlsx
+Aluminium,1.45,10,10,18.8,23112026,1,24112026_metadata.xlsx
+Aluminium,1.45,10,20,17.5,23112026,1,24112026_metadata.xlsx
+Aluminium,1.45,15,1,9.3,23112026,2,24112026_metadata.xlsx
+Aluminium,1.45,15,5,10.8,23112026,2,24112026_metadata.xlsx
+Aluminium,1.45,15,10,12.9,23112026,2,24112026_metadata.xlsx
+Aluminium,1.45,15,20,18.9,23112026,2,24112026_metadata.xlsx
+Aluminium,1.45,20,1,9.6,23112026,3,24112026_metadata.xlsx
+Aluminium,1.45,20,5,15.3,23112026,3,24112026_metadata.xlsx
+Aluminium,1.45,20,10,18.0,23112026,3,24112026_metadata.xlsx
+Aluminium,1.45,20,20,22.5,23112026,3,24112026_metadata.xlsx
+Aluminium,1.45,30,1,15.2,23112026,4,24112026_metadata.xlsx
+Aluminium,1.45,30,5,14.3,23112026,4,24112026_metadata.xlsx
+Aluminium,1.45,30,10,11.9,23112026,4,24112026_metadata.xlsx
+Aluminium,1.45,30,20,18.9,23112026,4,24112026_metadata.xlsx
+Aluminium,1.45,45,1,11.7,23112026,5,24112026_metadata.xlsx
+Aluminium,1.45,45,5,22.3,23112026,5,24112026_metadata.xlsx
+Aluminium,1.45,45,10,22.3,23112026,5,24112026_metadata.xlsx
+Aluminium,1.45,45,20,35.9,23112026,5,24112026_metadata.xlsx
+Aluminium,1.45,65,1,14.1,23112026,6,24112026_metadata.xlsx
+Aluminium,1.45,65,5,18.7,23112026,6,24112026_metadata.xlsx
+Aluminium,1.45,65,10,24.3,23112026,6,24112026_metadata.xlsx
+Aluminium,1.45,65,20,39.4,23112026,6,24112026_metadata.xlsx
+Aluminium,1.45,100,1,16.5,23112026,7,24112026_metadata.xlsx
+Aluminium,1.45,100,5,17.5,23112026,7,24112026_metadata.xlsx
+Aluminium,1.45,100,10,22.8,23112026,7,24112026_metadata.xlsx
+Aluminium,1.45,100,20,24.0,23112026,7,24112026_metadata.xlsx
+Aluminium,1.45,150,1,15.9,23112026,8,24112026_metadata.xlsx
+Aluminium,1.45,150,5,22.2,23112026,8,24112026_metadata.xlsx
+Aluminium,1.45,150,10,24.0,23112026,8,24112026_metadata.xlsx
+Aluminium,1.45,150,20,29.5,23112026,8,24112026_metadata.xlsx
+Aluminium,1.45,220,1,9.0,23112026,9,24112026_metadata.xlsx
+Aluminium,1.45,220,5,24.8,23112026,9,24112026_metadata.xlsx
+Aluminium,1.45,220,10,45.0,23112026,9,24112026_metadata.xlsx
+Aluminium,1.45,220,20,30.0,23112026,9,24112026_metadata.xlsx
+Aluminium,1.45,500,1,7.9,23112026,10,24112026_metadata.xlsx
+Aluminium,1.45,500,5,27.9,23112026,10,24112026_metadata.xlsx
+Aluminium,1.45,500,10,26.5,23112026,10,24112026_metadata.xlsx
+Aluminium,1.45,500,20,39.0,23112026,10,24112026_metadata.xlsx
+Aluminium,1.45,1500,1,4.6,23112026,11,24112026_metadata.xlsx
+Aluminium,1.45,1500,5,9.7,23112026,11,24112026_metadata.xlsx
+Aluminium,1.45,1500,10,33.0,23112026,11,24112026_metadata.xlsx
+Aluminium,1.45,1500,20,20.0,23112026,11,24112026_metadata.xlsx
+Aluminium,1.65,10,1,14.3,23112026,12,24112026_metadata.xlsx
+Aluminium,1.65,10,5,18.3,23112026,12,24112026_metadata.xlsx
+Aluminium,1.65,10,10,22.1,23112026,12,24112026_metadata.xlsx
+Aluminium,1.65,10,20,24.3,23112026,12,24112026_metadata.xlsx
+Aluminium,1.65,45,1,10.5,23112026,13,24112026_metadata.xlsx
+Aluminium,1.65,45,5,22.9,23112026,13,24112026_metadata.xlsx
+Aluminium,1.65,45,10,22.5,23112026,13,24112026_metadata.xlsx
+Aluminium,1.65,45,20,29.7,23112026,13,24112026_metadata.xlsx
+Aluminium,1.85,10,1,8.6,23112026,14,24112026_metadata.xlsx
+Aluminium,1.85,10,5,38.0,23112026,14,24112026_metadata.xlsx
+Aluminium,1.85,10,10,28.6,23112026,14,24112026_metadata.xlsx
+Aluminium,1.85,10,20,12.2,23112026,14,24112026_metadata.xlsx
+Aluminium,1.85,45,1,11.2,23112026,15,24112026_metadata.xlsx
+Aluminium,1.85,45,5,25.9,23112026,15,24112026_metadata.xlsx
+Aluminium,1.85,45,10,25.7,23112026,15,24112026_metadata.xlsx
+Aluminium,1.85,45,20,29.7,23112026,15,24112026_metadata.xlsx
+Aluminium,1.85,1500,1,10.1,23112026,16,24112026_metadata.xlsx
+Aluminium,1.85,1500,5,44.2,23112026,16,24112026_metadata.xlsx
+Aluminium,1.85,1500,10,31.4,23112026,16,24112026_metadata.xlsx
+Aluminium,1.85,1500,20,42.6,23112026,16,24112026_metadata.xlsx

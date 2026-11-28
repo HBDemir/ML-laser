@@ -1,0 +1,185 @@
+repeat,material,group_id,fold,stratum,n_points
+0,Silicon Wafer,SI_G000,3,1.45,3
+0,Silicon Wafer,SI_G001,1,1.45,3
+0,Silicon Wafer,SI_G002,2,1.45,3
+0,Silicon Wafer,SI_G003,1,1.45,3
+0,Silicon Wafer,SI_G004,1,1.45,3
+0,Silicon Wafer,SI_G005,2,1.45,3
+0,Silicon Wafer,SI_G006,4,1.45,3
+0,Silicon Wafer,SI_G007,1,1.45,3
+0,Silicon Wafer,SI_G008,2,1.45,3
+0,Silicon Wafer,SI_G009,4,1.45,3
+0,Silicon Wafer,SI_G010,0,1.45,3
+0,Silicon Wafer,SI_G011,1,1.45,3
+0,Silicon Wafer,SI_G012,4,1.45,3
+0,Silicon Wafer,SI_G013,3,1.45,3
+0,Silicon Wafer,SI_G014,3,1.45,3
+0,Silicon Wafer,SI_G015,4,1.45,3
+0,Silicon Wafer,SI_G016,0,1.45,6
+0,Silicon Wafer,SI_G017,4,1.45,6
+0,Silicon Wafer,SI_G018,0,1.45,3
+0,Silicon Wafer,SI_G019,3,1.45,6
+0,Silicon Wafer,SI_G020,4,1.45,12
+0,Silicon Wafer,SI_G021,0,1.45,3
+0,Silicon Wafer,SI_G022,1,1.45,3
+0,Silicon Wafer,SI_G023,3,1.45,3
+0,Silicon Wafer,SI_G024,2,1.45,3
+0,Silicon Wafer,SI_G025,0,1.45,3
+0,Silicon Wafer,SI_G026,1,1.45,3
+0,Silicon Wafer,SI_G027,4,1.45,3
+0,Silicon Wafer,SI_G028,1,1.45,3
+0,Silicon Wafer,SI_G029,0,1.45,3
+0,Silicon Wafer,SI_G030,4,1.45,3
+0,Silicon Wafer,SI_G031,0,1.45,3
+0,Silicon Wafer,SI_G032,2,1.45,3
+0,Silicon Wafer,SI_G033,3,1.45,3
+0,Silicon Wafer,SI_G034,2,1.45,3
+0,Silicon Wafer,SI_G035,3,1.45,3
+0,Silicon Wafer,SI_G036,3,1.45,3
+0,Silicon Wafer,SI_G037,2,1.45,3
+0,Silicon Wafer,SI_G038,0,1.45,3
+0,Silicon Wafer,SI_G039,1,1.6/1.85,36
+0,Silicon Wafer,SI_G040,3,1.6,15
+0,Silicon Wafer,SI_G041,2,1.6,15
+0,Silicon Wafer,SI_G042,4,1.6,15
+0,Silicon Wafer,SI_G043,0,1.6/1.85,54
+0,Silicon Wafer,SI_G044,4,1.65,4
+0,Silicon Wafer,SI_G045,3,1.65,4
+0,Silicon Wafer,SI_G046,3,1.65,4
+0,Silicon Wafer,SI_G047,1,1.65,4
+0,Silicon Wafer,SI_G048,3,1.65,4
+0,Silicon Wafer,SI_G049,4,1.65,4
+0,Silicon Wafer,SI_G050,0,1.65,4
+0,Silicon Wafer,SI_G051,3,1.65,4
+0,Silicon Wafer,SI_G052,2,1.65,4
+0,Silicon Wafer,SI_G053,1,1.65,4
+0,Silicon Wafer,SI_G054,3,1.65,4
+0,Silicon Wafer,SI_G055,0,1.65,4
+0,Silicon Wafer,SI_G056,4,1.65,4
+0,Silicon Wafer,SI_G057,1,1.65,4
+0,Silicon Wafer,SI_G058,3,1.65,4
+0,Silicon Wafer,SI_G059,1,1.65,4
+0,Silicon Wafer,SI_G060,4,1.65,4
+0,Silicon Wafer,SI_G061,1,1.65,4
+0,Silicon Wafer,SI_G062,4,1.65,4
+0,Silicon Wafer,SI_G063,3,1.65,4
+0,Silicon Wafer,SI_G064,2,1.65,4
+0,Silicon Wafer,SI_G065,4,1.65,4
+0,Silicon Wafer,SI_G066,2,1.65,4
+0,Silicon Wafer,SI_G067,3,1.65,4
+0,Silicon Wafer,SI_G068,2,1.65,4
+0,Silicon Wafer,SI_G069,2,1.65,4
+0,Silicon Wafer,SI_G070,3,1.65,4
+0,Silicon Wafer,SI_G071,2,1.65,4
+0,Silicon Wafer,SI_G072,4,1.65,4
+0,Silicon Wafer,SI_G073,0,1.65,4
+0,Silicon Wafer,SI_G074,0,1.65,4
+0,Silicon Wafer,SI_G075,1,1.65,4
+0,Silicon Wafer,SI_G076,0,1.65,4
+0,Silicon Wafer,SI_G077,2,1.65,4
+0,Silicon Wafer,SI_G078,1,1.65,3
+0,Silicon Wafer,SI_G079,2,1.65,4
+0,Silicon Wafer,SI_G080,0,1.65,4
+0,Silicon Wafer,SI_G081,2,1.65,4
+0,Silicon Wafer,SI_G082,0,1.65,4
+0,Silicon Wafer,SI_G083,0,1.65,4
+0,Silicon Wafer,SI_G084,1,1.65,4
+0,Silicon Wafer,SI_G085,4,1.65,4
+0,Silicon Wafer,SI_G086,0,1.85,4
+0,Silicon Wafer,SI_G087,3,1.85,4
+0,Silicon Wafer,SI_G088,1,1.85,4
+0,Silicon Wafer,SI_G089,4,1.85,4
+0,Silicon Wafer,SI_G090,3,1.85,4
+0,Silicon Wafer,SI_G091,4,1.85,4
+0,Silicon Wafer,SI_G092,4,1.85,4
+0,Silicon Wafer,SI_G093,3,1.85,4
+0,Silicon Wafer,SI_G094,1,1.85,4
+0,Silicon Wafer,SI_G095,2,1.85,4
+0,Silicon Wafer,SI_G096,0,1.85,4
+0,Silicon Wafer,SI_G097,0,1.85,4
+0,Silicon Wafer,SI_G098,2,1.85,4
+0,Silicon Wafer,SI_G099,0,1.85,4
+0,Silicon Wafer,SI_G100,4,1.85,4
+0,Silicon Wafer,SI_G101,3,1.85,4
+0,Silicon Wafer,SI_G102,0,1.85,4
+0,Silicon Wafer,SI_G103,0,1.85,4
+0,Silicon Wafer,SI_G104,1,1.85,4
+0,Silicon Wafer,SI_G105,1,1.85,4
+0,Silicon Wafer,SI_G106,2,1.85,4
+0,Silicon Wafer,SI_G107,4,1.85,4
+0,Silicon Wafer,SI_G108,3,1.85,4
+0,Silicon Wafer,SI_G109,0,1.85,4
+0,Silicon Wafer,SI_G110,2,1.85,4
+0,Silicon Wafer,SI_G111,3,1.85,4
+0,Silicon Wafer,SI_G112,4,1.85,4
+0,Silicon Wafer,SI_G113,1,1.85,4
+0,Silicon Wafer,SI_G114,4,1.85,4
+0,Silicon Wafer,SI_G115,2,1.85,4
+0,Silicon Wafer,SI_G116,1,1.85,4
+0,Silicon Wafer,SI_G117,4,1.85,4
+0,Silicon Wafer,SI_G118,3,1.85,4
+0,Silicon Wafer,SI_G119,2,1.85,4
+0,Silicon Wafer,SI_G120,2,1.85,4
+0,Silicon Wafer,SI_G121,1,1.85,4
+0,Silicon Wafer,SI_G122,3,1.85,4
+0,Silicon Wafer,SI_G123,2,1.85,4
+0,Silicon Wafer,SI_G124,1,1.85,4
+0,Silicon Wafer,SI_G125,0,1.85,4
+0,Aluminium,AL_G000,2,1.45,4
+0,Aluminium,AL_G001,2,1.45,4
+0,Aluminium,AL_G002,4,1.45,4
+0,Aluminium,AL_G003,0,1.45,4
+0,Aluminium,AL_G004,1,1.45,4
+0,Aluminium,AL_G005,3,1.45,4
+0,Aluminium,AL_G006,3,1.45,4
+0,Aluminium,AL_G007,0,1.45,4
+0,Aluminium,AL_G008,0,1.45,4
+0,Aluminium,AL_G009,4,1.45,4
+0,Aluminium,AL_G010,1,1.45,4
+0,Aluminium,AL_G011,1,1.65,4
+0,Aluminium,AL_G012,2,1.65,4
+0,Aluminium,AL_G013,0,1.85,4
+0,Aluminium,AL_G014,3,1.85,4
+0,Aluminium,AL_G015,4,1.85,4
+0,Stainless Steel,ST_G000,4,1.45,3
+0,Stainless Steel,ST_G001,1,1.45,3
+0,Stainless Steel,ST_G002,2,1.45,3
+0,Stainless Steel,ST_G003,0,1.45,3
+0,Stainless Steel,ST_G004,2,1.45,3
+0,Stainless Steel,ST_G005,4,1.45,3
+0,Stainless Steel,ST_G006,1,1.45,3
+0,Stainless Steel,ST_G007,1,1.45,3
+0,Stainless Steel,ST_G008,0,1.45,3
+0,Stainless Steel,ST_G009,1,1.45,3
+0,Stainless Steel,ST_G010,0,1.45,3
+0,Stainless Steel,ST_G011,4,1.45,3
+0,Stainless Steel,ST_G012,3,1.45,3
+0,Stainless Steel,ST_G013,3,1.45,3
+0,Stainless Steel,ST_G014,2,1.45,3
+0,Stainless Steel,ST_G015,3,1.45,3
+0,Stainless Steel,ST_G016,4,1.45,3
+0,Stainless Steel,ST_G017,3,1.45,3
+0,Stainless Steel,ST_G018,2,1.45,3
+0,Stainless Steel,ST_G019,0,1.45,3
+0,Titanium,TI_G000,2,1.45,3
+0,Titanium,TI_G001,0,1.45,3
+0,Titanium,TI_G002,2,1.45,3
+0,Titanium,TI_G003,3,1.45,3
+0,Titanium,TI_G004,3,1.45,3
+0,Titanium,TI_G005,4,1.45,3
+0,Titanium,TI_G006,4,1.45,3
+0,Titanium,TI_G007,3,1.45,3
+0,Titanium,TI_G008,0,1.45,3
+0,Titanium,TI_G009,2,1.45,3
+0,Titanium,TI_G010,4,1.45,3
+0,Titanium,TI_G011,1,1.45,3
+0,Titanium,TI_G012,1,1.45,3
+0,Titanium,TI_G013,0,1.45,3
+0,Titanium,TI_G014,0,1.45,3
+0,Titanium,TI_G015,1,1.45,3
+0,Titanium,TI_G016,1,1.45,3
+0,Titanium,TI_G017,0,1.45,3
+0,Titanium,TI_G018,4,1.45,3
+0,Titanium,TI_G019,4,1.45,2
+0,Titanium,TI_G020,2,1.45,2
+0,Titanium,TI_G021,3,1.45,2

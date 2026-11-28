@@ -267,9 +267,10 @@ class Fold:
     ya da final (rot=-1: train = tüm dev, valid yok, test öznitelikleri var).
     Standardizasyon Si-train ile fit edilir, bir kez."""
 
-    def __init__(self, df, replay_ids, rot, ablation, device):
+    def __init__(self, df, replay_ids, rot, ablation, device, target="log"):
         self.rot, self.ablation, self.device = rot, ablation, device
-        self.log_target = not ablation
+        self.log_target = (not ablation) and target == "log"   # ablasyon zaten lineer
+        self.clip_neg = (not ablation) and target == "linear"  # --target linear: tahmin 0'da kırpılır
         feats, pcols = (FEATS_ABL, P_ABL) if ablation else (FEATS_MAIN, P_MAIN)
         self.dp = len(pcols)
         dev = df[df["split"] == "dev"]
@@ -392,7 +393,14 @@ def _per_model_sq(tensors):
     return sum((t ** 2).sum(dim=tuple(range(1, t.dim()))) for t in tensors)
 
 
-def train_models(params, names, new, rng, *, epochs, lr, wd, dropout, adapter=False,
+def point_loss(pred, y, loss="huber", reduction="none"):
+    """Kayıp seçimi: huber (δ=HUBER_DELTA, standardize hedef uzayında) ya da mse."""
+    if loss == "mse":
+        return F.mse_loss(pred, y, reduction=reduction)
+    return F.huber_loss(pred, y, reduction=reduction, delta=HUBER_DELTA)
+
+
+def train_models(params, names, new, rng, *, epochs, lr, wd, dropout, adapter=False, loss_kind="huber",
                  batch=None, replay=None, lam_rep=0.0, anchor=None, alpha=0.0,
                  ewc=None, ewc_lam=0.0, log=None, log_every=0):
     """K modeli birlikte eğitir (params YERİNDE güncellenir). Eğitilen parametreler
@@ -431,8 +439,7 @@ def train_models(params, names, new, rng, *, epochs, lr, wd, dropout, adapter=Fa
                 x, p, y = X.expand(K, -1, -1), P, Y.expand(K, -1)
             opt.zero_grad(set_to_none=True)
             masks = rng.masks(K, x.shape[1], dropout)
-            l_new = F.huber_loss(forward(params, x, p, masks, adapter=adapter), y,
-                                 reduction="none", delta=HUBER_DELTA).mean(1)
+            l_new = point_loss(forward(params, x, p, masks, adapter=adapter), y, loss_kind).mean(1)
             loss = l_new
             if use_film:
                 loss = loss + FILM_L2 * _per_model_sq([params["Wg"], params["Wb"]])
@@ -440,9 +447,9 @@ def train_models(params, names, new, rng, *, epochs, lr, wd, dropout, adapter=Fa
             if replay is not None:
                 Xr, Pr, Yr = replay
                 mr = rng.masks(K, Xr.shape[0], dropout, aux=True)
-                l_rep = lam_rep * F.huber_loss(
+                l_rep = lam_rep * point_loss(
                     forward(params, Xr.expand(K, -1, -1), Pr, mr, adapter=adapter),
-                    Yr.expand(K, -1), reduction="none", delta=HUBER_DELTA).mean(1)
+                    Yr.expand(K, -1), loss_kind).mean(1)
                 loss = loss + l_rep
             if anchor is not None:
                 loss = loss + alpha * _per_model_sq([params[n] - anchor[n] for n in BODY])
@@ -476,7 +483,7 @@ def train_models(params, names, new, rng, *, epochs, lr, wd, dropout, adapter=Fa
     return params
 
 
-def compute_fisher(params, names, data):
+def compute_fisher(params, names, data, loss_kind="huber"):
     """Diyagonal Fisher (örnek başına Huber gradyanının karesi, eval modu). Her modelin
     Fisher'ı ortalaması 1 olacak şekilde normalize edilir (ewc ızgarası alpha ile aynı ölçek)."""
     X, P, Y = data
@@ -486,7 +493,7 @@ def compute_fisher(params, names, data):
     acc = [torch.zeros_like(t) for t in tr]
     for i in range(X.shape[0]):
         pred = forward(leaf, X[i:i + 1].expand(K, -1, -1), P[i:i + 1], None)
-        loss = F.huber_loss(pred, Y[i:i + 1].expand(K, -1), reduction="sum", delta=HUBER_DELTA)
+        loss = point_loss(pred, Y[i:i + 1].expand(K, -1), loss_kind, reduction="sum")
         for a, g in zip(acc, torch.autograd.grad(loss, tr, allow_unused=False)):
             a += g ** 2
     n_el = sum(t[0].numel() for t in acc)
@@ -497,14 +504,15 @@ def compute_fisher(params, names, data):
 # ──────────────────────────────────────────────────────────────────────────────
 # Kol mantığı
 # ──────────────────────────────────────────────────────────────────────────────
-def fit_arm(arm, cfg, base, fold, step, init, seed, device, K, log=None, log_every=0, fisher=None):
+def fit_arm(arm, cfg, base, fold, step, init, seed, device, K, log=None, log_every=0, fisher=None,
+            loss_kind="huber"):
     """Bir kolun bir adımını K seed için eğitir. init: önceki adımın zincir parametreleri
     (A0/A5'te kullanılmaz: sıfırdan). Dönüş: params. `base`: {dropout, wd} (Si seçimi)."""
     rng = Rng(device, seed)
     from_scratch = arm in ("A0", "A5")
     params = init_params(K, fold.dp, rng.main, device) if from_scratch else clone_params(init)
     kw = dict(epochs=cfg["epochs"], lr=cfg["lr"], wd=base["wd"], dropout=base["dropout"],
-              adapter=(arm == "A3"), log=log, log_every=log_every)
+              adapter=(arm == "A3"), log=log, log_every=log_every, loss_kind=loss_kind)
     tr = triple(fold.train[step])
     if arm == "A5":
         new = cat_sets([triple(fold.train[m]) for m in range(step + 1)])
@@ -524,12 +532,12 @@ def fit_arm(arm, cfg, base, fold, step, init, seed, device, K, log=None, log_eve
     return train_models(params, ARM_NAMES[arm], tr, rng, **kw)   # A0, A1, A2, A3
 
 
-def fit_pretrain(cfg, fold, seed, device, K, log=None, log_every=0):
+def fit_pretrain(cfg, fold, seed, device, K, log=None, log_every=0, loss_kind="huber"):
     rng = Rng(device, seed)
     params = init_params(K, fold.dp, rng.main, device)
     return train_models(params, ALL_TRAIN, triple(fold.train[0]), rng, epochs=cfg["epochs"],
                         lr=cfg["lr"], wd=cfg["wd"], dropout=cfg["dropout"], batch=BATCH,
-                        log=log, log_every=log_every)
+                        log=log, log_every=log_every, loss_kind=loss_kind)
 
 
 def fisher_data(fold, step):
@@ -540,7 +548,7 @@ def to_um(pred_std, fold):
     """(K,n) standardize -> (K,n) µm (log hedefte exp: daima > 0)."""
     z = pred_std.astype(np.float64) * fold.y_std + fold.y_mean
     with np.errstate(over="ignore"):
-        return np.exp(z) if fold.log_target else z
+        return np.exp(z) if fold.log_target else np.maximum(z, 0.0) if fold.clip_neg else z
 
 
 def ensemble(pred_std, fold):
@@ -548,7 +556,7 @@ def ensemble(pred_std, fold):
     z = pred_std.astype(np.float64) * fold.y_std + fold.y_mean
     per_seed = to_um(pred_std, fold)
     with np.errstate(over="ignore"):
-        mean = np.exp(z.mean(0)) if fold.log_target else z.mean(0)
+        mean = np.exp(z.mean(0)) if fold.log_target else np.maximum(z.mean(0), 0.0) if fold.clip_neg else z.mean(0)
     return mean, per_seed.std(0)
 
 
@@ -561,7 +569,10 @@ def eval_valid(params, fold, step, adapter):
         pred_std = predict_std(params, v["X"], v["P"], adapter)
         mean, sd = ensemble(pred_std, fold)
         seed_r2 = [metrics(v["y_um"], p)["r2"] for p in to_um(pred_std, fold)]
+        neg = int(fold.clip_neg) and int(
+            ((pred_std.astype(np.float64) * fold.y_std + fold.y_mean).mean(0) < 0).sum())
         out.append({"eval_material": MAT_SHORT[m], "m": m, "n": v["n"], **metrics(v["y_um"], mean),
+                    "neg_clipped": neg,
                     "seed_std_mean": float(np.mean(sd)), "seed_r2": seed_r2})
     return out
 
@@ -652,9 +663,10 @@ def select_a_sel(arms):
 class Ctx:
     def __init__(self, df, replay_ids, grid, device, out_dir, *, ablation=False, K=N_SEEDS,
                  rots=(0, 1, 2), epochs_override=None, first_cfg_only=False, resume=True,
-                 inputs_sha=None, selection_sha=None, verbose=True):
+                 inputs_sha=None, selection_sha=None, verbose=True, target="log", loss="huber"):
         self.df, self.replay_ids, self.device = df, replay_ids, device
         self.ablation, self.K, self.rots = ablation, K, list(rots)
+        self.target, self.loss = target, loss
         self.epochs_override, self.first_cfg_only = epochs_override, first_cfg_only
         self.out_dir, self.resume, self.verbose = out_dir, resume, verbose
         self.inputs_sha = inputs_sha or {}
@@ -668,7 +680,10 @@ class Ctx:
             "grid": grid, "ablation": ablation, "K": K, "rots": self.rots,
             "ep": epochs_override, "first": first_cfg_only, "inputs": self.inputs_sha,
             "dev": str(device.type), "script": self.script_sha, "torch": torch.__version__,
-            "selection": selection_sha}), sort_keys=True).encode()).hexdigest()[:16]
+            "selection": selection_sha,
+            # yalnız varsayılan dışında parmak izine girer (varsayılan ckpt'ler geçerli kalır)
+            **({"target": target} if target != "log" else {}),
+            **({"loss": loss} if loss != "huber" else {})}), sort_keys=True).encode()).hexdigest()[:16]
 
     def say(self, *a):
         if self.verbose:
@@ -676,7 +691,7 @@ class Ctx:
 
     def fold(self, rot):
         if rot not in self._folds:
-            self._folds[rot] = Fold(self.df, self.replay_ids, rot, self.ablation, self.device)
+            self._folds[rot] = Fold(self.df, self.replay_ids, rot, self.ablation, self.device, self.target)
         return self._folds[rot]
 
     def log_every(self, epochs):
@@ -743,7 +758,7 @@ def run_pretrain(ctx):
         for rot in ctx.rots:
             fold, lg = ctx.fold(rot), []
             params = fit_pretrain(cfg, fold, seed_for(rot, 0), ctx.device, ctx.K, lg,
-                                  ctx.log_every(cfg["epochs"]))
+                                  ctx.log_every(cfg["epochs"]), loss_kind=ctx.loss)
             met = eval_valid(params, fold, 0, False)
             r2[rot] = {0: met[0]["r2"]}
             rows += _rows({"arm": "pre", "step": 0}, cid, rot, met, cfg, is_diverged(met[0]["r2"]))
@@ -776,7 +791,8 @@ def run_select_arm(ctx, arm, pre):
             rows, logs, recs[step] = rows + ck["rows"], logs + ck["log"], ck["rec"]
             ctx.say(f"{arm} adım {step} ckpt'den yüklendi")
             continue
-        fishers = ({r: compute_fisher(state[r], ARM_NAMES[arm], fisher_data(ctx.fold(r), step))
+        fishers = ({r: compute_fisher(state[r], ARM_NAMES[arm], fisher_data(ctx.fold(r), step),
+                                           ctx.loss)
                     for r in ctx.rots} if arm == "A6" else {})
         cands, s_rows, s_logs = [], [], []
         for cfg in cfgs:
@@ -784,7 +800,8 @@ def run_select_arm(ctx, arm, pre):
             for rot in ctx.rots:
                 fold, lg = ctx.fold(rot), []
                 params = fit_arm(arm, cfg, base, fold, step, state[rot], seed_for(rot, step),
-                                 ctx.device, ctx.K, lg, ctx.log_every(cfg["epochs"]), fishers.get(rot))
+                                 ctx.device, ctx.K, lg, ctx.log_every(cfg["epochs"]), fishers.get(rot),
+                                 loss_kind=ctx.loss)
                 met = eval_valid(params, fold, step, arm == "A3")
                 r2[rot] = {m["m"]: m["r2"] for m in met}
                 s_rows += _rows({"arm": arm, "step": step}, cid, rot, met, cfg,
@@ -863,7 +880,7 @@ def run_final(ctx, sel):
         preds = ck["preds"]
     else:
         cfg = sel["pretrain"]["config"]
-        state = fit_pretrain(cfg, fold, seed_for(-1, 0), ctx.device, ctx.K)
+        state = fit_pretrain(cfg, fold, seed_for(-1, 0), ctx.device, ctx.K, loss_kind=ctx.loss)
         preds = predict_test_rows(state, fold, "pre", 0, False)
         ctx.save_ck("final_pre", {"state": ctx.to_cpu({-1: state})[-1], "preds": preds})
     ctx.say("final: Si ön-eğitimi hazır")
@@ -878,10 +895,10 @@ def run_final(ctx, sel):
                 state, preds = ctx.to_dev({-1: ck["state"]})[-1], ck["preds"]
             else:
                 cfg = sel["arms"][arm][str(step)]["config"]
-                fisher = (compute_fisher(state, ARM_NAMES[arm], fisher_data(fold, step))
+                fisher = (compute_fisher(state, ARM_NAMES[arm], fisher_data(fold, step), ctx.loss)
                           if arm == "A6" else None)
                 state = fit_arm(arm, cfg, base, fold, step, state, seed_for(-1, step),
-                                ctx.device, ctx.K, fisher=fisher)
+                                ctx.device, ctx.K, fisher=fisher, loss_kind=ctx.loss)
                 preds = predict_test_rows(state, fold, arm, step, arm == "A3")
                 ctx.save_ck(name, {"state": ctx.to_cpu({-1: state})[-1], "preds": preds})
             all_preds += preds
@@ -957,7 +974,8 @@ def write_select_outputs(ctx, rows, logs, sel, out_dir):
 def build_ctx(args, device, out_dir, **over):
     df, replay_ids = load_data(args.data_dir)
     sha = {f: sha256_file(os.path.join(args.data_dir, f)) for f in (SPLITS_FILE, DEV_LABELS_FILE, REPLAY_FILE)}
-    kw = dict(ablation=args.ablation, K=args.seeds or N_SEEDS, inputs_sha=sha)
+    kw = dict(ablation=args.ablation, K=args.seeds or N_SEEDS, inputs_sha=sha,
+              target=args.target, loss=args.loss)
     kw.update(over)
     return Ctx(df, replay_ids, load_grid(args.grid), device, out_dir, **kw)
 
@@ -974,6 +992,11 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="1 config, 1 rotasyon, 2 seed, 20 epoch")
     ap.add_argument("--ablation", action="store_true",
                     help="girdi [power, log scan_speed, pass_count], p yerine 7 ham özellik, lineer µm hedef")
+    ap.add_argument("--target", choices=["log", "linear"], default="log",
+                    help="hedef: log (standardize log µm, exp ile geri) | linear (standardize µm, 0'da kırpılır); "
+                         "--ablation'dan bağımsız (ablasyon zaten lineer)")
+    ap.add_argument("--loss", choices=["huber", "mse"], default="huber",
+                    help="kayıp: huber (δ=1, standardize uzayda) | mse")
     ap.add_argument("--seeds", type=int, help=f"seed sayısı (varsayılan {N_SEEDS})")
     ap.add_argument("--no-resume", action="store_true", help="ckpt kullanma/yazma")
     args = ap.parse_args(argv)

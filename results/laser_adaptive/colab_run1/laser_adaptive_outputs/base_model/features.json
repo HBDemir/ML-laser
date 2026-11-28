@@ -1,0 +1,1 @@
+{"features": ["log_zeta", "log_fo", "log_pass", "log_A", "log_Hv", "log_alpha", "log_Tm", "log_k"], "n_seeds": 5, "fast": false, "ep_max": 300}

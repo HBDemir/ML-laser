@@ -119,6 +119,10 @@ python3 scripts/transfer_mtnn_vectorized.py routing     --payload colab_payload 
 
 `fig16_tuning_comparison_en.py`, `fig24_learning_curve_en.py`, `poster_model_comparison.py` — mevcut sonuçlardan İngilizce/poster figürleri üretir, model eğitmez.
 
+## Colab: bir kez eğit, yeni malzemeyi az örnekle ekle
+
+`notebooks/laser_adaptive.ipynb` (kopyası `colab_adaptive/laser_adaptive.ipynb`, `colab_adaptive.zip` içinde): Keras NN taban modelini (Si, Al, Steel) bir kez eğitip Drive'a kaydeder, sonra kayıtlı modeli diskten yükleyip Titanyum'u k ∈ {1, 2, 4, 8} grup ile uyarlar (adaptive) ve zero-shot ile sıfırdan (ti_only) eğitimle karşılaştırır; ayrıca taban malzemelerde unutmayı ölçer. CPU yeter, veri `MyDrive/colab_adaptive/`, çıktılar `MyDrive/laser_adaptive_outputs/`. `TRAIN_BASE = False` ile kayıtlı model yeniden eğitilmeden kullanılır. İlk koşu sonuçları: `results/laser_adaptive/colab_run1/`, rapor Bölüm 22.
+
 ## Süreç günlüğü ve ön-kayıt
 
 Her tur bir `process_N/processdiary_N.md` dosyasıyla belgeleniyor — ne geldi, ne değişti, hangi karar alındı. Rapor (`reports/rapor.html`) aynı mantıkla ilerliyor: her tur yeni bir bölüm, önceki bölümler değiştirilmiyor.

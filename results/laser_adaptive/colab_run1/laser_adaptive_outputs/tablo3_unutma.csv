@@ -1,0 +1,6 @@
+,Silicon,Aluminium,Steel,Si/Al/Steel ort. değişim
+taban,0.323,0.754,0.671,0.0
+adaptive k=1,0.45,0.823,0.645,0.057
+adaptive k=2,0.46,0.824,0.574,0.037
+adaptive k=4,0.455,0.824,0.642,0.058
+adaptive k=8,0.461,0.824,0.378,-0.028
